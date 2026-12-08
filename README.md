@@ -1,5 +1,10 @@
 # NEPA and Permitting Data and Technology Standard
 
+> **Version 1.3 is available for review as a release candidate.** It's on the
+> [`release-candidate`](https://github.com/GSA-TTS/pic-standards/tree/release-candidate)
+> branch. This branch (`main`) still holds the current release, version 1.2.
+> Version 1.3 may change before it's final.
+
 ## Why this project
 
 This repository includes a toolkit for implementation of the data standards, technical documentation, and scripts that can aid in validating implementations.  For more information, see the Permitting Innovation Center's [website](https://permitting.innovation.gov).
