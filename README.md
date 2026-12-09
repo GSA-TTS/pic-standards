@@ -1,5 +1,16 @@
 # NEPA and Permitting Data and Technology Standard
 
+> **Version 1.3 is available for review as a release candidate.** It's on the
+> [`release-candidate`](https://github.com/GSA-TTS/pic-standards/tree/release-candidate)
+> branch. This branch (`main`) still holds the current release, version 1.2.
+> Version 1.3 may change before it's final.
+>
+> **Looking for the categorical exclusion (CE) file format or its guides?** Use
+> the `release-candidate` branch until version 1.3 is published here. That's
+> where to find the [CE file format and examples](https://github.com/GSA-TTS/pic-standards/tree/release-candidate/src/data-standards-annex/ce-schema),
+> the [guide to updating CE data files](https://github.com/GSA-TTS/pic-standards/blob/release-candidate/src/data-standards-annex/ce-schema/guides/ce-data-file-update-guide.md)
+> and the [guide to hosting your CE file](https://github.com/GSA-TTS/pic-standards/blob/release-candidate/src/data-standards-annex/ce-schema/guides/ce-file-hosting-guide.md).
+
 ## Why this project
 
 This repository includes a toolkit for implementation of the data standards, technical documentation, and scripts that can aid in validating implementations.  For more information, see the Permitting Innovation Center's [website](https://permitting.innovation.gov).
