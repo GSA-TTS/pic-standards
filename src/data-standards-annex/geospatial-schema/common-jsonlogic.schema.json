@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/common-jsonlogic.schema.json",
+  "title": "JsonLogicExpression",
+  "description": "JsonLogic expression object. Stored as JSON. Validation is intentionally permissive.",
+  "type": ["object", "array", "string", "number", "boolean", "null"]
+}

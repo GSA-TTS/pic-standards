@@ -41,3 +41,17 @@ INSERT INTO "gis_data" ("id", "created_at", "parent_project_id", "parent_process
 -- Seeding table gis_data_element
 INSERT INTO "gis_data_element" ("id", "created_at", "parent_gis", "container_reference", "format", "access_method", "coordinate_system", "top_left_lat", "top_left_lon", "bot_right_lat", "bot_right_lon", "purpose", "data_match", "access_info", "other") VALUES (1, '2025-05-02T13:54:53.909398+00:00', 1, 'Centroid', 'Lat/Lon Pair', NULL, 'WGS84', NULL, NULL, NULL, NULL, 'Bespoke GIS Data', NULL, NULL, NULL);
 
+-- Move each ID counter past the sample rows so new rows get unused IDs.
+SELECT setval(pg_get_serial_sequence('public.project', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.project;
+SELECT setval(pg_get_serial_sequence('public.process_model', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.process_model;
+SELECT setval(pg_get_serial_sequence('public.legal_structure', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.legal_structure;
+SELECT setval(pg_get_serial_sequence('public.user_role', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.user_role;
+SELECT setval(pg_get_serial_sequence('public.process_instance', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.process_instance;
+SELECT setval(pg_get_serial_sequence('public.document', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.document;
+SELECT setval(pg_get_serial_sequence('public.comment', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.comment;
+SELECT setval(pg_get_serial_sequence('public.engagement', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.engagement;
+SELECT setval(pg_get_serial_sequence('public.case_event', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.case_event;
+SELECT setval(pg_get_serial_sequence('public.gis_data', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.gis_data;
+SELECT setval(pg_get_serial_sequence('public.gis_data_element', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.gis_data_element;
+SELECT setval(pg_get_serial_sequence('public.decision_element', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.decision_element;
+SELECT setval(pg_get_serial_sequence('public.process_decision_payload', 'id'), coalesce(max(id), 1), max(id) IS NOT NULL) FROM public.process_decision_payload;

@@ -1,792 +1,1115 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://permitting.innovation.gov/schemas/v1.2.0/nepa.schema.json",
+  "$id": "https://permitting.innovation.gov/schemas/v1.3.0/nepa.schema.json",
   "title": "NEPA Data Standard",
-  "description": "Data standards for the environmental review process conducted under the National Environmental Policy Act (NEPA). This standard provides a framework to ensure that all environmental, social, and economic data collected, used, and submitted during NEPA reviews adhere to consistent definitions, formats, and protocols.",
-  "definitions": {
-    "project": {
-      "type": "object",
-      "description": "Represents the activity or decision requiring a NEPA review process. A project generally has a relationship with a GIS object defining its location, which establishes the physical footprint of the action.",
-      "required": [
-        "id",
-        "title",
-        "description",
-        "sponsor"
-      ],
-      "properties": {
-        "id": {
-          "type": "integer",
-          "description": "database id"
-        },
-        "lead_agency": {
-          "type": "string",
-          "description": "Federal agency that supervises preparation of the environmental documents for the project."
-        },
-        "participating_agencies": {
-          "type": "string",
-          "items": {
-            "type": "string"
-          },
-          "description": "Other involved agencies."
-        },
-        "location_object": {
-          "type": "object",
-          "description": "Geographic area including GIS data",
-          "properties": {
-            "description": {
-              "type": "string",
-              "description": "Text description of the project location"
-            },
-            "gis_reference": {
-              "type": "string",
-              "description": "Reference to associated GIS data"
-            }
-          },
-          "required": [
-            "description"
-          ]
-        },
-        "start_date": {
-          "type": "string",
-          "format": "date",
-          "description": "Environmental review initiation date (aggregated from process status)"
-        },
-        "current_status": {
-          "type": "string",
-          "enum": [
-            "pre-application",
-            "underway",
-            "paused",
-            "completed"
-          ],
-          "description": "Current phase (pre-application, underway, paused, completed) of the NEPA, permitting, or other authorization process (aggregated from process status)."
-        },
-        "location_lat": {
-          "type": "number",
-          "description": "Center/centroid of project (shortcut for plotting on a map - should attach GIS data object as well)"
-        },
-        "location_lon": {
-          "type": "number",
-          "description": "Center/centroid of project (shortcut for plotting on a map - should attach GIS data object as well)"
-        },
-        "sponsor_contact": {
-          "type": "object",
-          "description": "Name of responsible entity, organization, or person (contact information json object)"
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "last_updated": {
-          "type": "string",
-          "format": "date-time",
-          "description": "This is the last update of the data record in the system."
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "format": "date-time",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        },
-        "created_at": {
-          "type": "string",
-          "description": "created"
-        },
-        "title": {
-          "type": "string",
-          "description": "Descriptive name of the project."
-        },
-        "description": {
-          "type": "string",
-          "description": "Summary of the project\u2019s goals and scope."
-        },
-        "sector": {
-          "type": "string",
-          "description": "High-level project category (e.g., energy, transportation, land management)."
-        },
-        "type": {
-          "type": "string",
-          "description": "Classification, a sub-type of sector (pipeline, highway, habitat restoration)."
-        },
-        "funding": {
-          "type": "string",
-          "description": "Link to federal, state, local or other funding by reference (e.g., grant program, loan guarantee, appropriated funds)"
-        },
-        "sponsor": {
-          "type": "string",
-          "description": "Name of responsible entity, organization, or person."
-        },
-        "parent_project_id": {
-          "type": "integer",
-          "description": "If nesting projects, reference to the parent project's ID. "
-        },
-        "location_text": {
-          "type": "string",
-          "description": "Text field to specify location, eg. address or Well Known Text, WKT"
-        },
-        "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed. "
-        }
-      },
-      "additionalProperties": true
+  "description": "Data standards for the environmental review process conducted under the National Environmental Policy Act (NEPA). A document holds rows keyed by table name, the shape exported by the reference Supabase database. Generated from that database; see pic-standards/scripts/sync-supabase.js.",
+  "type": "object",
+  "properties": {
+    "case_event": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/case_event"
+      }
     },
-    "process_instance": {
-      "type": "object",
-      "description": "The specific type of environmental review, permit, or authorization. cA process is associated with or nested beneath a project and will have documents associated and nested beneath it.",
-      "required": [
-        "id",
-        "parent_project_id",
-        "type",
-        "status",
-        "lead_agency"
-      ],
-      "properties": {
-        "id": {
-          "type": "integer",
-          "description": "Database primary key identifier"
-        },
-
-        "created_at": {
-          "type": "string",
-          "description": "created"
-        },
-        "parent_process_id": {
-          "type": "integer",
-          "description": "Reference to Process ID of parent process, if applicable"
-        },
-        "parent_project_id": {
-          "type": "integer",
-          "description": "Reference to Project ID of parent process"
-        },
-        "agency_id": {
-          "type": "string",
-          "description": "Process-specific ID assigned by agency, if assigned"
-        },
-        "federal_id": {
-          "type": "string",
-          "description": "Unique identification number assigned at federal level"
-        },
-        "type": {
-          "type": "string",
-          "description": "Level of NEPA review or other permit or authorization (see Permitting Council Federal Environmental Review and Authorization Inventory)"
-        },
-        "status": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "planned",
-                "underway",
-                "paused",
-                "completed"
-              ],
-              "description": "Indicates status of process"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Current status of the process"
-        },
-        "stage": {
-          "type": "string",
-          "description": "Current state of process, may be derived from the last case event with this Process ID"
-        },
-        "start_date": {
-          "type": "string",
-          "format": "date",
-          "description": "Initiation date of the process"
-        },
-        "complete_date": {
-          "type": "string",
-          "format": "date",
-          "description": "Conclusion date of the process"
-        },
-        "outcome": {
-          "type": "string",
-          "description": "Result (e.g., Record of Decision, permit issuance)"
-        },
-        "lead_agency": {
-          "type": "string",
-          "description": "Federal agency that supervises preparation of the environmental documents for the project"
-        },
-        "joint_lead_agency": {
-          "type": "string",
-          "description": "Joint lead agency, if applicable"
-        },
-        "cooperating_agencies": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Cooperating agencies involved in the process"
-        },
-        "participating_agencies": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Other agencies involved in the process"
-        },
-        "comment_start": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Start date and time of public comment period"
-        },
-        "comment_end": {
-          "type": "string",
-          "format": "date-time",
-          "description": "End date and time of public comment period"
-        },
-        "purpose_need": {
-          "type": "string",
-          "description": "Purpose and need statement for the project"
-        },
-        "notes": {
-          "type": "string",
-          "description": "Miscellaneous notes on process instance model"
-        },
-        "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed."
-        },
-        "description": {
-          "type": "string",
-          "description": "Detailed description of the process"
-        },
-        "process_model": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to the process model used for this process instance"
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "last_updated": {
-          "type": "string",
-          "description": "This is the last update of the data record in the system."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        },
-        "process_code": {
-          "type": "string",
-          "description": "Short internal process code used for mapping process types to external or legacy systems."
-        }
-      },
-      "additionalProperties": true
+    "comment": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/comment"
+      }
+    },
+    "decision_element": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/decision_element"
+      }
     },
     "document": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/document"
+      }
+    },
+    "engagement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/engagement"
+      }
+    },
+    "gis_data": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/gis_data"
+      }
+    },
+    "gis_data_element": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/gis_data_element"
+      }
+    },
+    "legal_structure": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/legal_structure"
+      }
+    },
+    "process_decision_payload": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/process_decision_payload"
+      }
+    },
+    "process_instance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/process_instance"
+      }
+    },
+    "process_model": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/process_model"
+      }
+    },
+    "project": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/project"
+      }
+    },
+    "user_role": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/user_role"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "case_event": {
       "type": "object",
-      "description": "Official records created during the NEPA review. The document object includes both metadata identifying the document and its context and a container for summary information that lays out, at a minimum, the table of contents of the document. Documents are also likely to have many GIS objects associated with them.",
-      "required": [
-        "id",
-        "parent_process_id",
-        "document_type",
-        "title",
-        "prepared_by"
-      ],
+      "description": "Milestones (tier 1) and other events or steps within an environmental review or permit process, tracked in a case management system or other system, such as task management tools or reporting dashboards.",
       "properties": {
         "id": {
-          "type": "integer",
-          "description": "database id"
-        },
-        "document_type": {
-          "type": "string",
-          "description": "Document category, such as EIS, EA, etc. "
-        },
-        "title": {
-          "type": "string",
-          "description": "Document title."
-        },
-        "volume_title": {
-          "type": "string",
-          "description": "Volume title (e.g., Appendix)"
-        },
-        "publish_date": {
-          "type": "string",
-          "format": "date",
-          "description": "Publication or submission date."
-        },
-        "prepared_by": {
-          "type": "string",
-          "description": "Responsible entity."
-        },
-        "status": {
-          "type": "string",
-          "description": "Document production phase. "
-        },
-        "url": {
-          "type": "string",
-          "format": "uri",
-          "description": "Online link if available."
-        },
-        "notes": {
-          "type": "string",
-          "description": "Miscellaneous notes."
-        },
-        "related_document_id": {
-          "type": "integer",
-          "description": "Unique identification number for related document (if applicable)"
-        },
-        "document_summary": {
-          "type": "object",
-          "description": "container for summary information"
-        },
-        "document_toc": {
-          "type": "object",
-          "description": "the table of contents (or heading structure) of the document."
-        },
-        "public_access": {
-          "type": "boolean",
-          "description": "Public or restricted."
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "last_updated": {
-          "type": "string",
-          "format": "date-time",
-          "description": "This is the last update of the data record in the system."
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "format": "date-time",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        },
-        "document_files": {
-          "type": "object",
-          "description": "This jsonb field should contain any document files if applicable; this is an optional way of storing or transmitting files and is not necessary as this is primarily a data record for metadata about the document rather than the document itself. "
+          "description": "database id",
+          "type": "integer"
         },
         "created_at": {
+          "description": "created",
           "type": "string",
-          "description": "creation date"
+          "format": "date-time"
         },
         "parent_process_id": {
-          "type": "integer",
-          "description": "Reference to Process ID of parent process for the document"
+          "description": "Reference to Process ID of the associated NEPA process for this event.",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
-        "revision_number": {
-          "type": "integer",
-          "description": "Indicates which revision of the document (e.g., first revised Draft EIS) - numeric form"
+        "parent_event_id": {
+          "description": "If applicable, the parent ID of the event: the milestone a task belongs to, or the message a reply answers.",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
-        "document_revision": {
-          "type": "integer",
-          "description": "Indicates which revision of the document (e.g., first revised Draft EIS) - numeric form"
+        "related_document_id": {
+          "description": " Reference to Document ID of the document related to the event. Optional.",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
-        "supplement_number": {
-          "type": "integer",
-          "description": "Indicates supplement number"
+        "name": {
+          "description": "Name of event",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Description of event. ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "description": "Link (URL) to information about the event. To name the system the record came from, use data_source_system.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Event class. For a milestone (tier 1), a milestone type ID from the milestone taxonomy (e.g. application_complete, eis_noi_published) or an agency type of the form x-<agency>:<code>. Other events use the source system's or agency's codes (e.g. scoping_complete, submission, message, task).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_access": {
+          "description": "Indicates whether events can be displayed publicly. (Binary Y/N)",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tier": {
+          "description": "Event hierarchy. Tier 1 events are milestones: significant events used for interagency reporting, schedules and performance measures. Tier 2 events are more detailed process events and tier 3 events are tasks, each usually under a parent event.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "Event status: planned, in progress, paused, completed, cancelled or not applicable. Milestones (tier 1) use only these values.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outcome": {
+          "description": "Result or action taken.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assigned_entity": {
+          "description": "Responsible individuals or agencies.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "datetime": {
+          "description": "When the event happened, or for an event not yet completed, when it is currently expected to happen. For a milestone, the actual date once completed. Use this, not last_updated, to order events.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "following_segment_name": {
+          "description": "Name of segment following this event (e.g. if this is \"start of scoping\" the next segment is \"scoping\").",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "related_engagement_id": {
+          "description": "Related engagement event if applicable",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "other": {
-          "type": "object",
           "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        },
+        "parent_project_id": {
+          "description": "Reference to Project ID of the project this event belongs to. Set it for events about the project as a whole; events about one process also set parent_process_id.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "actor": {
+          "description": "Who or what performed the action the event records: a person, system or agency, as the source system identifies it. Not the same as assigned_entity, which is who is responsible.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor_type": {
+          "description": "What kind of actor performed it, e.g. person, system, agency, applicant.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "related_decision_element_id": {
+          "description": "Reference to the Decision Element (process model step) this event completes or tracks. Optional.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "response_required": {
+          "description": "For an event that is a message or request: true if the recipient is expected to respond. Close it with a reply event whose parent_event_id is this event.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "from_party": {
+          "description": "For a message or request: the party it is from, e.g. applicant, lead agency, cooperating agency, or an agency name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to_party": {
+          "description": "For a message or request: the party it is addressed to, in the same terms as from_party.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baseline_date": {
+          "description": "For a planned event or milestone: the first target date set for it. Not changed when the schedule changes.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "target_date": {
+          "description": "For a planned event or milestone: the current target date. Updated when the schedule changes and kept once the event is completed, when datetime holds the actual date.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
         }
       },
-      "additionalProperties": true
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
     },
     "comment": {
       "type": "object",
-      "description": "Feedback submitted by individuals or organizations during the NEPA process",
-      "required": [
-        "id",
-        "commenter_entity",
-        "content_text",
-        "date_submitted",
-        "parent_document_id"
-      ],
+      "description": "Feedback submitted by individuals or organizations.",
       "properties": {
         "id": {
-          "type": "integer",
-          "description": "Database primary key identifier"
+          "description": "database id",
+          "type": "integer"
         },
-        "commenter_entity": {
+        "created_at": {
+          "description": "created",
           "type": "string",
-          "description": "Name of individual or organization submitting the comment"
-        },
-        "content_text": {
-          "type": "string",
-          "description": "Text of the comment"
-        },
-        "date_submitted": {
-          "type": "string",
-          "format": "date",
-          "description": "Date the comment was submitted"
+          "format": "date-time"
         },
         "parent_document_id": {
-          "type": "integer",
-          "description": "Reference to Document ID of the document to which the comment is related"
+          "description": "Reference to Document ID of the document to which the comment is related.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "commenter_entity": {
+          "description": "Individual or organization.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date_submitted": {
+          "description": "Submission date.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
         },
         "submission_method": {
-          "type": "string",
-          
-          "description": "Method used to submit the comment"
+          "description": "Online, email, mail, in-person.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
-        "response_text": {
-          "type": "string",
-          "description": "Formal reply from the agency, if applicable"
-        },
-        "public_source": {
-          "type": "boolean",
-          "description": "Public source (database field)"
+        "content_text": {
+          "description": "Text of the comment.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "content_json": {
-          "type": "object",
-          "description": "Content as JSON (database field)"
+          "description": "Text of the comment (json object if applicable)"
+        },
+        "response_text": {
+          "description": "Formal reply, if applicable.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "response_json": {
-          "type": "object",
-          "description": "Response as JSON (database field)"
+          "description": "Formal reply, if applicable. (json object if applicable)"
+        },
+        "public_source": {
+          "description": "Whether comment came from member of the public",
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "public_access": {
-          "type": "boolean",
-          "description": "Public access level for the comment (boolean)"
+          "description": "Whether comment should be viewed by public",
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed."
+          "description": "This jsonb field should be used for additional data structures as needed. "
         },
         "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "last_updated": {
-          "type": "string",
-          "description": "This is the last update of the data record in the system."
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
         },
         "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
         }
       },
-      "additionalProperties": true
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "decision_element": {
+      "type": "object",
+      "description": "Objects that describe conditions for starting a process or resolving a decision tree within a process, including GIS screening.",
+      "properties": {
+        "id": {
+          "description": "database id",
+          "type": "integer"
+        },
+        "created_at": {
+          "description": "created",
+          "type": "string",
+          "format": "date-time"
+        },
+        "process_model": {
+          "description": "Parent process model",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "legal_structure_id": {
+          "description": "If applicable, legal structure related to specific criteria",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Name of element",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Plain language description of the criterion",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measure": {
+          "description": "A description of the type of thing being measured in the criteria (e.g. threshold of contamination)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "threshold": {
+          "description": "numeric value of the triggering measure (if applicable)",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "spatial": {
+          "description": "Whether the criterion is a spatial relationship",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "intersect": {
+          "description": "If the spatial relationship is a simple intersection (e.g. floodplain)",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "spatial_reference": {
+          "description": " A container for reference to the screening criteria (e.g. api call for wetland data)"
+        },
+        "form_text": {
+          "description": "Text data to display on a screening form for a user to input data",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "form_response_desc": {
+          "description": "A description of the type of response expected on the form (e.g. text, select from list, number)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "form_data": {
+          "description": "JSON Schema of the response this element collects. Forms are rendered from it and responses (process_decision_payload.evaluation_data) validated against it."
+        },
+        "evaluation_method": {
+          "description": "A description of how the response is matched against the condition and what the results could be. ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evaluation_dmn": {
+          "description": "Decision Model Notation description of evaluation of decision element."
+        },
+        "category": {
+          "description": "The legal role of the element in the process, such as limitation, condition, core criterion, or extraordinary circumstance. See element_type for what kind of step it is.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "process_model_internal_reference_id": {
+          "description": "Stable code for this element within its process model: the ID of the matching element in bpmn_model (e.g. a BPMN task ID) or another code that does not change between databases.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_decision_element_id": {
+          "description": "If this decision element depends on another decision element (e.g. if answer a is yes, ask question b), this field can be used to reference the parent decision element. ",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "other": {
+          "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "expected_evaluation_data": {
+          "description": "Example or template of the evaluation_data a payload for this element is expected to hold."
+        },
+        "response_data": {
+          "description": "This jsonb field should contain the structure of data that will be returned by the logic engine - for example, if the response will be a json object containing a series of boolean yes/no indicators, this should specify the schema. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        },
+        "sort_order": {
+          "description": "Position of this element among the elements of its process model (or of its parent element), lowest first.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "required": {
+          "description": "Whether this element must be completed before the process can move on. Field-level requirements belong in form_data.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "element_type": {
+          "description": "What kind of step the element is, e.g. form, screening, checklist, document, review, system. See category for its legal role.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "document": {
+      "type": "object",
+      "description": "The document object includes both metadata identifying the document and its context (below) and a container for summary information that lays out, at a minimum, the table of contents (or heading structure) of the document. See Document Structure section below.  \nDocuments are also likely to have many GIS objects associated with them, usually in the past flattened to images but potentially represented as data in future systems.",
+      "properties": {
+        "id": {
+          "description": "database id",
+          "type": "integer"
+        },
+        "created_at": {
+          "description": "creation date",
+          "type": "string",
+          "format": "date-time"
+        },
+        "parent_process_id": {
+          "description": "Reference to Process ID of parent process for the document",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "related_document_id": {
+          "description": "Unique identification number for related document (if applicable)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Document title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "volume_title": {
+          "description": "Volume title (e.g., Appendix)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_revision": {
+          "description": "Indicates which revision of the document (e.g., first revised Draft EIS).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision_number": {
+          "description": "Indicates which revision of the document (e.g., first revised Draft EIS) - numeric form",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "supplement_number": {
+          "description": "Indicates supplement number",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "publish_date": {
+          "description": "Publication or submission date.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "prepared_by": {
+          "description": "Responsible entity.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "Document production phase. ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_access": {
+          "description": "Public or restricted.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "Online link if available.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "notes": {
+          "description": "Miscellaneous notes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_summary": {
+          "description": "container for summary information"
+        },
+        "document_toc": {
+          "description": "the table of contents (or heading structure) of the document."
+        },
+        "document_type": {
+          "description": "Document category, such as EIS, EA, etc. ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "other": {
+          "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "document_files": {
+          "description": "This jsonb field should contain any document files if applicable; this is an optional way of storing or transmitting files and is not necessary as this is primarily a data record for metadata about the document rather than the document itself. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
     },
     "engagement": {
       "type": "object",
-      "description": "Opportunities for interaction in the NEPA process, including formal consultation",
-      "required": [
-        "id",
-        "type",
-        "start_datetime",
-        "parent_process_id"
-      ],
+      "description": "Opportunities for interaction in the NEPA process, including formal consultation.",
       "properties": {
         "id": {
-          "type": "integer",
-          "description": "Database primary key identifier"
-        },
-        "type": {
-          "type": "string",
-          "description": "Type of public engagement event"
-        },
-        "start_datetime": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Engagement start date/time"
-        },
-        "end_datetime": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Engagement end date/time"
-        },
-        "location": {
-          "type": "string",
-          "description": "Physical, virtual, hybrid. (Note that this may also be attached as a relationship with a GIS object)."
-        },
-        "parent_process_id": {
-          "type": "integer",
-          "description": "Reference to Process ID of the associated NEPA process(es) for this event"
-        },
-        "attendance": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Number of participants at the event"
-        },
-        "related_document_id": {
-          "type": "integer",
-          "description": "Related document ID (database field)"
-        },
-        "participation": {
-          "type": "object",
-          "description": "Container for participation data."
-        },
-        "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed. "
-        },
-        "notes": {
-          "type": "string",
-          "description": "additional notes."
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "last_updated": {
-          "type": "string",
-          "description": "This is the last update of the data record in the system."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        }
-      },
-      "additionalProperties": true
-    },
-    "case_event": {
-      "type": "object",
-      "description": "Milestones or steps within the NEPA review, tracked in a case management system or other system, such as task management tools or reporting dashboards",
-      "required": [
-        "id",
-        "parent_process_id",
-        "name",
-        "datetime",
-        "type"
-      ],
-      "properties": {
-        "id": {
-          "type": "integer",
-          "description": "database id"
-        },
-        "source": {
-          "type": "string",
-          "description": "Link to information about the event."
-        },
-        "type": {
-          "type": "string",
-          "description": "Event class (e.g., NOI, ROD)"
-        },
-        "tier": {
-          "type": "integer",
-          "description": "Optional event hierarchy (e.g., Tier 1 NOI, Tier 2 Scoping Complete, Tier 3 Task assigned to Jane Doe). "
-        },
-        "status": {
-          "type": "string",
-          "enum": [
-            "pending",
-            "completed",
-            "in progress"
-          ],
-          "description": "Pending, completed, in progress."
-        },
-        "outcome": {
-          "type": "string",
-          "description": "Result or action taken."
-        },
-        "related_document_id": {
-          "type": "integer",
-          "description": " Reference to Document ID of the document related to the event. Optional."
-        },
-        "public_access": {
-          "type": "boolean",
-          "description": "Indicates whether events can be displayed publicly. (Binary Y/N)"
-        },
-        "description": {
-          "type": "string",
-          "description": "Description of event. "
-        },
-        "assigned_entity": {
-          "type": "string",
-          "description": "Responsible individuals or agencies."
-        },
-        "following_segment_name": {
-          "type": "string",
-          "description": "Name of segment following this event (e.g. if this is \"start of scoping\" the next segment is \"scoping\")."
-        },
-        "parent_event_id": {
-          "type": "integer",
-          "description": "If applicable, the parent ID of the event. "
-        },
-        "related_engagement_id": {
-          "type": "integer",
-          "description": "Related engagement event if applicable"
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "last_updated": {
-          "type": "string",
-          "format": "date-time",
-          "description": "This is the last update of the data record in the system."
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "format": "date-time",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
+          "description": "database id",
+          "type": "integer"
         },
         "created_at": {
+          "description": "created",
           "type": "string",
-          "description": "created"
+          "format": "date-time"
         },
         "parent_process_id": {
-          "type": "integer",
-          "description": "Reference to Process ID of the associated NEPA process for this event."
+          "description": "If associated with a process, the related process ID",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
-        "name": {
-          "type": "string",
-          "description": "Name of event"
+        "type": {
+          "description": "Optional category or other classification for the type of event (e.g. public meeting, comment period, consultation period)",
+          "type": [
+            "string",
+            "null"
+          ]
         },
-        "datetime": {
-          "type": "string",
-          "description": "Date and time of event"
+        "location": {
+          "description": "Physical, virtual, hybrid. (Note that this may also be attached as a relationship with a GIS object). ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "related_document_id": {
+          "description": "Reference to Document ID of the documents released or referenced for this event.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "attendance": {
+          "description": "Participant count.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "participation": {
+          "description": "Container for participation data"
+        },
+        "notes": {
+          "description": "additional notes. ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start_datetime": {
+          "description": "Engagement start date/time",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "end_datetime": {
+          "description": "Engagement end date/time",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
         },
         "other": {
-          "type": "object",
           "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
         }
       },
-      "additionalProperties": true
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
     },
     "gis_data": {
       "type": "object",
-      "description": "Geospatial data and metadata associated with NEPA projects",
-      "required": [
-        "id"
-      ],
+      "description": "A container for location-based information, ranging from simple points to complex polygons, as well as maps and “collapsed” geospatial information",
       "properties": {
         "id": {
-          "type": "integer",
-          "description": "database id"
+          "description": "database id",
+          "type": "integer"
         },
-        "creator": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Organization or individual.",
-          "type": "string"
+        "created_at": {
+          "description": "created date",
+          "type": "string",
+          "format": "date-time"
+        },
+        "parent_project_id": {
+          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "parent_process_id": {
+          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "parent_document_id": {
+          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "parent_case_event_id": {
+          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "parent_comment_id": {
+          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "parent_engagement_id": {
+          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
           "description": "Optional description",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "extent": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
           "description": "Optional. ",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "centroid_lat": {
+          "description": "Option to specify single point or centroid for rapid plotting",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "centroid_lon": {
+          "description": "Option to specify single point or centroid for rapid plotting",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "creator": {
+          "description": "Organization or individual.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creator_contact": {
+          "description": "Contact card-type data for creator."
         },
         "notes": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
           "description": "Miscellaneous notes.",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "container_inventory": {
-          "anyOf": [
-            {
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
           "description": "Inventory of map image container and GIS data container in json format (note inventory should be attached through gis_data_element objects, which may include a list of:\n-\tFormat: GeoJSON, Shapefile, KML.\n-\tAccess Method: URL, API, direct upload.\n-\tCoordinate System: Spatial reference system.\n-\tBounding Box: Geographic extent.\n-\tPurpose: Bespoke, analysis, or base map.\n-\tReference to database: Whether this object references an identified GIS analysis in an official inventory.",
           "properties": {
             "format": {
@@ -825,873 +1148,1369 @@
             },
             "purpose": {
               "type": "string",
-              "enum": [
-                "bespoke",
-                "analysis",
-                "base map"
-              ],
               "description": "Purpose of the GIS data (project-specific, analysis, or foundational layers)"
             }
           },
-          "type": "object"
-        },
-        "parent_project_id": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
-          "type": "integer"
-        },
-        "parent_process_id": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
-          "type": "integer"
-        },
-        "parent_document_id": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
-          "type": "integer"
-        },
-        "parent_case_event_id": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
-          "type": "integer"
-        },
-        "parent_comment_id": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
-          "type": "integer"
-        },
-        "parent_engagement_id": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",
-          "type": "integer"
-        },
-        "created_at": {
-          "type": "string",
-          "description": "created date"
-        },
-        "centroid_lat": {
-          "type": "number",
-          "description": "Option to specify single point or centroid for rapid plotting"
-        },
-        "centroid_lon": {
-          "type": "number",
-          "description": "Option to specify single point or centroid for rapid plotting"
-        },
-        "creator_contact": {
-          "type": "object",
-          "description": "Contact card-type data for creator."
+          "type": [
+            "object",
+            "null"
+          ]
         },
         "map_image": {
-          "type": "object",
           "description": "map image data "
         },
         "data_container": {
-          "type": "object",
           "description": "json container for any attached GIS data"
         },
         "address": {
-          "type": "string",
-          "description": "address of centroid (if applicable)"
+          "description": "address of centroid (if applicable)",
+          "type": [
+            "string",
+            "null"
+          ]
         },
-        "last_updated": {
-          "type": "string",
-          "description": "Timestamp of last update to this dataset"
-        },
-        "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed. "
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        }
-      },
-      "additionalProperties": true
-    },
-  "gis_data_element": {
-      "type": "object",
-      "description": "Individual elements within GIS data containers with specific access and format information",
-      "properties": {
-        "id": {
-          "type": "integer",
-          "description": "database id"
-        },
-        "container_reference": {
-          "type": "string",
-          "description": "Reference to header or other information in GIS data container to locate this particular data element"
-        },
-        "access_method": {
-          "type": "string",
-          "description": "URL, API, direct upload."
-        },
-        "coordinate_system": {
-          "type": "string",
-          "description": "Spatial reference system."
-        },
-        "top_left_lat": {
-          "type": "number",
-          "description": "Geographic extent."
-        },
-        "top_left_lon": {
-          "type": "number",
-          "description": "Geographic extent."
-        },
-        "bot_right_lat": {
-          "type": "number",
-          "description": "Geographic extent."
-        },
-        "bot_right_lon": {
-          "type": "number",
-          "description": "Geographic extent."
-        },
-        "purpose": {
-          "type": "string",
-          "enum": [
-            "bespoke",
-            "analysis",
-            "base map"
+        "updated_last": {
+          "description": "Timestamp of last update to this dataset",
+          "type": [
+            "string",
+            "null"
           ],
-          "description": "1.\tBespoke GIS Data: Project-specific (boundaries, analysis areas).\n2.\tAnalysis GIS Data: Data layers used for analysis (e.g., wetlands inventory).\n3.\tBase Map Data: Foundational layers (streets, elevation).\n"
-        },
-        "data_match": {
-          "type": "string",
-          "description": "Whether this object references an identified GIS analysis in an official inventory."
-        },
-        "access_info": {
-          "type": "object",
-          "description": "instructions for access to data"
-        },
-        "created_at": {
-          "type": "string",
-          "description": "created date"
-        },
-        "parent_gis": {
-          "type": "integer",
-          "description": "Parent GIS data entity (accepts parent_gis or gis_id)"
-        },
-        "format": {
-          "type": "string",
-          "description": "GeoJSON, Shapefile, KML. (accepts format or data_type)"
+          "format": "date-time"
         },
         "other": {
-          "type": "object",
           "description": "This jsonb field should be used for additional data structures as needed. "
         },
         "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "last_updated": {
-          "type": "string",
-          "description": "This is the last update of the data record in the system."
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
         },
         "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
         }
       },
-      "additionalProperties": true
-    },
-    "user_role": {
-      "type": "object",
-      "description": "Defines stakeholders interacting with the NEPA IT system",
       "required": [
         "id",
-        "name"
+        "created_at"
       ],
+      "additionalProperties": false
+    },
+    "gis_data_element": {
+      "type": "object",
+      "description": "Inventory description for individual gis data elements.",
       "properties": {
         "id": {
-          "type": "integer",
-          "description": "database id"
-        },
-        "name": {
-          "type": "string",
-          "description": "Title of the role (Agency Staff, Public Commenter)."
-        },
-        "description": {
-          "type": "string",
-          "description": "Responsibilities and access rights."
-        },
-        "public": {
-          "type": "boolean",
-          "description": "role is a member of the broader class of public users/stakeholders"
-        },
-        "access_policy": {
-          "type": "object",
-          "description": "access policy json object"
-        },
-        "permission_descriptions": {
-          "type": "string",
-          "description": "System access levels description"
+          "description": "database id",
+          "type": "integer"
         },
         "created_at": {
+          "description": "created date",
           "type": "string",
-          "description": "created"
+          "format": "date-time"
+        },
+        "parent_gis": {
+          "description": "Parent GIS data entity",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "container_reference": {
+          "description": "Reference to header or other information in GIS data container to locate this particular data element",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "format": {
+          "description": "GeoJSON, Shapefile, KML.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access_method": {
+          "description": "URL, API, direct upload.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coordinate_system": {
+          "description": "Spatial reference system.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "top_left_lat": {
+          "description": "Geographic extent.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top_left_lon": {
+          "description": "Geographic extent.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bot_right_lat": {
+          "description": "Geographic extent.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bot_right_lon": {
+          "description": "Geographic extent.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "purpose": {
+          "description": "1.\tBespoke GIS Data: Project-specific (boundaries, analysis areas).\n2.\tAnalysis GIS Data: Data layers used for analysis (e.g., wetlands inventory).\n3.\tBase Map Data: Foundational layers (streets, elevation).\n",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_match": {
+          "description": "Whether this object references an identified GIS analysis in an official inventory.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access_info": {
+          "description": "instructions for access to data"
         },
         "other": {
-          "type": "object",
           "description": "This jsonb field should be used for additional data structures as needed. "
         },
         "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "last_updated": {
-          "type": "string",
-          "description": "This is the last update of the data record in the system."
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
         },
         "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
         }
-      }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
     },
     "legal_structure": {
       "type": "object",
-      "description": "Legal, policy, or process data guiding the NEPA process, including thresholds and conditions for level of reviews or other decision criteria",
-      "required": [
-        "id",
-        "title",
-        "citation"
-      ],
+      "description": "Legal, policy, or process data guiding the NEPA process, including thresholds and conditions for level of reviews or other decision criteria.",
       "properties": {
         "id": {
-          "type": "integer",
-          "description": "database id"
+          "description": "database id",
+          "type": "integer"
+        },
+        "created_at": {
+          "description": "created ",
+          "type": "string",
+          "format": "date-time"
         },
         "title": {
-          "type": "string",
-          "description": "Official name."
+          "description": "Official name.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "citation": {
-          "type": "string",
-          "description": "Legal reference."
+          "description": "Legal reference.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "description": {
-          "type": "string",
-          "description": "Summary and relevance."
-        },
-        "issuing_authority": {
-          "type": "string",
-          "description": "Government body."
-        },
-        "effective_date": {
-          "type": "string",
-          "format": "date",
-          "description": "Implementation date."
+          "description": "Summary and relevance.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "context": {
-          "type": "string",
-          "description": "Full text or excerpt."
+          "description": "Full text or excerpt.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "issuing_authority": {
+          "description": "Government body.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_date": {
+          "description": "Implementation date.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
         },
         "compliance_data": {
-          "type": "object",
           "description": "Procedural mandates, ideally structured as data using an ontology that includes facts (such as thresholds triggering processes), duties, and actors (e.g., FLINT frames). "
+        },
+        "url": {
+          "description": "URL of legal reference (e.g. eCFR)",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "other": {
+          "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "process_decision_payload": {
+      "type": "object",
+      "description": "Objects that deliver responses and/or results of the evaluation criteria in the process decision elements.",
+      "properties": {
+        "id": {
+          "description": "database id",
+          "type": "integer"
+        },
+        "created_at": {
+          "description": "created",
+          "type": "string",
+          "format": "date-time"
+        },
+        "process_decision_element": {
+          "description": "Relationship with process decision element ",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "process": {
+          "description": "Identifier of related process (if applicable)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Identifier of project the data is associated with. ",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "data_description": {
+          "description": "Plain-text description of the data provided about the project for this element.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evaluation_data": {
+          "description": "The data provided about the project for this element, as a JSON object matching the element's form_data schema."
+        },
+        "response": {
+          "description": "Text response to the element's question or request, when it is not structured data.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result": {
+          "description": "Result of evaluating the response against the element's criteria (e.g. pass, fail, needs review). Record a reviewer's decision as a case_event with related_decision_element_id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result_bool": {
+          "description": "Result as true or false: true if the response meets the element's criteria (passes), false if it does not.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "result_notes": {
+          "description": "Miscellaneous notes on response",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result_data": {
+          "description": "Text of the response of the evaluation (if applicable - json object)"
+        },
+        "result_source": {
+          "description": "Where the result came from: the system, rule or person that evaluated it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_payload": {
+          "description": "Parent payload ID (e.g. if this is a response to a submission, this would be the submission ID). For a revised version of the same response, use supersedes_payload_id.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "other": {
+          "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "data_annotation": {
+          "description": "Additional field for annotation related to payload",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evaluation_data_annotation": {
+          "description": "Jsonb field for additional data annotations (e.g. if the response is \"yes,\" may contain additional context or notes. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        },
+        "status": {
+          "description": "Status of this response. Recommended values: draft, submitted, complete, returned, accepted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "completed_at": {
+          "description": "When the response was completed or submitted.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "respondent": {
+          "description": "Who provided the response: a person, system or agency, as the source system identifies it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "response_basis": {
+          "description": "How the response was made, e.g. attestation (a person stated it), system (derived by a system such as a GIS screening), ai_suggested, reviewer.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "related_document_id": {
+          "description": "Reference to a Document that is evidence for this response. Optional.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "supersedes_payload_id": {
+          "description": "The earlier payload this one replaces, when a response is revised. Keep the earlier payload with is_current = false.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "is_current": {
+          "description": "False for a payload that a later payload has replaced.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "process_instance": {
+      "type": "object",
+      "description": "The Process refers to the specific type of environmental review, permit, or authorization. A process is associated with or nested beneath a project. A process will also have documents associated and nested beneath it.",
+      "properties": {
+        "id": {
+          "description": "database id",
+          "type": "integer"
+        },
+        "parent_project_id": {
+          "description": "Reference to Project ID of parent project. ",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "created_at": {
+          "description": "created",
+          "type": "string",
+          "format": "date-time"
+        },
+        "parent_process_id": {
+          "description": "If applicable, reference to Process ID of parent process",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "agency_id": {
+          "description": "Process-specific ID assigned by agency, if assigned.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "federal_id": {
+          "description": "Unique identification number (*not* database ID)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Level of NEPA review or other permit or authorization (see Permitting Council Federal Environmental Review and Authorization Inventory).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "Indicates status of process (planned, underway, paused, completed).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage": {
+          "description": "Current state of process, may be derived from the last case event with this Process ID.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start_date": {
+          "description": "Initiation date.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "complete_date": {
+          "description": "Conclusion date.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "outcome": {
+          "description": "Result (e.g., Record of Decision, permit issuance).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comment_start": {
+          "description": "Time frame for public input.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "comment_end": {
+          "description": "Time frame for public input.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "lead_agency": {
+          "description": "Federal agency that supervises preparation of the environmental documents for the project",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "joint_lead_agency": {
+          "description": "If applicable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cooperating_agencies": {
+          "description": "Cooperating agencies. ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "participating_agencies": {
+          "description": "Other involved agencies.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "description": "Miscellaneous notes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "process_model": {
+          "description": "Relationship with process model data that describes the process (if available/applicable)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "other": {
+          "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "purpose_need": {
+          "description": "",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "process_code": {
+          "description": "This is an optional field that can annotate the process instance with an agency's internal reference for coding, such as a CE code.  ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        },
+        "title": {
+          "description": "Descriptive name of the process, such as \"Big Sky Solar Right-of-Way EA\".",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "process_model": {
+      "type": "object",
+      "description": "A process model is a coded representation of a generic process, ideally in business process model notation, and/or screening criteria that define when or if the process is relevant to a project",
+      "properties": {
+        "id": {
+          "description": "database id",
+          "type": "integer"
+        },
+        "created_at": {
+          "description": "created",
+          "type": "string",
+          "format": "date-time"
+        },
+        "title": {
+          "description": "Name of process model ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Plain language description of the process model ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "description": "Miscellaneous notes on process model",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bpmn_model": {
+          "description": "Object containing the BPMN representation of the process"
+        },
+        "legal_structure_id": {
+          "description": "Reference to legal structure entity that defines the process",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "legal_structure_text": {
+          "description": "Reference to legal structure that defines the process (text, cfr reference, etc)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "screening_description": {
+          "description": "Plain language description of the screening criteria that would lead to starting the process for an individual project. ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "screening_desc_json": {
+          "description": "Plain language description of the screening criteria that would lead to starting the process for an individual project.  (json object option - this should not replace the decision element relationships)"
+        },
+        "agency": {
+          "description": "Agency responsible for carrying out this process",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_model": {
+          "description": "Reference to parent model, if applicable (i.e. if this is a subprocess or flows from a previous process)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "DMN_model": {
+          "description": "Decision model notation (in json wrapper) to structure logic for how to evaluate responses to decision elements. Optionally, each decision element may have individual DMN models.  "
+        },
+        "other": {
+          "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        },
+        "model_code": {
+          "description": "Stable code for the model that does not change between databases, e.g. \"sf299\" or \"ce-screening\". Use it, not id, to refer to a model from another system.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_kind": {
+          "description": "What kind of process the model describes and who drives it, e.g. screening, application, agency_review, manual, mirror (a process run in another system).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_version": {
+          "description": "Version of the model, as its publisher numbers it. Not the same as data_record_version, which is the version of this record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_date": {
+          "description": "Date this version of the model takes effect.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "description": "A Project represents the activity or decision requiring a NEPA review process. A project generally has a relationship with a GIS object defining its location, which is not contained in the properties below but establishes the physical footprint of the action.",
+      "properties": {
+        "id": {
+          "description": "database id",
+          "type": "integer"
+        },
+        "created_at": {
+          "description": "created",
+          "type": "string",
+          "format": "date-time"
+        },
+        "title": {
+          "description": "Descriptive name of the project.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Summary of the project’s goals and scope.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sector": {
+          "description": "High-level project category (e.g., energy, transportation, land management).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lead_agency": {
+          "description": "Federal agency that supervises preparation of the environmental documents for the project.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "participating_agencies": {
+          "description": "Other involved agencies.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "location_lat": {
+          "description": "Center/centroid of project (shortcut for plotting on a map - should attach GIS data object as well)",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "location_lon": {
+          "description": "Center/centroid of project (shortcut for plotting on a map - should attach GIS data object as well)",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "location_object": {
+          "description": "Container for more advanced location object if applicable or if this improves performance (should not replace gis data entity relationship)",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "Text description of the project location"
+            },
+            "gis_reference": {
+              "type": "string",
+              "description": "Reference to associated GIS data"
+            }
+          },
+          "required": [
+            "description"
+          ]
+        },
+        "type": {
+          "description": "Classification, a sub-type of sector (pipeline, highway, habitat restoration).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "funding": {
+          "description": "Link to federal, state, local or other funding by reference (e.g., grant program, loan guarantee, appropriated funds)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start_date": {
+          "description": "Environmental review initiation date (aggregated from process status)",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "current_status": {
+          "description": "Current phase (pre-application, underway, paused, completed) of the NEPA, permitting, or other authorization process (aggregated from process status).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sponsor": {
+          "description": "Name of responsible entity, organization, or person.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sponsor_contact": {
+          "description": "Name of responsible entity, organization, or person (contact information json object)"
+        },
+        "parent_project_id": {
+          "description": "If nesting projects, reference to the parent project's ID. ",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "location_text": {
+          "description": "Text field to specify location, eg. address. ",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "other": {
+          "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "user_role": {
+      "type": "object",
+      "description": "Defines stakeholders interacting with the NEPA IT system.",
+      "properties": {
+        "id": {
+          "description": "database id",
+          "type": "integer"
+        },
+        "created_at": {
+          "description": "created",
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "description": "Title of the role (Agency Staff, Public Commenter).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Responsibilities and access rights.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access_policy": {
+          "description": "access policy json object"
+        },
+        "permission_descriptions": {
+          "description": "System access levels description",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public": {
+          "description": "role is a member of the broader class of public users/stakeholders",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "other": {
+          "description": "This jsonb field should be used for additional data structures as needed. "
+        },
+        "record_owner_agency": {
+          "description": "This is the owner of the original data, generally the authoritative data source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_agency": {
+          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source_system": {
+          "description": "This is the system from which this data record was sent or retrieved or in which it is stored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_record_version": {
+          "description": "This is the version of this data record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_updated": {
+          "description": "This is the last update of the data record in the system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_timestamp": {
+          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "identifiers": {
+          "description": "Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/identifier"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "value"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The namespace the value is unique in: the system, registry or agency program that assigned it. Prefer a URI the issuer controls, such as https://permits.example.gov/cases. Two identifiers are the same only if both system and value match. A record lists a pair at most once, but other records may carry the same pair."
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The identifier as the system writes it, such as ROW-2026-0117. Always a string, even when it looks like a number."
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Recommended when known. What kind of identifier this is, so a reader can pick the right one without knowing the system. Any lowercase value is allowed; common values are: source_record (the record's id in the system it came from), case_number, federal_id, tracking_id (for example a permitting dashboard), document_number (for example an EIS or Federal Register number), registry_id, doi, label (a human-facing name used as a key)."
+        },
+        "label": {
+          "type": "string",
+          "description": "A human-readable name for the identifier, such as Agency case number."
+        },
+        "entity": {
+          "type": "string",
+          "description": "What the identifier names in that system, when it is a different kind of record than this one. For example, a project's identifier in a case system may name the case, not the project."
+        },
+        "assigner": {
+          "type": "string",
+          "description": "The organization that assigned the identifier, when the system does not make it obvious."
         },
         "url": {
           "type": "string",
           "format": "uri",
-          "description": "URL of legal reference (e.g. eCFR)"
+          "description": "Where the identified record can be viewed, if anywhere."
         },
-        "created_at": {
+        "status": {
           "type": "string",
-          "description": "created "
+          "enum": [
+            "active",
+            "superseded",
+            "retired"
+          ],
+          "default": "active",
+          "description": "active: in use. superseded: replaced by another identifier in the same system; keep it so old references still resolve. retired: no longer valid."
         },
-        "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed. "
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "last_updated": {
-          "type": "string",
-          "description": "This is the last update of the data record in the system."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        }
-      }
-    },
-    "decision_element": {
-      "type": "object",
-      "description": "Individual criteria or conditions used in NEPA decision-making processes",
-      "required": [
-        "id",
-        "process_model",
-        "title",
-        "description"
-      ],
-      "properties": {
-        "id": {
-          "type": "integer",
-          "description": "database id"
-        },
-        "measure": {
-          "type": "string",
-          "description": "A description of the type of thing being measured in the criteria (e.g. threshold of contamination)"
-        },
-        "intersect": {
-          "type": "boolean",
-          "description": "If the spatial relationship is a simple intersection (e.g. floodplain)"
-        },
-        "spatial_reference": {
-          "type": "object",
-          "description": " A container for reference to the screening criteria (e.g. api call for wetland data)"
-        },
-        "form_text": {
-          "type": "string",
-          "description": "Text data to display on a screening form for a user to input data"
-        },
-        "form_response_desc": {
-          "type": "string",
-          "description": "A description of the type of response expected on the form (e.g. text, select from list, number)"
-        },
-        "form_data": {
-          "type": "object",
-          "description": "Formatted response for a formbuilder application (e.g. likert scale, number, etc)"
-        },
-        "evaluation_method": {
-          "type": "string",
-          "description": "A description of how the response is matched against the condition and what the results could be. "
-        },
-        "evaluation_dmn": {
-          "type": "object",
-          "description": "Decision Model Notation description of evaluation of decision element."
-        },
-        "threshold": {
-          "type": "number",
-          "description": "numeric value of the triggering measure (if applicable)"
-        },
-        "spatial": {
-          "type": "boolean",
-          "description": "Whether the criterion is a spatial relationship"
-        },
-        "category": {
-          "type": "string",
-          "description": "The category of the process decision element, such as limitation, condition, core, or extraordinary circumstances."
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "last_updated": {
+        "assigned_at": {
           "type": "string",
           "format": "date-time",
-          "description": "This is the last update of the data record in the system."
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "format": "date-time",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        },
-        "expected_evaluation_data": {
-          "type": "object",
-          "description": "This is a description of the expected data that will be used to evaluate the decision element, such as a list of possible responses or a schema for the data."
-        },
-        "response_data": {
-          "type": "object",
-          "description": "This jsonb field should contain the structure of data that will be returned by the logic engine - for example, if the response will be a json object containing a series of boolean yes/no indicators, this should specify the schema."
-        },
-        "created_at": {
-          "type": "string",
-          "description": "created"
-        },
-        "process_model": {
-          "type": "integer",
-          "description": "Parent process model"
-        },
-        "legal_structure_id": {
-          "type": "integer",
-          "description": "If applicable, legal structure related to specific criteria"
-        },
-        "title": {
-          "type": "string",
-          "description": "Name of element"
-        },
-        "description": {
-          "type": "string",
-          "description": "Plain language description of the criterion"
-        },
-        "process_model_internal_reference_id": {
-          "type": "string",
-          "description": "Process models may have complex decision trees - this string can reference the specific piece of the process model that this decision element applies to. "
-        },
-        "parent_decision_element_id": {
-          "type": "integer",
-          "description": "If this decision element depends on another decision element (e.g. if answer a is yes, ask question b), this field can be used to reference the parent decision element. "
-        },
-        "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed. "
+          "description": "When the identifier was assigned or first recorded here."
         }
-      },
-      "additionalProperties": true
-    },
-    "process_model": {
-      "type": "object",
-      "description": "Template or framework for NEPA processes",
-      "required": [
-        "id",
-        "title",
-        "description"
-      ],
-      "properties": {
-        "id": {
-          "type": "integer",
-          "description": "database id"
-        },
-        "description": {
-          "type": "string",
-          "description": "Plain language description of the process model "
-        },
-        "bpmn_model": {
-          "type": "object",
-          "description": "Object containing the BPMN representation of the process"
-        },
-        "legal_structure_text": {
-          "type": "string",
-          "description": "Reference to legal structure that defines the process (text, cfr reference, etc)"
-        },
-        "screening_description": {
-          "type": "string",
-          "description": "Plain language description of the screening criteria that would lead to starting the process for an individual project. "
-        },
-        "agency": {
-          "type": "string",
-          "description": "Agency responsible for carrying out this process"
-        },
-        "DMN_model": {
-          "type": "object",
-          "description": "Decision model notation (in json wrapper) to structure logic for how to evaluate responses to decision elements. Optionally, each decision element may have individual DMN models.  "
-        },
-        "parent_model": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to parent model, if applicable (i.e. if this is a subprocess or flows from a previous process)",
-          "type": "integer"
-        },
-        "created_at": {
-          "type": "string",
-          "description": "created"
-        },
-        "title": {
-          "type": "string",
-          "description": "Name of process model "
-        },
-        "notes": {
-          "type": "string",
-          "description": "Miscellaneous notes on process model"
-        },
-        "legal_structure_id": {
-          "type": "integer",
-          "description": "Reference to legal structure entity that defines the process"
-        },
-        "screening_desc_json": {
-          "type": "object",
-          "description": "Plain language description of the screening criteria that would lead to starting the process for an individual project.  (json object option - this should not replace the decision element relationships)"
-        },
-        "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed. "
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "last_updated": {
-          "type": "string",
-          "description": "This is the last update of the data record in the system."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        }
-      },
-      "additionalProperties": true
-    },
-    "process_decision_payload": {
-      "type": "object",
-      "description": "Data package containing decision-making information",
-      "required": [
-        "id",
-        "process"
-      ],
-      "properties": {
-        "id": {
-          "type": "integer",
-          "description": "Database primary key identifier"
-        },
-
-        "created_at": {
-          "type": "string",
-          "description": "created"
-        },
-        "process": {
-          "type": "integer",
-          "description": "Reference to the associated process (accepts process field as integer)"
-        },
-        "evaluation_data": {
-          "type": "object",
-          "description": "The actual decision data payload"
-        },
-        "data_description": {
-          "type": "string",
-          "description": "Description of the payload data"
-        },
-        "response": {
-          "type": "string",
-          "description": "Response from the decision process"
-        },
-        "result": {
-          "type": "string",
-          "description": "Result of the decision"
-        },
-        "result_bool": {
-          "type": "boolean",
-          "description": "Boolean result of the decision"
-        },
-        "result_notes": {
-          "type": "string",
-          "description": "Notes about the decision result"
-        },
-        "result_data": {
-          "type": "object",
-          "description": "Data associated with the result"
-        },
-        "result_source": {
-          "type": "string",
-          "description": "Source of the decision result"
-        },
-        "data_annotation": {
-          "type": "string",
-          "description": "Annotations on the payload data"
-        },
-        "evaluation_data_annotation": {
-          "type": "object",
-          "description": "Annotations on the evaluation data"
-        },
-        "process_decision_element": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to the decision element this payload responds to"
-        },
-        "project": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to the project this decision payload is associated with"
-        },
-        "parent_payload": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Reference to parent payload ID (e.g., if this is a response to a submission)"
-        },
-        
-        "other": {
-          "type": "object",
-          "description": "This jsonb field should be used for additional data structures as needed. "
-        },
-        "record_owner_agency": {
-          "type": "string",
-          "description": "This is the owner of the original data, generally the authoritative data source."
-        },
-        "data_source_agency": {
-          "type": "string",
-          "description": "This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
-        },
-        "data_source_system": {
-          "type": "string",
-          "description": "This is the system from which this data record was sent or retrieved or in which it is stored."
-        },
-        "data_record_version": {
-          "type": "string",
-          "description": "This is the version of this data record."
-        },
-        "last_updated": {
-          "type": "string",
-          "description": "This is the last update of the data record in the system."
-        },
-        "retrieved_timestamp": {
-          "type": "string",
-          "description": "This is the timestamp of a retrieval or transmission (e.g. responding to an API call)."
-        }
-      },
-      "additionalProperties": true
-    }
-  },
-  "type": "object",
-  "properties": {
-    "projects": {
-      "anyOf": [
-        {
-          "type": "array",
-          "description": "Collection of NEPA projects",
-          "items": {
-            "$ref": "#/definitions/project"
-          }
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "processe_instances": {
-      "type": "array",
-      "description": "Collection of NEPA processes",
-      "items": {
-        "$ref": "#/definitions/process_instance"
-      }
-    },
-    "documents": {
-      "type": "array",
-      "description": "Collection of NEPA documents",
-      "items": {
-        "$ref": "#/definitions/document"
-      }
-    },
-    "comments": {
-      "type": "array",
-      "description": "Collection of public comments",
-      "items": {
-        "$ref": "#/definitions/comment"
-      }
-    },
-    "engagements": {
-      "type": "array",
-      "description": "Collection of public engagement events",
-      "items": {
-        "$ref": "#/definitions/engagement"
-      }
-    },
-    "case_events": {
-      "type": "array",
-      "description": "Collection of case events",
-      "items": {
-        "$ref": "#/definitions/case_event"
-      }
-    },
-    "gis_data": {
-      "type": "array",
-      "description": "Collection of GIS data",
-      "items": {
-        "anyOf": [
-          {
-            "$ref": "#/definitions/gis_data"
-          },
-          {
-            "type": "object",
-            "not": {
-              "required": [
-                "gis_id"
-              ]
-            }
-          }
-        ]
-      }
-    },
-    "gis_data_elements": {
-      "type": "array",
-      "description": "Collection of GIS data elements",
-      "items": {
-        "$ref": "#/definitions/gis_data_element"
-      }
-    },
-    "user_roles": {
-      "type": "array",
-      "description": "Collection of user roles",
-      "items": {
-        "$ref": "#/definitions/user_role"
-      }
-    },
-    "decision_elements": {
-      "type": "array",
-      "description": "Collection of decision elements",
-      "items": {
-        "$ref": "#/definitions/decision_element"
-      }
-    },
-    "process_models": {
-      "type": "array",
-      "description": "Collection of process models",
-      "items": {
-        "$ref": "#/definitions/process_model"
-      }
-    },
-    "process_decision_payloads": {
-      "type": "array",
-      "description": "Collection of decision payloads",
-      "items": {
-        "$ref": "#/definitions/process_decision_payload"
-      }
-    },
-    "legal_structures": {
-      "type": "array",
-      "description": "Collection of legal structures",
-      "items": {
-        "$ref": "#/definitions/legal_structure"
       }
     }
-  },
-  "dependencies": {
-    "processes": [
-      "projects"
-    ],
-    "documents": [
-      "process_instances"
-    ],
-    "comments": [
-      "documents"
-    ],
-    "engagements": [
-      "process_instances"
-    ],
-    "case_events": [
-      "process_instances"
-    ]
-  },
-  "additionalProperties": true
+  }
 }

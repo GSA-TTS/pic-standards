@@ -1,0 +1,48 @@
+{
+  "contract_version": "1.0",
+  "message_id": "0d6c1b7e-4f3a-4c2b-8e9d-000000000008",
+  "sent_at": "2026-03-11T16:40:00Z",
+  "sender": {
+    "system": "applicant-portal.example"
+  },
+  "grant_id": "5b0f6f0a-2d7c-4c8e-9a51-0e7e3c1d9b42",
+  "process": {
+    "model_code": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 2
+  },
+  "payload": {
+    "type": "write",
+    "bundle": {
+      "case_event": [
+        {
+          "parent_process_id": 9001,
+          "parent_project_id": 8001,
+          "parent_event_id": 9210,
+          "type": "message",
+          "name": "Re: Question about the right-of-way width",
+          "description": "Only during construction. We have reduced the permanent width to 30 feet.",
+          "status": "completed",
+          "tier": 3,
+          "assigned_entity": "agency",
+          "actor": "Mesa Valley Water Cooperative",
+          "actor_type": "applicant",
+          "from_party": "applicant",
+          "to_party": "agency",
+          "response_required": false,
+          "public_access": false,
+          "datetime": "2026-03-11T16:40:00Z",
+          "data_source_system": "applicant-portal.example"
+        },
+        {
+          "id": 9210,
+          "status": "completed",
+          "outcome": "Answered"
+        }
+      ]
+    }
+  }
+}

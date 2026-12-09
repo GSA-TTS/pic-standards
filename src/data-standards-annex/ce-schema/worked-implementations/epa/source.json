@@ -1,0 +1,640 @@
+{
+  "adopted_categorical_exclusions": [
+    {
+      "adopted_from_agency": "U.S. Department of Energy",
+      "adopted_from_agency_abbreviation": "DOE",
+      "adopted_from_citation": "10 CFR part 1021, subpart D, appendix B, B1.35",
+      "adopted_from_locator": "10 CFR part 1021, subpart D, appendix B, B1.35",
+      "adopted_from_source_exclusion_id": "cb08c8ef-a9df-5f57-87bc-33f7cde5965c",
+      "adopted_text": "The siting, construction, modification, and operation of recycling or compostable material drop-off, collection, and transfer stations on or contiguous to a previously disturbed or developed area and in an area where such a facility would be consistent with existing zoning requirements. The stations would have appropriate facilities and procedures established in accordance with applicable requirements for the handling of recyclable or compostable materials and household hazardous waste (such as paint and pesticides). Except as specified above, the collection of hazardous waste for disposal and the processing of recyclable or compostable materials are not included in this class of actions.",
+      "adoption_authority_citation": "NEPA section 109, 42 U.S.C. 4336c",
+      "adoption_notice_date": "2024-03-22",
+      "adoption_notice_url": "https://www.federalregister.gov/d/2024-06051",
+      "adoption_scope": "full",
+      "effective_from": "2024-03-22",
+      "notes": "EPA adopted this categorical exclusion for EPA programs and funding opportunities, including the Solid Waste Infrastructure for Recycling (SWIFR) Grant Program (89 FR 20470, March 22, 2024). EPA's notice cites DOE's 10 CFR part 1021 numbering; DOE's current procedures list this CE as B1.35.",
+      "references": [
+        {
+          "citation": "89 FR 20470, Notice of adoption",
+          "document_date": "2024-03-22",
+          "role": "adoption",
+          "source_kind": "adoption_notice",
+          "url": "https://www.federalregister.gov/d/2024-06051"
+        }
+      ],
+      "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+    }
+  ],
+  "agency": {
+    "abbreviation": "EPA",
+    "legal_reference": {
+      "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+      "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6"
+    },
+    "name": "U.S. Environmental Protection Agency"
+  },
+  "catalog": {
+    "is_complete_catalog": false,
+    "name": "EPA NEPA Implementing Procedures (40 CFR part 6)",
+    "scope": "agency"
+  },
+  "categorical_exclusions": {
+    "core_exclusions": [
+      {
+        "adopted": false,
+        "ce_core": "Actions at EPA owned or operated facilities involving routine facility maintenance, repair, and grounds-keeping; minor rehabilitation, restoration, renovation, or revitalization of existing facilities; functional replacement of equipment; acquisition and installation of equipment; or construction of new minor ancillary facilities adjacent to or on the same property as existing facilities.",
+        "citation": "40 CFR 6.204(a)(1)(i)",
+        "identity": {
+          "legacy_ids": [
+            "EPA-1--1-1"
+          ],
+          "status": "bootstrap"
+        },
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "6.204(a)(1)(i)",
+            "role": "basis",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(a)(1)(i)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda",
+        "status": "active"
+      },
+      {
+        "adopted": false,
+        "ce_core": "Procedural, ministerial, administrative, financial, personnel, and management actions necessary to support the normal conduct of EPA business.",
+        "citation": "40 CFR 6.204(a)(2)(i)",
+        "identity": {
+          "legacy_ids": [
+            "EPA-1--2-6"
+          ],
+          "status": "bootstrap"
+        },
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "6.204(a)(2)(i)",
+            "role": "basis",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(a)(2)(i)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d",
+        "status": "active"
+      },
+      {
+        "adopted": true,
+        "ce_core": "The siting, construction, modification, and operation of recycling or compostable material drop-off, collection, and transfer stations on or contiguous to a previously disturbed or developed area and in an area where such a facility would be consistent with existing zoning requirements. The stations would have appropriate facilities and procedures established in accordance with applicable requirements for the handling of recyclable or compostable materials and household hazardous waste (such as paint and pesticides). Except as specified above, the collection of hazardous waste for disposal and the processing of recyclable or compostable materials are not included in this class of actions.",
+        "citation": "89 FR 20470 (adopting DOE 10 CFR part 1021, subpart D, appendix B, B1.35)",
+        "identity": {
+          "status": "provisional"
+        },
+        "references": [
+          {
+            "citation": "89 FR 20470, Notice of adoption",
+            "document_date": "2024-03-22",
+            "role": "adoption",
+            "source_kind": "adoption_notice",
+            "url": "https://www.federalregister.gov/d/2024-06051"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b",
+        "status": "active"
+      }
+    ],
+    "exclusion_conditions": [
+      {
+        "condition_id": "documentation-40cfr6.204-a-1",
+        "condition_text": "(1) Certain actions eligible for categorical exclusion require the Responsible Official to document a determination that a categorical exclusion applies. The documentation must include: A brief description of the proposed action; a statement identifying the categorical exclusion that applies to the action; and a statement explaining why no extraordinary circumstances apply to the proposed action. The Responsible Official must make a copy of the determination document available to the public upon request. The categorical exclusions requiring this documentation are listed in paragraphs (a)(1)(i) through (a)(1)(v) of this section.",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "6.204(a)(1)",
+            "role": "condition",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(a)(1)"
+          }
+        ],
+        "requirement_type": "documentation_requirement",
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "condition_id": "integral-elements-2024-06051",
+        "condition_text": "(1) Threaten a violation of applicable statutory, regulatory, or permit requirements for environment, safety, and health, or similar requirements of EPA or Executive orders;\n(2) Require siting and construction or major expansion of waste storage, disposal, recovery, or treatment facilities (including incinerators), but the proposal may include categorically excluded waste storage, disposal, recovery, or treatment actions or facilities;\n(3) Disturb hazardous substances, pollutants, contaminants, or CERCLA excluded petroleum and natural gas products that preexist in the environment such that there would be uncontrolled or unpermitted releases;\n(4) Have the potential to cause significant impacts on environmentally sensitive resources. An environmentally sensitive resource is typically a resource that has been identified as needing protection through Executive Order, statute, or regulation by Federal, State, or local government, or a federally recognized Indian Tribe. An action may be categorically excluded if, although sensitive resources are present, the action would not have the potential to cause significant impacts on those resources (such as construction of a building with its foundation well above a sole-source aquifer or upland surface soil removal on a site that has wetlands). Environmentally sensitive resources include, but are not limited to:\n(i) Property (such as sites, buildings, structures, and objects) of historic, archeological, or architectural significance designated by a Federal, State, or local government, federally recognized Indian Tribe, or Native Hawaiian organization, or property determined to be eligible for listing on the National Register of Historic Places;\n(ii) Federally listed threatened or endangered species or their habitat (including critical habitat) or federally proposed or candidate species or their habitat (Endangered Species Act); State listed or State-proposed endangered or threatened species or their habitat; federally-protected marine mammals and Essential Fish Habitat (Marine Mammal Protection Act; Magnuson-Stevens Fishery Conservation and Management Act); and otherwise federally-protected species (such as the Bald and Golden Eagle Protection Act or the Migratory Bird Treaty Act);\n(iii) Floodplains and wetlands;\n(iv) Areas having a special designation such as federally and State designated wilderness areas, national parks, national monuments, national natural landmarks, wild and scenic rivers, State and Federal wildlife refuges, scenic areas (such as National Scenic and Historic Trails or National Scenic Areas), and marine sanctuaries;\n(v) Prime or unique farmland, or other farmland of statewide or local importance, as defined at 7 CFR 658.2(a), ``Farmland Protection Policy Act: Definitions,'' or its successor;\n(vi) Special sources of water (such as sole-source aquifers, wellhead protection areas, and other water sources that are vital in a region); and\n(vii) Tundra, coral reefs, or rain forests; or\n(5) Involve genetically engineered organisms, synthetic biology, governmentally designated noxious weeds, or invasive species, unless the proposed activity would be contained or confined in a manner designed and operated to prevent unauthorized release into the environment and conducted in accordance with applicable requirements, such as those of the Department of Agriculture, EPA, and the National Institutes of Health.",
+        "references": [
+          {
+            "citation": "89 FR 20470, Notice of adoption",
+            "document_date": "2024-03-22",
+            "locator": "10 CFR part 1021, subpart D, appendix B (integral elements, as modified for EPA)",
+            "role": "condition",
+            "source_kind": "adoption_notice",
+            "url": "https://www.federalregister.gov/d/2024-06051"
+          }
+        ],
+        "requirement_type": "application_condition",
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "condition_id": "previously-disturbed-2024-06051",
+        "condition_text": "“Previously disturbed or developed” refers to land that has been changed such that its functioning ecological processes have been and remain altered by human activity. The phrase encompasses areas that have been transformed from natural cover to nonnative species or a managed state, including, but not limited to, utility and electric power transmission corridors and rights-of-way, and other areas where active utilities and currently used roads are readily available. 10 CFR 1021.410(g)(1).",
+        "references": [
+          {
+            "citation": "89 FR 20470, Notice of adoption",
+            "document_date": "2024-03-22",
+            "locator": "10 CFR 1021.410(g)(1)",
+            "role": "condition",
+            "source_kind": "adoption_notice",
+            "url": "https://www.federalregister.gov/d/2024-06051"
+          }
+        ],
+        "requirement_type": "interpretive_guidance",
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      }
+    ],
+    "exclusion_details": [
+      {
+        "display_title": "Routine maintenance and minor construction at EPA facilities",
+        "header": "40 CFR 6.204(a)(1)(i) — Routine maintenance and minor construction at EPA facilities",
+        "section_header": "Actions that require a documented determination (40 CFR 6.204(a)(1))",
+        "section_header_id": "header-40cfr6.204-a-1",
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda",
+        "source_url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(a)(1)(i)"
+      },
+      {
+        "display_title": "Procedural, administrative and management actions",
+        "header": "40 CFR 6.204(a)(2)(i) — Procedural, administrative and management actions",
+        "section_header": "Actions that do not require a documented determination (40 CFR 6.204(a)(2))",
+        "section_header_id": "header-40cfr6.204-a-2",
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d",
+        "source_url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(a)(2)(i)"
+      },
+      {
+        "display_title": "Drop-off, collection and transfer facilities for recyclable materials",
+        "header": "Adopted from DOE 10 CFR part 1021, subpart D, appendix B, B1.35 — Drop-off, collection and transfer facilities for recyclable materials",
+        "intro_text": "EPA intends to apply CE B1.35 to support proposals for the siting, construction, modification, and operation of recycling or compostable material drop-off, collection, and transfer station projects. Activities under this CE may be undertaken directly by EPA or be financed in whole or in part through Federal funding opportunities, including those administered by the SWIFR Program. The siting, construction, modification, and operation of drop-off, collection, and transfer stations must be on or contiguous to a previously disturbed or developed area, in an area where such a facility would be consistent with existing zoning requirements, and the stations would have appropriate facilities and procedures established in accordance with applicable requirements for the handling of recyclable or compostable materials and households hazardous waste (such as paint and pesticides). EPA will also review each proposal for the limitations in applying the CE to ensure that the proposal is within the scope of the CE and will not involve the collection of hazardous waste for disposal or the processing of recyclable or compostable materials.",
+        "section_header": "Categorical exclusions adopted from other agencies (NEPA section 109)",
+        "section_header_id": "header-adopted",
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b",
+        "source_url": "https://www.federalregister.gov/d/2024-06051"
+      }
+    ],
+    "exclusion_extraordinary_circumstances": [
+      {
+        "circumstance_text": "(1) The proposed action is known or expected to have potentially significant environmental impacts on the quality of the human environment either individually or cumulatively over time.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-1",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(1)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(1)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(2) The proposed action is known or expected to have disproportionately high and adverse human health or environmental effects on any community, including minority communities, low-income communities, or federally-recognized Indian tribal communities.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-2",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(2)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(2)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(3) The proposed action is known or expected to significantly affect federally listed threatened or endangered species or their critical habitat.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-3",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(3)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(3)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(4) The proposed action is known or expected to significantly affect national natural landmarks or any property with nationally significant historic, architectural, prehistoric, archeological, or cultural value, including but not limited to, property listed on or eligible for the National Register of Historic Places.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-4",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(4)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(4)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(5) The proposed action is known or expected to significantly affect environmentally important natural resource areas such as wetlands, floodplains, significant agricultural lands, aquifer recharge zones, coastal zones, barrier islands, wild and scenic rivers, and significant fish or wildlife habitat.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-5",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(5)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(5)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(6) The proposed action is known or expected to cause significant adverse air quality effects.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-6",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(6)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(6)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(7) The proposed action is known or expected to have a significant effect on the pattern and type of land use (industrial, commercial, agricultural, recreational, residential) or growth and distribution of population including altering the character of existing residential areas, or may not be consistent with state or local government, or federally-recognized Indian tribe approved land use plans or federal land management plans.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-7",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(7)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(7)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(8) The proposed action is known or expected to cause significant public controversy about a potential environmental impact of the proposed action.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-8",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(8)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(8)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(9) The proposed action is known or expected to be associated with providing financial assistance to a federal agency through an interagency agreement for a project that is known or expected to have potentially significant environmental impacts.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-9",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(9)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(9)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(10) The proposed action is known or expected to conflict with federal, state or local government, or federally-recognized Indian tribe environmental, resource-protection, or land-use laws or regulations.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-10",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(10)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(10)"
+          }
+        ],
+        "source_exclusion_id": "dd42e607-37bd-55a7-b943-7f34bfebffda"
+      },
+      {
+        "circumstance_text": "(1) The proposed action is known or expected to have potentially significant environmental impacts on the quality of the human environment either individually or cumulatively over time.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-1",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(1)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(1)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(2) The proposed action is known or expected to have disproportionately high and adverse human health or environmental effects on any community, including minority communities, low-income communities, or federally-recognized Indian tribal communities.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-2",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(2)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(2)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(3) The proposed action is known or expected to significantly affect federally listed threatened or endangered species or their critical habitat.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-3",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(3)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(3)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(4) The proposed action is known or expected to significantly affect national natural landmarks or any property with nationally significant historic, architectural, prehistoric, archeological, or cultural value, including but not limited to, property listed on or eligible for the National Register of Historic Places.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-4",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(4)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(4)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(5) The proposed action is known or expected to significantly affect environmentally important natural resource areas such as wetlands, floodplains, significant agricultural lands, aquifer recharge zones, coastal zones, barrier islands, wild and scenic rivers, and significant fish or wildlife habitat.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-5",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(5)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(5)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(6) The proposed action is known or expected to cause significant adverse air quality effects.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-6",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(6)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(6)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(7) The proposed action is known or expected to have a significant effect on the pattern and type of land use (industrial, commercial, agricultural, recreational, residential) or growth and distribution of population including altering the character of existing residential areas, or may not be consistent with state or local government, or federally-recognized Indian tribe approved land use plans or federal land management plans.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-7",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(7)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(7)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(8) The proposed action is known or expected to cause significant public controversy about a potential environmental impact of the proposed action.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-8",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(8)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(8)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(9) The proposed action is known or expected to be associated with providing financial assistance to a federal agency through an interagency agreement for a project that is known or expected to have potentially significant environmental impacts.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-9",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(9)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(9)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "(10) The proposed action is known or expected to conflict with federal, state or local government, or federally-recognized Indian tribe environmental, resource-protection, or land-use laws or regulations.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-10",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(10)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(10)"
+          }
+        ],
+        "source_exclusion_id": "3baf3dcb-dec8-57af-a196-3f2a14a7770d"
+      },
+      {
+        "circumstance_text": "When applying these CEs, EPA will evaluate the proposed action to ensure consideration of the integral elements listed above. In addition, in considering extraordinary circumstances, EPA will consider whether the proposed action has the potential to result in significant effects as described in DOE's extraordinary circumstances listed at 10 CFR 1021.410(b)(2). DOE defines extraordinary circumstances as unique situations presented by specific proposals, including, but not limited to, scientific controversy about the environmental effects of the proposal; uncertain effects or effects involving unique or unknown risks; and unresolved conflicts concerning alternative uses of available resources. In addition, EPA will consider its list of extraordinary circumstances as described at 40 CFR 6.204(b).",
+        "extraordinary_circumstance_id": "ec-adoption-fe88f274",
+        "references": [
+          {
+            "citation": "89 FR 20470, Notice of adoption",
+            "document_date": "2024-03-22",
+            "role": "extraordinary_circumstance",
+            "source_kind": "adoption_notice",
+            "url": "https://www.federalregister.gov/d/2024-06051"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(1) The proposed action is known or expected to have potentially significant environmental impacts on the quality of the human environment either individually or cumulatively over time.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-1",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(1)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(1)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(2) The proposed action is known or expected to have disproportionately high and adverse human health or environmental effects on any community, including minority communities, low-income communities, or federally-recognized Indian tribal communities.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-2",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(2)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(2)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(3) The proposed action is known or expected to significantly affect federally listed threatened or endangered species or their critical habitat.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-3",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(3)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(3)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(4) The proposed action is known or expected to significantly affect national natural landmarks or any property with nationally significant historic, architectural, prehistoric, archeological, or cultural value, including but not limited to, property listed on or eligible for the National Register of Historic Places.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-4",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(4)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(4)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(5) The proposed action is known or expected to significantly affect environmentally important natural resource areas such as wetlands, floodplains, significant agricultural lands, aquifer recharge zones, coastal zones, barrier islands, wild and scenic rivers, and significant fish or wildlife habitat.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-5",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(5)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(5)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(6) The proposed action is known or expected to cause significant adverse air quality effects.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-6",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(6)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(6)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(7) The proposed action is known or expected to have a significant effect on the pattern and type of land use (industrial, commercial, agricultural, recreational, residential) or growth and distribution of population including altering the character of existing residential areas, or may not be consistent with state or local government, or federally-recognized Indian tribe approved land use plans or federal land management plans.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-7",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(7)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(7)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(8) The proposed action is known or expected to cause significant public controversy about a potential environmental impact of the proposed action.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-8",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(8)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(8)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(9) The proposed action is known or expected to be associated with providing financial assistance to a federal agency through an interagency agreement for a project that is known or expected to have potentially significant environmental impacts.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-9",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(9)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(9)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      },
+      {
+        "circumstance_text": "(10) The proposed action is known or expected to conflict with federal, state or local government, or federally-recognized Indian tribe environmental, resource-protection, or land-use laws or regulations.",
+        "extraordinary_circumstance_id": "ec-40cfr6.204-b-10",
+        "references": [
+          {
+            "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+            "locator": "40 CFR 6.204(b)(10)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "regulation",
+            "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6/subpart-B/section-6.204#p-6.204(b)(10)"
+          }
+        ],
+        "source_exclusion_id": "fe88f274-f62e-41e4-b4ec-e253cd0d376b"
+      }
+    ]
+  },
+  "published": {
+    "current_as_of": "2026-10-29",
+    "last_updated": "2024-04-15",
+    "version": "2024-04"
+  },
+  "references": [
+    {
+      "citation": "40 CFR part 6, EPA Procedures for Implementing NEPA",
+      "role": "basis",
+      "source_kind": "regulation",
+      "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-6"
+    },
+    {
+      "citation": "EPA Compliance with the National Environmental Policy Act",
+      "role": "related",
+      "source_kind": "guidance",
+      "url": "https://www.epa.gov/nepa/epa-compliance-national-environmental-policy-act"
+    }
+  ],
+  "schema_version": "1.2"
+}

@@ -1,0 +1,538 @@
+{
+  "project": [
+    {
+      "id": 2001,
+      "created_at": "2026-02-02T15:00:00Z",
+      "title": "Mesa Valley water pipeline",
+      "description": "A 12-inch buried water pipeline connecting the Mesa Valley wells to the town storage tank.",
+      "sector": "water",
+      "lead_agency": "Example Land Agency",
+      "location_lat": 38.584,
+      "location_lon": -112.072,
+      "type": "pipeline",
+      "start_date": "2026-09-01",
+      "current_status": "completed",
+      "sponsor": "Mesa Valley Water Cooperative",
+      "location_text": "Mesa Valley, 6 miles east of Junction",
+      "data_source_system": "applicant-portal",
+      "identifiers": [
+        {
+          "system": "https://applicant-portal.example",
+          "value": "APP-2026-0042",
+          "type": "source_record",
+          "label": "Applicant portal reference",
+          "entity": "application"
+        }
+      ]
+    }
+  ],
+  "process_instance": [
+    {
+      "id": 3001,
+      "parent_project_id": 2001,
+      "title": "Mesa Valley water pipeline right-of-way",
+      "created_at": "2026-02-02T15:00:01Z",
+      "type": "Right-of-way grant",
+      "status": "completed",
+      "stage": "approved",
+      "lead_agency": "Example Land Agency",
+      "process_model": 101,
+      "data_source_system": "applicant-portal",
+      "start_date": "2026-02-04",
+      "complete_date": "2026-02-12",
+      "outcome": "Approved",
+      "agency_id": "ROW-2026-0117",
+      "identifiers": [
+        {
+          "system": "https://agency-permitting-system.example/cases",
+          "value": "ROW-2026-0117",
+          "type": "case_number",
+          "label": "Agency case number",
+          "assigner": "Example Land Agency"
+        }
+      ]
+    }
+  ],
+  "gis_data": [
+    {
+      "id": 4001,
+      "created_at": "2026-02-03T16:10:00Z",
+      "parent_project_id": 2001,
+      "description": "Proposed pipeline route",
+      "centroid_lat": 38.584,
+      "centroid_lon": -112.072,
+      "creator": "Mesa Valley Water Cooperative",
+      "data_container": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Proposed pipeline route"
+            },
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -112.101,
+                  38.571
+                ],
+                [
+                  -112.083,
+                  38.579
+                ],
+                [
+                  -112.061,
+                  38.588
+                ],
+                [
+                  -112.043,
+                  38.597
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "other": {
+        "role": "project_location",
+        "crs": "EPSG:4326"
+      },
+      "data_source_system": "applicant-portal"
+    }
+  ],
+  "document": [
+    {
+      "id": 5001,
+      "created_at": "2026-02-03T16:20:00Z",
+      "parent_process_id": 3001,
+      "title": "Biological survey of the proposed route",
+      "publish_date": "2026-01-28",
+      "prepared_by": "High Desert Ecological Consulting",
+      "status": "final",
+      "public_access": false,
+      "document_type": "Supporting document",
+      "document_files": [
+        {
+          "file_name": "mesa-valley-biological-survey.pdf",
+          "media_type": "application/pdf",
+          "size_bytes": 482113,
+          "sha256": "ec4f35e402eef0e872683ef2c7e75e36053977feaf13d89e3f7b670cfff18615",
+          "url": "https://files.applicant-portal.example/projects/2001/mesa-valley-biological-survey.pdf"
+        }
+      ],
+      "data_source_system": "applicant-portal"
+    },
+    {
+      "id": 5002,
+      "created_at": "2026-02-12T17:04:00Z",
+      "parent_process_id": 3001,
+      "title": "Right-of-way grant, Mesa Valley water pipeline",
+      "publish_date": "2026-02-12",
+      "prepared_by": "Example Land Agency",
+      "status": "issued",
+      "public_access": true,
+      "document_type": "Decision",
+      "data_source_system": "agency-permitting-system"
+    }
+  ],
+  "process_decision_payload": [
+    {
+      "id": 6001,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1011,
+      "process": 3001,
+      "project": 2001,
+      "status": "accepted",
+      "completed_at": "2026-02-04T18:30:00Z",
+      "respondent": "Mesa Valley Water Cooperative",
+      "response_basis": "attestation",
+      "evaluation_data": {
+        "title": "Mesa Valley water pipeline",
+        "description": "A 12-inch buried water pipeline connecting the Mesa Valley wells to the town storage tank.",
+        "sector": "water",
+        "type": "pipeline",
+        "sponsor": "Mesa Valley Water Cooperative",
+        "location_text": "Mesa Valley, 6 miles east of Junction",
+        "start_date": "2026-09-01"
+      },
+      "result": "Approved",
+      "result_bool": true,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1",
+      "result_source": "agency-permitting-system"
+    },
+    {
+      "id": 6002,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1012,
+      "process": 3001,
+      "project": 2001,
+      "status": "accepted",
+      "completed_at": "2026-02-04T18:30:00Z",
+      "respondent": "Mesa Valley Water Cooperative",
+      "response_basis": "attestation",
+      "evaluation_data": {
+        "applicant_name": "Mesa Valley Water Cooperative",
+        "mailing_address": "100 Main Street, Junction, UT 84740",
+        "phone": "435-555-0142",
+        "email": "permits@mesavalleywater.example",
+        "applicant_type": "corporation"
+      },
+      "result": "Approved",
+      "result_bool": true,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1",
+      "result_source": "agency-permitting-system"
+    },
+    {
+      "id": 6003,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1013,
+      "process": 3001,
+      "project": 2001,
+      "status": "accepted",
+      "completed_at": "2026-02-11T16:45:00Z",
+      "respondent": "Mesa Valley Water Cooperative",
+      "response_basis": "attestation",
+      "evaluation_data": {
+        "facility_description": "Buried 12-inch PVC water line with two access manholes. A 30-foot permanent width covers the trench and an access track; a further 20 feet is needed only during construction.",
+        "length_miles": 3.4,
+        "width_feet": 30,
+        "term_years": 30,
+        "legal_description": "T. 28 S., R. 4 W., sections 12 and 13, Salt Lake Meridian",
+        "location_gis_data_id": 4001
+      },
+      "result": "Approved",
+      "result_bool": true,
+      "result_notes": "Revised width accepted.",
+      "data_source_system": "applicant-portal",
+      "data_record_version": "2",
+      "result_source": "agency-permitting-system"
+    },
+    {
+      "id": 6004,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1014,
+      "process": 3001,
+      "project": 2001,
+      "status": "accepted",
+      "completed_at": "2026-02-04T18:30:00Z",
+      "respondent": "Mesa Valley Water Cooperative",
+      "response_basis": "attestation",
+      "evaluation_data": {
+        "affected_resources": "Temporary ground disturbance in the trench corridor; the route avoids the two known archaeological sites.",
+        "wildlife_effects": "No listed species found during the January survey; work avoids the spring nesting season.",
+        "hazardous_materials": false,
+        "attachment_document_ids": [
+          5001
+        ]
+      },
+      "result": "Approved",
+      "result_bool": true,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1",
+      "result_source": "agency-permitting-system"
+    },
+    {
+      "id": 6005,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1015,
+      "process": 3001,
+      "project": 2001,
+      "status": "accepted",
+      "completed_at": "2026-02-04T18:30:00Z",
+      "respondent": "Mesa Valley Water Cooperative",
+      "response_basis": "attestation",
+      "evaluation_data": {
+        "certified": true,
+        "signer_name": "Dana Ortiz, General Manager",
+        "signed_date": "2026-02-04"
+      },
+      "result": "Approved",
+      "result_bool": true,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1",
+      "result_source": "agency-permitting-system"
+    }
+  ],
+  "case_event": [
+    {
+      "id": 7001,
+      "created_at": "2026-02-02T15:00:03Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-02T15:00:03Z",
+      "type": "application_started",
+      "name": "Application started",
+      "description": "The applicant started a Right-of-Way Application (SF-299).",
+      "tier": 2,
+      "assigned_entity": "applicant",
+      "actor": "Mesa Valley Water Cooperative",
+      "actor_type": "applicant",
+      "data_source_system": "applicant-portal"
+    },
+    {
+      "id": 7002,
+      "created_at": "2026-02-04T18:30:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-04T18:30:00Z",
+      "type": "application_submitted",
+      "name": "Application submitted",
+      "description": "All five sections were completed and submitted for agency review.",
+      "tier": 2,
+      "assigned_entity": "agency",
+      "actor": "Mesa Valley Water Cooperative",
+      "actor_type": "applicant",
+      "following_segment_name": "Agency review",
+      "data_source_system": "applicant-portal"
+    },
+    {
+      "id": 7003,
+      "created_at": "2026-02-05T14:00:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-05T14:00:00Z",
+      "type": "application_received",
+      "name": "Application received",
+      "description": "The agency received the application and started its review.",
+      "tier": 1,
+      "assigned_entity": "agency",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "following_segment_name": "Agency review",
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7004,
+      "created_at": "2026-02-09T21:00:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-09T21:00:00Z",
+      "type": "section_reviewed",
+      "name": "Section approved: sf299.project",
+      "description": null,
+      "tier": 2,
+      "outcome": "Approved",
+      "assigned_entity": "agency",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "related_decision_element_id": 1011,
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7005,
+      "created_at": "2026-02-09T21:00:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-09T21:00:00Z",
+      "type": "section_reviewed",
+      "name": "Section approved: sf299.applicant",
+      "description": null,
+      "tier": 2,
+      "outcome": "Approved",
+      "assigned_entity": "agency",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "related_decision_element_id": 1012,
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7006,
+      "created_at": "2026-02-09T21:00:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-09T21:00:00Z",
+      "type": "section_reviewed",
+      "name": "Section rejected: sf299.right-of-way",
+      "description": "A 50-foot permanent width is more than a buried water line normally needs. Please justify it or reduce it.",
+      "tier": 2,
+      "outcome": "Rejected",
+      "assigned_entity": "agency",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "related_decision_element_id": 1013,
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7007,
+      "created_at": "2026-02-09T21:00:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-09T21:00:00Z",
+      "type": "section_reviewed",
+      "name": "Section approved: sf299.environmental",
+      "description": null,
+      "tier": 2,
+      "outcome": "Approved",
+      "assigned_entity": "agency",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "related_decision_element_id": 1014,
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7008,
+      "created_at": "2026-02-09T21:00:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-09T21:00:00Z",
+      "type": "section_reviewed",
+      "name": "Section approved: sf299.certification",
+      "description": null,
+      "tier": 2,
+      "outcome": "Approved",
+      "assigned_entity": "agency",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "related_decision_element_id": 1015,
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7009,
+      "created_at": "2026-02-09T21:05:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-09T21:05:00Z",
+      "type": "information_requested",
+      "name": "Application returned",
+      "description": "One section needs changes: Right-of-Way Description and Location.",
+      "tier": 1,
+      "outcome": "Returned",
+      "assigned_entity": "applicant",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "other": {
+        "sections_rejected": [
+          "sf299.right-of-way"
+        ]
+      },
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7010,
+      "created_at": "2026-02-09T21:06:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-09T21:06:00Z",
+      "type": "message",
+      "name": "Question about the right-of-way width",
+      "description": "Do you need the full 50 feet after construction, or only while the trench is open?",
+      "tier": 3,
+      "outcome": "Answered",
+      "assigned_entity": "applicant",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "from_party": "agency",
+      "to_party": "applicant",
+      "response_required": true,
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7011,
+      "created_at": "2026-02-11T16:40:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-11T16:40:00Z",
+      "type": "message",
+      "parent_event_id": 7010,
+      "name": "Re: Question about the right-of-way width",
+      "description": "Only during construction. We have reduced the permanent width to 30 feet.",
+      "tier": 3,
+      "assigned_entity": "agency",
+      "actor": "Mesa Valley Water Cooperative",
+      "actor_type": "applicant",
+      "from_party": "applicant",
+      "to_party": "agency",
+      "response_required": false,
+      "data_source_system": "applicant-portal"
+    },
+    {
+      "id": 7012,
+      "created_at": "2026-02-11T16:45:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-11T16:45:00Z",
+      "type": "information_received",
+      "name": "Application resubmitted",
+      "description": "The applicant revised Right-of-Way Description and Location and resubmitted.",
+      "tier": 1,
+      "assigned_entity": "agency",
+      "actor": "Mesa Valley Water Cooperative",
+      "actor_type": "applicant",
+      "other": {
+        "sections_changed": [
+          "sf299.right-of-way"
+        ]
+      },
+      "data_source_system": "applicant-portal"
+    },
+    {
+      "id": 7013,
+      "created_at": "2026-02-12T17:00:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-12T17:00:00Z",
+      "type": "section_reviewed",
+      "name": "Section approved: sf299.right-of-way",
+      "description": "Revised width accepted.",
+      "tier": 2,
+      "outcome": "Approved",
+      "assigned_entity": "agency",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "related_decision_element_id": 1013,
+      "data_source_system": "agency-permitting-system"
+    },
+    {
+      "id": 7014,
+      "created_at": "2026-02-12T17:05:00Z",
+      "parent_process_id": 3001,
+      "parent_project_id": 2001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-12T17:05:00Z",
+      "type": "authorization_decision",
+      "name": "Application approved",
+      "description": "All sections approved. The right-of-way grant is attached.",
+      "tier": 1,
+      "outcome": "approved",
+      "assigned_entity": "applicant",
+      "actor": "Example Land Agency",
+      "actor_type": "agency",
+      "related_document_id": 5002,
+      "data_source_system": "agency-permitting-system"
+    }
+  ]
+}

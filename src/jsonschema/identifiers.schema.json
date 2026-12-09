@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://permitting.innovation.gov/schemas/v1.3.0/identifiers.schema.json",
+  "title": "Identifiers",
+  "description": "Version 1.3. The identifiers column on every table: other identifiers for the same record, each issued by a named system. A record keeps its database id; these let other systems, registries and labels find it. Modelled on HL7 FHIR Identifier and schema.org identifier.",
+  "type": ["array", "null"],
+  "items": { "$ref": "#/definitions/identifier" },
+  "definitions": {
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "value"],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The namespace the value is unique in: the system, registry or agency program that assigned it. Prefer a URI the issuer controls, such as https://permits.example.gov/cases. Two identifiers are the same only if both system and value match. A record lists a pair at most once, but other records may carry the same pair."
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The identifier as the system writes it, such as ROW-2026-0117. Always a string, even when it looks like a number."
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Recommended when known. What kind of identifier this is, so a reader can pick the right one without knowing the system. Any lowercase value is allowed; common values are: source_record (the record's id in the system it came from), case_number, federal_id, tracking_id (for example a permitting dashboard), document_number (for example an EIS or Federal Register number), registry_id, doi, label (a human-facing name used as a key)."
+        },
+        "label": {
+          "type": "string",
+          "description": "A human-readable name for the identifier, such as Agency case number."
+        },
+        "entity": {
+          "type": "string",
+          "description": "What the identifier names in that system, when it is a different kind of record than this one. For example, a project's identifier in a case system may name the case, not the project."
+        },
+        "assigner": {
+          "type": "string",
+          "description": "The organization that assigned the identifier, when the system does not make it obvious."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Where the identified record can be viewed, if anywhere."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "superseded", "retired"],
+          "default": "active",
+          "description": "active: in use. superseded: replaced by another identifier in the same system; keep it so old references still resolve. retired: no longer valid."
+        },
+        "assigned_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the identifier was assigned or first recorded here."
+        }
+      }
+    }
+  }
+}

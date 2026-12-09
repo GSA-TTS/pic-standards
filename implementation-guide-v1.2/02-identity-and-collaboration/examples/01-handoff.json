@@ -1,0 +1,110 @@
+{
+  "contract_version": "1.0",
+  "message_id": "0d6c1b7e-4f3a-4c2b-8e9d-000000000001",
+  "sent_at": "2026-03-02T15:10:00Z",
+  "sender": {
+    "system": "applicant-portal.example"
+  },
+  "grant_id": "5b0f6f0a-2d7c-4c8e-9a51-0e7e3c1d9b42",
+  "process": {
+    "model_key": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001
+  },
+  "payload": {
+    "type": "handoff",
+    "bundle": {
+      "project": [
+        {
+          "id": 2001,
+          "created_at": "2026-02-02T15:00:00Z",
+          "title": "Mesa Valley water pipeline",
+          "description": "A 12-inch buried water pipeline connecting the Mesa Valley wells to the town storage tank.",
+          "sector": "water",
+          "lead_agency": "Example Land Agency",
+          "location_lat": 38.584,
+          "location_lon": -112.072,
+          "type": "pipeline",
+          "start_date": "2026-09-01",
+          "sponsor": "Mesa Valley Water Cooperative",
+          "location_text": "Mesa Valley, 6 miles east of Junction",
+          "data_source_system": "applicant-portal",
+          "other": {
+            "portal_reference": "APP-2026-0042"
+          }
+        }
+      ],
+      "gis_data": [
+        {
+          "id": 4001,
+          "created_at": "2026-02-03T16:10:00Z",
+          "parent_project_id": 2001,
+          "description": "Proposed pipeline route",
+          "centroid_lat": 38.584,
+          "centroid_lon": -112.072,
+          "creator": "Mesa Valley Water Cooperative",
+          "data_container": {
+            "type": "FeatureCollection",
+            "features": [
+              {
+                "type": "Feature",
+                "properties": {
+                  "name": "Proposed pipeline route"
+                },
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -112.101,
+                      38.571
+                    ],
+                    [
+                      -112.083,
+                      38.579
+                    ],
+                    [
+                      -112.061,
+                      38.588
+                    ],
+                    [
+                      -112.043,
+                      38.597
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          "other": {
+            "role": "project_location",
+            "crs": "EPSG:4326"
+          },
+          "data_source_system": "applicant-portal"
+        }
+      ],
+      "document": [
+        {
+          "id": 5001,
+          "created_at": "2026-02-03T16:20:00Z",
+          "parent_process_id": 3001,
+          "title": "Biological survey of the proposed route",
+          "publish_date": "2026-01-28",
+          "prepared_by": "High Desert Ecological Consulting",
+          "status": "final",
+          "public_access": false,
+          "document_type": "Supporting document",
+          "document_files": [
+            {
+              "file_name": "mesa-valley-biological-survey.pdf",
+              "media_type": "application/pdf",
+              "size_bytes": 482113,
+              "sha256": "ec4f35e402eef0e872683ef2c7e75e36053977feaf13d89e3f7b670cfff18615",
+              "url": "https://files.applicant-portal.example/projects/2001/mesa-valley-biological-survey.pdf"
+            }
+          ],
+          "data_source_system": "applicant-portal"
+        }
+      ]
+    }
+  }
+}

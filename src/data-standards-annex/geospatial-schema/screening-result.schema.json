@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/screening-result.schema.json",
+  "title": "ScreeningResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "footprint", "layers", "catalogue_versions"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "run_id": { "type": ["string", "null"] },
+    "run_at": { "type": ["string", "null"], "format": "date-time" },
+    "catalog_version": {
+      "type": ["string", "null"],
+      "description": "Legacy single value or registry version. Use catalogue_versions for catalogue-specific provenance."
+    },
+    "catalogue_versions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Map of every loaded catalog_id to the exact catalogue version used for this run."
+    },
+
+    "footprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "crs", "geometry"],
+      "properties": {
+        "type": { "type": "string", "enum": ["Feature"] },
+        "crs": { "type": "string", "description": "EPSG code string, ex EPSG:4326" },
+        "geometry": { "type": "object", "description": "GeoJSON geometry object (Polygon or MultiPolygon preferred)." },
+        "properties": { "type": ["object", "null"], "additionalProperties": true }
+      }
+    },
+
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "catalogue_entry_id",
+          "catalogue_ids",
+          "screening_readiness",
+          "status",
+          "metrics"
+        ],
+        "properties": {
+          "catalogue_entry_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Identifier of the selected registry entry, including candidates and data needs."
+          },
+          "data_layer_id": {
+            "type": ["string", "null"],
+            "description": "Operational DataLayer identifier. Null for entries that cannot be screened."
+          },
+          "catalogue_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Loaded catalogues through which this layer was selected."
+          },
+          "screening_readiness": {
+            "type": "string",
+            "enum": ["ready", "not_ready", "not_screenable"]
+          },
+          "status": { "type": "string", "enum": ["ok", "warning", "error", "skipped"] },
+          "message": { "type": ["string", "null"] },
+
+          "metrics": {
+            "type": ["object", "null"],
+            "description": "Spatial metrics. Null when status is error or skipped so unavailable analysis cannot be mistaken for a negative finding. A service that returns features records intersects and feature_count; a service that answers a question instead (such as \"within 0.1 miles of a wetland?\") records answer.",
+            "additionalProperties": false,
+            "anyOf": [
+              { "required": ["intersects", "feature_count"] },
+              { "required": ["answer"] }
+            ],
+            "properties": {
+              "answer": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "required": ["value"],
+                "description": "The answer from a screening service that reports yes or no for a question instead of returning features. An answer the service did not compute is not a no: record the layer as skipped or error with metrics null.",
+                "properties": {
+                  "value": { "type": "string", "enum": ["yes", "no"] },
+                  "question": { "type": ["string", "null"], "description": "The question as the service states it." },
+                  "distance_m": {
+                    "type": ["number", "null"],
+                    "exclusiveMinimum": 0,
+                    "description": "The search distance the question uses, in meters, if it has one."
+                  },
+                  "source": { "type": ["string", "null"], "description": "The service and question key, such as nepassist:NWIWetlands." }
+                }
+              },
+              "intersects": { "type": "boolean" },
+              "feature_count": { "type": "integer", "minimum": 0 },
+
+              "intersect_area_m2": { "type": ["number", "null"], "minimum": 0 },
+              "intersect_length_m": { "type": ["number", "null"], "minimum": 0 },
+              "min_distance_m": { "type": ["number", "null"], "minimum": 0 },
+
+              "proximity": {
+                "type": ["array", "null"],
+                "description": "Counts and query status for each policy-specific distance evaluated independently from direct intersection.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["distance_m", "feature_count", "status"],
+                  "properties": {
+                    "distance_m": { "type": "number", "exclusiveMinimum": 0 },
+                    "feature_count": { "type": "integer", "minimum": 0 },
+                    "status": { "type": "string", "enum": ["ok", "error"] },
+                    "message": { "type": ["string", "null"] }
+                  }
+                }
+              },
+
+              "attributes_sample": {
+                "type": ["array", "null"],
+                "items": { "type": "object", "additionalProperties": true },
+                "description": "Optional sample of feature attributes for policy predicates."
+              },
+
+              "raster_sample": {
+                "type": ["object", "null"],
+                "additionalProperties": true,
+                "description": "Optional raster sample results (value, stats, histogram, etc)."
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "screening_readiness": { "const": "ready" } },
+              "required": ["screening_readiness"]
+            },
+            "then": {
+              "required": ["data_layer_id"],
+              "properties": { "data_layer_id": { "type": "string", "minLength": 1 } }
+            },
+            "else": {
+              "properties": {
+                "data_layer_id": { "type": "null" },
+                "status": { "const": "skipped" },
+                "metrics": { "type": "null" }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": { "enum": ["ok", "warning"] }
+              },
+              "required": ["status"]
+            },
+            "then": {
+              "properties": { "metrics": { "type": "object" } }
+            },
+            "else": {
+              "properties": { "metrics": { "type": "null" } }
+            }
+          }
+        ]
+      }
+    },
+
+    "policy_evaluations": {
+      "type": "array",
+      "default": [],
+      "description": "Policy evaluation records. Outcomes may represent a match, non-match, or indeterminate state only when the catalogue defines them explicitly.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy_id",
+          "catalog_id",
+          "data_layer_id",
+          "evaluation_state",
+          "condition_matched",
+          "outcomes",
+          "message",
+          "references"
+        ],
+        "properties": {
+          "policy_id": { "type": "string", "minLength": 1 },
+          "catalog_id": {
+            "type": ["string", "null"],
+            "description": "Catalogue profile that supplied the evaluated policy."
+          },
+          "data_layer_id": { "type": "string", "minLength": 1 },
+          "evaluation_state": {
+            "type": "string",
+            "enum": ["completed", "indeterminate", "not_evaluated"]
+          },
+          "condition_matched": {
+            "type": ["boolean", "null"],
+            "description": "True or false only when evaluation_state is completed; otherwise null."
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {
+              "$ref": "https://example.org/schemas/policy-outcome.schema.json"
+            }
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Context for the evaluation, including a non-match or indeterminate explanation."
+          },
+          "references": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Citations or authority references copied into the result for interpretation and audit."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "evaluation_state": { "const": "completed" } },
+              "required": ["evaluation_state"]
+            },
+            "then": {
+              "properties": { "condition_matched": { "type": "boolean" } }
+            },
+            "else": {
+              "properties": { "condition_matched": { "type": "null" } }
+            }
+          },
+          {
+            "if": {
+              "properties": { "evaluation_state": { "const": "not_evaluated" } },
+              "required": ["evaluation_state"]
+            },
+            "then": {
+              "properties": { "outcomes": { "maxItems": 0 } }
+            }
+          }
+        ]
+      }
+    },
+    "document_fields": {
+      "type": "array",
+      "default": [],
+      "description": "Document fields filled from the document_text of the emitted outcomes, after combining. One entry per document and field.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document", "field", "value", "sources"],
+        "properties": {
+          "document": { "type": "string", "minLength": 1 },
+          "field": { "type": "string", "minLength": 1 },
+          "value": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The policy outcomes whose text produced the value, in policy evaluation order.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["policy_id", "outcome_code"],
+              "properties": {
+                "policy_id": { "type": "string", "minLength": 1 },
+                "outcome_code": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

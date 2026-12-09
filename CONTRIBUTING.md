@@ -10,7 +10,6 @@ To contribute to this project, use the feedback tools on the [Permitting Innovat
 
 We want to ensure a welcoming environment for all of our projects. Our staff follow the [TTS Code of Conduct](https://handbook.tts.gsa.gov/about-us/code-of-conduct/) and all contributors should do the same.
 
-
 As part of a U.S. government agency, the General Services Administration (GSA)’s Technology Transformation Services (TTS) takes seriously our responsibility to protect the public’s information, including financial and personal information, from unwarranted disclosure. 
 
 ## Public domain

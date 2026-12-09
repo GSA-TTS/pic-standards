@@ -1,0 +1,89 @@
+{
+  "contract_version": "1.0",
+  "message_id": "0d6c1b7e-4f3a-4c2b-8e9d-000000000004",
+  "sent_at": "2026-03-09T21:06:05Z",
+  "sender": {
+    "system": "agency-permitting-system.example"
+  },
+  "grant_id": "5b0f6f0a-2d7c-4c8e-9a51-0e7e3c1d9b42",
+  "process": {
+    "model_key": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 2
+  },
+  "payload": {
+    "type": "notify",
+    "bundle": {
+      "process_instance": [
+        {
+          "id": 9001,
+          "stage": "returned",
+          "status": "underway",
+          "data_record_version": "2"
+        }
+      ],
+      "process_decision_payload": [
+        {
+          "id": 9103,
+          "process_decision_element": 1013,
+          "result": "Rejected",
+          "result_bool": false,
+          "result_notes": "A 50-foot permanent width is more than a buried water line normally needs. Please justify it or reduce it.",
+          "other": {
+            "fields": {
+              "width_feet": {
+                "version": 1,
+                "updated_at": "2026-03-03T17:20:00Z",
+                "via": "applicant-portal.example"
+              }
+            }
+          }
+        }
+      ],
+      "case_event": [
+        {
+          "id": 9209,
+          "created_at": "2026-03-09T21:05:00Z",
+          "parent_process_id": 9001,
+          "public_access": false,
+          "status": "completed",
+          "datetime": "2026-03-09T21:05:00Z",
+          "source": "agency-permitting-system.example",
+          "type": "application_returned",
+          "name": "Application returned",
+          "tier": 1,
+          "outcome": "Returned",
+          "assigned_entity": "applicant",
+          "description": "One section needs changes: Right-of-Way Description and Location.",
+          "other": {
+            "sections_rejected": [
+              "sf299.right-of-way"
+            ]
+          }
+        },
+        {
+          "id": 9210,
+          "created_at": "2026-03-09T21:06:00Z",
+          "parent_process_id": 9001,
+          "public_access": false,
+          "status": "pending",
+          "datetime": "2026-03-09T21:06:00Z",
+          "source": "agency-permitting-system.example",
+          "type": "message",
+          "name": "Question about the right-of-way width",
+          "tier": 3,
+          "assigned_entity": "applicant",
+          "description": "Do you need the full 50 feet after construction, or only while the trench is open?",
+          "other": {
+            "from": "agency",
+            "to": "applicant",
+            "requires_response": true
+          }
+        }
+      ]
+    }
+  }
+}

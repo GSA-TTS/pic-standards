@@ -1,0 +1,96 @@
+{
+  "contract_version": "1.0",
+  "message_id": "0d6c1b7e-4f3a-4c2b-8e9d-000000000002",
+  "sent_at": "2026-03-03T17:20:00Z",
+  "sender": {
+    "system": "applicant-portal.example"
+  },
+  "grant_id": "5b0f6f0a-2d7c-4c8e-9a51-0e7e3c1d9b42",
+  "process": {
+    "model_code": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 0
+  },
+  "payload": {
+    "type": "write",
+    "bundle": {
+      "process_decision_payload": [
+        {
+          "id": 9101,
+          "process_decision_element": 1011,
+          "status": "draft",
+          "respondent": "Mesa Valley Water Cooperative",
+          "response_basis": "attestation",
+          "evaluation_data": {
+            "title": "Mesa Valley water pipeline",
+            "description": "A 12-inch buried water pipeline connecting the Mesa Valley wells to the town storage tank.",
+            "sector": "water",
+            "type": "pipeline",
+            "sponsor": "Mesa Valley Water Cooperative",
+            "location_text": "Mesa Valley, 6 miles east of Junction",
+            "start_date": "2026-09-01"
+          }
+        },
+        {
+          "id": 9102,
+          "process_decision_element": 1012,
+          "status": "draft",
+          "respondent": "Mesa Valley Water Cooperative",
+          "response_basis": "attestation",
+          "evaluation_data": {
+            "applicant_name": "Mesa Valley Water Cooperative",
+            "mailing_address": "100 Main Street, Junction, UT 84740",
+            "phone": "435-555-0142",
+            "email": "permits@mesavalleywater.example",
+            "applicant_type": "corporation"
+          }
+        },
+        {
+          "id": 9103,
+          "process_decision_element": 1013,
+          "status": "draft",
+          "respondent": "Mesa Valley Water Cooperative",
+          "response_basis": "attestation",
+          "evaluation_data": {
+            "facility_description": "Buried 12-inch PVC water line with two access manholes.",
+            "length_miles": 3.4,
+            "width_feet": 50,
+            "term_years": 30,
+            "legal_description": "T. 28 S., R. 4 W., sections 12 and 13, Salt Lake Meridian",
+            "location_gis_data_id": 8401
+          }
+        },
+        {
+          "id": 9104,
+          "process_decision_element": 1014,
+          "status": "draft",
+          "respondent": "Mesa Valley Water Cooperative",
+          "response_basis": "attestation",
+          "evaluation_data": {
+            "affected_resources": "Temporary ground disturbance in the trench corridor; the route avoids the two known archaeological sites.",
+            "wildlife_effects": "No listed species found during the January survey; work avoids the spring nesting season.",
+            "hazardous_materials": false,
+            "attachment_document_ids": [
+              8501
+            ]
+          }
+        },
+        {
+          "id": 9105,
+          "process_decision_element": 1015,
+          "status": "draft",
+          "respondent": "Mesa Valley Water Cooperative",
+          "response_basis": "attestation",
+          "evaluation_data": {
+            "certified": true,
+            "signer_name": "Dana Ortiz, General Manager",
+            "signed_date": "2026-02-04"
+          }
+        }
+      ]
+    }
+  }
+}

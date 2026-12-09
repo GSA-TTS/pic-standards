@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/policy-outcome.schema.json",
+  "title": "PolicyOutcome",
+  "description": "A catalogue-defined policy interpretation associated with an explicit evaluation state. Outcomes may include zero or more optional actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["outcome_code", "applies_when", "label", "classification", "narrative"],
+  "properties": {
+    "outcome_code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Stable code within the owning policy. It describes the outcome without prescribing a universal vocabulary."
+    },
+    "applies_when": {
+      "type": "string",
+      "enum": [
+        "condition_matched",
+        "condition_not_matched",
+        "evaluation_indeterminate"
+      ],
+      "description": "Evaluation state for which the catalogue explicitly defines this outcome. Implementations must not infer an inverse outcome."
+    },
+    "label": { "type": "string", "minLength": 1 },
+    "classification": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Profile-defined classification such as screening_flag, informational, procedural, or consultation."
+    },
+    "basis_type": {
+      "type": ["string", "null"],
+      "enum": [
+        "authority_text",
+        "implementing_guidance",
+        "policy_interpretation",
+        "screening_practice",
+        "interim_interpretation",
+        "unknown",
+        null
+      ],
+      "description": "Characterizes the basis for the outcome so an interim shortcut is distinguishable from definitive guidance."
+    },
+    "basis_description": {
+      "type": ["string", "null"],
+      "description": "Optional explanation of how the outcome was derived or why it remains provisional."
+    },
+    "narrative": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable interpretation of this outcome."
+    },
+    "actions": {
+      "type": "array",
+      "default": [],
+      "description": "Optional next steps associated with the outcome. Human review is one possible action, not a built-in policy result.",
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "document_text": {
+      "type": "array",
+      "default": [],
+      "description": "Text this outcome contributes to fields of a document, such as the record of a categorical exclusion. Applied only when the outcome is emitted, so a document never receives text for an evaluation state the catalogue did not define.",
+      "items": { "$ref": "#/$defs/document_text" }
+    }
+  },
+  "$defs": {
+    "document_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document", "field", "text"],
+      "properties": {
+        "document": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "description": "Key of the target document or form, defined by the workflow profile, such as ce_record or screening_report."
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Key of the field within that document, as the workflow profile names it."
+        },
+        "text": {
+          "type": "string",
+          "description": "Text to place in the field. {{path}} placeholders are replaced with values from the evaluation: policy.* (the policy statement), layer.* (the data layer), metrics.* (the layer metrics) and result.* (the layer result status and message). A missing value renders as an empty string."
+        },
+        "combine": {
+          "type": "string",
+          "enum": ["append", "set"],
+          "default": "append",
+          "description": "How text from several outcomes for the same field combines. append: every text, one per line, in policy evaluation order. set: one value, from the entry with the highest priority. All entries for one field must use the same mode."
+        },
+        "priority": {
+          "type": "integer",
+          "default": 0,
+          "description": "For combine set: the entry with the highest priority supplies the value; ties go to the first in policy evaluation order. For a yes/no field, give the matched outcome a higher priority than the not-matched one, so any matched layer wins."
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_type", "label"],
+      "properties": {
+        "action_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Extensible action code such as human_review, consultation, permit_analysis, or collect_data."
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": ["string", "null"] },
+        "disposition": {
+          "type": ["string", "null"],
+          "enum": ["informational", "recommended", "required", "conditional", null]
+        },
+        "organization": { "type": ["string", "null"] },
+        "role": { "type": ["string", "null"] },
+        "parameters": {
+          "type": ["object", "null"],
+          "additionalProperties": true,
+          "description": "Action-specific parameters interpreted by the applicable workflow profile."
+        }
+      }
+    }
+  }
+}

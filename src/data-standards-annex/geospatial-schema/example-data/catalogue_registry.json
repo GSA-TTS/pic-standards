@@ -1,0 +1,144 @@
+{
+  "registry_version": "catalogue-registry-v0.2-example",
+  "default_catalogue_ids": ["example-environmental-screening"],
+  "catalogues": [
+    {
+      "catalog_id": "example-environmental-screening",
+      "catalog_version": "geospatial-catalog-v0.2-example",
+      "name": "Example Environmental Screening Catalogue",
+      "organization": "Example Program",
+      "description": "Operational layers and illustrative policy interpretations.",
+      "catalogue_type": "screening",
+      "authority_references": [
+        {
+          "citation": "Example authority citation",
+          "url": null,
+          "description": "Illustrative catalogue-level authority only."
+        }
+      ],
+      "keywords": ["environmental screening", "wetlands", "critical habitat"],
+      "resource_area_ids": ["ra-example-wetlands"],
+      "visibility": "public",
+      "entry_order": ["usfws-nwi"],
+      "published_at": null,
+      "metadata": {}
+    },
+    {
+      "catalog_id": "example-planning-inventory",
+      "catalog_version": "example-planning-inventory-v1",
+      "name": "Example Planning Inventory",
+      "organization": "Example Partner",
+      "description": "A second profile demonstrating shared layers and an explicit data need.",
+      "catalogue_type": "hybrid",
+      "authority_references": [],
+      "keywords": ["planning", "inventory"],
+      "resource_area_ids": ["ra-example-wetlands", "ra-example-agriculture"],
+      "visibility": "public",
+      "entry_order": ["usfws-nwi", "need-agricultural-capability"],
+      "published_at": null,
+      "metadata": {}
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "usfws-nwi",
+      "catalog_ids": [
+        "example-environmental-screening",
+        "example-planning-inventory"
+      ],
+      "name": "National Wetlands Inventory",
+      "description": "Mapped wetlands and deepwater habitats used for early screening.",
+      "record_type": "operational_layer",
+      "resource_area_ids": ["ra-example-wetlands"],
+      "screening_readiness": "ready",
+      "readiness_message": "Operational endpoint and screening behavior verified.",
+      "data_gaps": [],
+      "source_references": ["example-source-inventory#candidate-wetlands"],
+      "operational_layer": {
+        "data_layer_id": "usfws-nwi",
+        "resource_area": "Wetlands",
+        "data_name": "National Wetlands Inventory",
+        "data_layer_name": "NWI_Wetlands",
+        "primary": true,
+        "source": "USFWS",
+        "description": "Mapped wetlands and deepwater habitats used for early screening. Not a jurisdictional determination.",
+        "last_updated": "2025-11-15T00:00:00Z",
+        "layer_owner_org": "USFWS",
+        "geometry_type": "polygon",
+        "spatial_reference": "EPSG:4326",
+        "access_endpoints": [
+          {
+            "type": "ArcGISFeatureService",
+            "url": "https://example.gov/arcgis/rest/services/NWI/FeatureServer/0",
+            "auth": "public",
+            "layer_identifier": "0",
+            "role": "both",
+            "capabilities": [
+              "view_map", "view_legend", "get_extent", "identify", "query_features",
+              "spatial_filter", "attribute_filter", "describe_fields", "statistics", "download_features"
+            ]
+          }
+        ],
+        "screening_endpoints": [
+          {
+            "type": "intersect",
+            "url": "https://example.gov/arcgis/rest/services/NWI/FeatureServer/0/query"
+          }
+        ],
+        "keywords": ["wetlands", "screening"],
+        "visibility": "public"
+      }
+    },
+    {
+      "entry_id": "need-agricultural-capability",
+      "catalog_ids": ["example-planning-inventory"],
+      "name": "Agricultural land capability data need",
+      "description": "The source inventory identifies a screening need but no candidate dataset.",
+      "record_type": "data_need",
+      "resource_area_ids": ["ra-example-agriculture"],
+      "screening_readiness": "not_screenable",
+      "readiness_message": "No source layer or queryable endpoint has been identified.",
+      "data_gaps": ["dataset_not_identified"],
+      "source_references": ["example-source-inventory#need-agricultural-capability"],
+      "operational_layer": null
+    }
+  ],
+  "policies": [
+    {
+      "policy_id": "wetlands-example-screening",
+      "catalog_id": "example-environmental-screening",
+      "data_layer_id": "usfws-nwi",
+      "policy_name": "Example wetlands intersection screening",
+      "jurisdiction": "Example jurisdiction",
+      "organization": "Example Program",
+      "reference": "Example citation; verify against the applicable authority and guidance",
+      "narrative": "An intersection is an early screening signal, not a jurisdictional determination.",
+      "outcomes": [
+        {
+          "outcome_code": "additional_review_indicated",
+          "applies_when": "condition_matched",
+          "label": "Additional review indicated",
+          "classification": "screening_flag",
+          "basis_type": "interim_interpretation",
+          "narrative": "The mapped layer intersects the project footprint; apply the catalogue's documented next-step guidance.",
+          "actions": []
+        },
+        {
+          "outcome_code": "no_mapped_findings",
+          "applies_when": "condition_not_matched",
+          "label": "No mapped findings",
+          "classification": "informational",
+          "basis_type": "screening_practice",
+          "basis_description": "This outcome is explicitly defined by the example catalogue and is not inferred by the schema.",
+          "narrative": "The evaluated dataset returned no mapped intersection. Apply the catalogue's stated limitations.",
+          "actions": []
+        }
+      ],
+      "condition": {
+        "trigger_type": "intersect",
+        "intersect_required": true,
+        "predicate_required": false
+      }
+    }
+  ]
+}

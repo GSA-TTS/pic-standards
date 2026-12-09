@@ -1,0 +1,38 @@
+{
+  "contract_version": "1.0",
+  "message_id": "0d6c1b7e-4f3a-4c2b-8e9d-000000000007",
+  "sent_at": "2026-03-11T16:33:40Z",
+  "sender": {
+    "system": "applicant-portal.example"
+  },
+  "grant_id": "5b0f6f0a-2d7c-4c8e-9a51-0e7e3c1d9b42",
+  "process": {
+    "model_code": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 2
+  },
+  "payload": {
+    "type": "write",
+    "bundle": {
+      "process_decision_payload": [
+        {
+          "id": 9103,
+          "process_decision_element": 1013,
+          "evaluation_data": {
+            "width_feet": 30
+          },
+          "other": {
+            "patch": {
+              "field": "width_feet",
+              "expected_version": 2,
+              "correlation_id": "b7c3"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

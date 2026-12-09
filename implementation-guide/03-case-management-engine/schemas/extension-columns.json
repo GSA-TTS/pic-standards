@@ -1,0 +1,89 @@
+{
+  "$comment": "Columns this example adds to the standard's tables, as JSON Schema property definitions. Merged into src/jsonschema/nepa.schema.json, they validate documents that carry the extension (model.json and the case documents). Part of the implementation guide's Example 3, not of the standard.",
+  "process_model": {
+    "start": {
+      "description": "A case can start with this model. Other models only start as child cases.",
+      "type": "boolean"
+    },
+    "parent_models": {
+      "description": "Models whose cases can route to this one.",
+      "type": ["array", "null"],
+      "items": { "type": "integer" }
+    }
+  },
+  "decision_element": {
+    "user_role": {
+      "description": "Role a person needs to act on this step's task.",
+      "type": ["string", "null"]
+    },
+    "review_scope": {
+      "description": "Steps this review covers.",
+      "type": ["array", "null"],
+      "items": { "type": "integer" }
+    },
+    "parent_step_ids": {
+      "description": "Steps whose submitted answers this step's branch_condition is tested against.",
+      "type": ["array", "null"],
+      "items": { "type": "integer" }
+    },
+    "branch_condition": {
+      "description": "Guard: {path, equals} or {path, in} or {path, exists}, tested against a parent step's answers.",
+      "type": ["object", "null"],
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string" },
+        "equals": {},
+        "in": { "type": "array" },
+        "exists": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "end_gate": {
+      "description": "Reaching this step closes the case.",
+      "type": "boolean"
+    },
+    "end_gate_result": {
+      "description": "approved: the case answered its question, so a parent case closes too. rejected: it did not, so a parent case reopens at the step that routed it.",
+      "enum": ["approved", "rejected", null]
+    },
+    "end_gate_outcome": {
+      "description": "Text written to process_instance.outcome.",
+      "type": ["string", "null"]
+    },
+    "route_model": {
+      "description": "Reaching this step starts a child case of this model.",
+      "type": ["integer", "null"]
+    },
+    "multiple_assignments": {
+      "description": "The step's task fans out to one item task per assignment item.",
+      "type": "boolean"
+    },
+    "assignment_items": {
+      "description": "Item tasks for a multiple_assignments step.",
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["item", "label", "role"],
+        "properties": {
+          "item": { "type": "string" },
+          "label": { "type": "string" },
+          "role": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "process_instance": {
+    "owner": {
+      "description": "Person who started the case.",
+      "type": ["string", "null"]
+    }
+  },
+  "process_decision_payload": {
+    "version": {
+      "description": "Increases with every submission; earlier versions are kept in engine.payload_history.",
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

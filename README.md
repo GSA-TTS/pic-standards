@@ -1,100 +1,103 @@
 # NEPA and Permitting Data and Technology Standard
 
-## Why this project
+This repository includes a toolkit for implementation of the [NEPA and Permitting Data and Technology Standard](https://permitting.innovation.gov/resources/data-standard/), including the API definition, schemas, sample data, and database artifacts. Current version: **1.3, release candidate**: see the [standard document](docs/data-standard-v1.3.md), which is in review. Version 1.2 remains the published version until 1.3 is released.
 
-This repository includes a toolkit for implementation of the data standards, technical documentation, and scripts that can aid in validating implementations.  For more information, see the Permitting Innovation Center's [website](https://permitting.innovation.gov).
+Sample data is entirely notional to illustrate data structure and does not reflect any actual projects, environmental review or permitting, or other formal position of the US government. No endorsement is implied.
 
-## Toolkit
+## What's here
 
-The toolkit (found in - [/src](./src)) contains working files for the NEPA and Permitting Data and Technology Standard, versioned by tag.  The current version is 1.2; changes include additional fields to identify record origin and some minor updates to fields.  The best way to check these changes is with the SQL database migration file in the database folder. 
-The previous version was 1.1 - this version included new documentation but no new changes to the data standard structure itself.  
+| Path                                                       | What it is                                                                                                                                              |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/openapi/openapi.yaml`, `openapi.json`                 | The standard's REST API, as OpenAPI 3.1                                                                                                                 |
+| `src/openapi/swagger.json`                                 | The same API as Swagger 2.0                                                                                                                             |
+| `src/jsonschema/nepa.schema.json`                          | JSON Schema for a data document: one array of rows per table                                                                                            |
+| `src/crosswalk/database_crosswalk.csv`                     | Every column with its database type and description                                                                                                     |
+| `src/json/all_entities.json`, `src/yaml/all_entities.yaml` | A sample data document in JSON and YAML                                                                                                                 |
+| `src/database/`                                            | PostgreSQL schema and sample data for each version, and upgrade scripts. See [Versions and upgrades](#versions-and-upgrades)                            |
+| `docs/data-standard-v1.3.md`                               | The standard document, version 1.3 (release candidate, in review), including the Data Standards Annex                                                   |
+| `docs/identifiers.md`                                      | The `identifiers` property added in 1.3: its shape, rules and lookups                                                                                   |
+| `implementation-guide/`                                    | Worked examples of systems exchanging data with the standard, version 1.3. See its [README](implementation-guide/README.md)                             |
+| `implementation-guide-v1.2/`                               | The same guide for version 1.2, archived. See its [README](implementation-guide-v1.2/README.md)                                                         |
+| `src/data-standards-annex/`                                | Standards for categorical exclusions and geospatial screening catalogs, part of version 1.3. See its [README](src/data-standards-annex/README.md)       |
+| `src/milestone-taxonomy/`                                  | Milestone types for Tier 1 case events, versioned separately, with a Permitting Dashboard crosswalk. See its [README](src/milestone-taxonomy/README.md) |
 
-- [JSONschema](./src/jsonschema) - The core of the **NEPA Data Standard** is the [nepa.schema.json](./src/jsonschema/nepa.schema.json) file, which defines the structure and validation rules for NEPA-related data.
-- [Data Standard Crosswalk](./src/crosswalk) - csv file containing a list of all entities, properties, types (postgres), and descriptions.
-- [SQL Database migration](./src/database) - Migration files and seed data to create a sql database with the data standards structure.
-- [JSON](./src/json) - json file(s) including sample data organized in the data standard structure
-- [YAML](./src/yaml) - yaml file(s) including sample data organized in the data standard structure
-- [OpenAPI](./src/openapi) specs - sample yaml and json files that can be used to generate swagger or other documentation (note - there is no API implementation, just documentation)
+## Tables
 
+`project`, `process_instance`, `document`, `comment`, `engagement`, `case_event`, `gis_data`, `gis_data_element`, `decision_element`, `process_model`, `process_decision_payload`, `legal_structure` and `user_role`. Every table also carries the provenance columns `record_owner_agency`, `data_source_agency`, `data_source_system`, `data_record_version`, `last_updated` and `retrieved_timestamp`. The crosswalk CSV describes every column.
 
-Sample data is entirely notional to illustrate data structure and does not reflect any actual projects, environmental review or permitting, or other formal position of the US government related to permitting or environmental review. In some cases sample data is synthetically generated. No endorsement is implied in this sample data.
+## Using the standard
+
+Validate your own data documents (JSON or YAML) against the JSON Schema:
+
+```bash
+npm install
+node scripts/validate-data.js path/to/data.json path/to/data.yaml
+```
+
+A document is an object keyed by table name, each holding an array of rows, like `src/json/all_entities.json`. Unknown tables and columns are rejected; columns the database allows to be empty accept `null`. The validator also checks that each milestone (a `case_event` with `tier` 1) uses a type from the [milestone taxonomy](src/milestone-taxonomy/) and a milestone status.
+
+## Versions and upgrades
+
+| File                                     | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema-v1.0.0.sql`, `seed-v1.0.0.sql`   | Version 1.0 schema and sample data                                                                                                                                                                                                                                                                                                                                                                                          |
+| `schema-v1.2.0.sql`, `seed-v1.2.0.sql`   | Version 1.2 schema and sample data                                                                                                                                                                                                                                                                                                                                                                                          |
+| `schema-v1.3.0.sql`, `seed-v1.3.0.sql`   | Version 1.3 schema and sample data                                                                                                                                                                                                                                                                                                                                                                                          |
+| `schema-v1.0.0-to-1.2.0.sql`             | Upgrades a 1.0 database to 1.2                                                                                                                                                                                                                                                                                                                                                                                              |
+| `schema-v1.2.0-to-1.3.0.sql`             | Upgrades a 1.2 database to 1.3. Adds an `identifiers` column to every table (see [identifiers](docs/identifiers.md)); `title` on `process_instance`; project, actor, step and message columns on `case_event`; code, kind and version on `process_model`; order, required and type on `decision_element`; status, respondent, evidence and history on `process_decision_payload`. Also rewrites unclear column descriptions |
+| `patch-v1.2.0-comment-public-access.sql` | Renames `comment.public_acess` to `public_access` in databases built from the 1.2 SQL before 2026-11-03. Safe to run more than once                                                                                                                                                                                                                                                                                         |
+
+The SQL is plain PostgreSQL with no extensions, roles or hosting-specific settings. To create a 1.3 database with the sample data:
+
+```bash
+createdb nepa
+psql -d nepa -v ON_ERROR_STOP=1 -f src/database/schema-v1.3.0.sql -f src/database/seed-v1.3.0.sql
+```
+
+An upgraded database (1.0 to 1.2 to 1.3, or 1.2 to 1.3) has the same tables, columns and constraints as a new 1.3 database.
 
 ## Changelog
 
-Version 1.0 to 1.1: 
+**1.2 → 1.3 (release candidate):** see the changelog in the [standard document](docs/data-standard-v1.3.md#changelog).
 
-- Added SQL database files to toolkit, but did not change any data structure.  
+- New `identifiers` column on all tables (see [identifiers](docs/identifiers.md))
+- process_instance: added title
+- process_model: added model_code, model_kind, model_version, effective_date
+- decision_element: added sort_order, required, element_type
+- process_decision_payload: added status, completed_at, respondent, response_basis, related_document_id, supersedes_payload_id, is_current
+- case_event: added parent_project_id, actor, actor_type, related_decision_element_id, response_required, from_party, to_party, baseline_date, target_date
+- Milestones are Tier 1 case events: their `type` comes from the [milestone taxonomy](src/milestone-taxonomy/) (versioned separately, with a Permitting Dashboard crosswalk) and their `status` is planned, in progress, paused, completed, cancelled or not applicable
+- Clearer descriptions for several case_event, decision_element and process_decision_payload columns
+- All new columns are optional, so 1.2 data stays valid, except Tier 1 events whose type or status is not from the milestone lists
+- New implementation guide for 1.3; the 1.2 guide is archived
+- The standard document adds a Data Standards Annex for categorical exclusions and GIS screening catalogs
 
-Version 1.1 to 1.2: 
-- New Provenance Properties (added to all tables):
-  - data_record_version: The version of the record, for tracking updates or changes to the data.
-  - data_source_agency: The name of the agency or organization that provided the data.
-  - data_source_system: The system or database where the data originally came from.
-  - last_updated: The date and time when the record was last updated.
-  - record_owner_agency: The agency responsible for maintaining or “owning” this record.
-  - retrieved_timestamp: The date and time when this record was retrieved from its source.
+**1.2 corrections (2026-11):**
 
-- Other Table-Specific Additions:
+- `comment.public_acess` is renamed to `public_access` in the reference database and the 1.2 SQL; use the patch script for existing databases.
+- The JSON Schema is now generated from the reference database. Documents are keyed by table name (`project`, not `projects`), unknown tables and columns are rejected, and nullable columns accept `null`.
+- Rules the database does not enforce were removed from the JSON Schema: allowed-value lists (project, process and case event status, GIS purpose) and required fields other than `id` and `created_at`.
+- Column types now follow the database: foreign keys are integers, `json`/`jsonb` columns accept any JSON value, and text columns are strings.
+- Column descriptions now come from the database's column comments.
+- OpenAPI files are OpenAPI 3.1, converted from the PostgREST definition.
+- The crosswalk CSV no longer has an `is_generated` column.
 
-  - decision_element table: 
-    - expected_evaluation_data: Stores expected evaluation information in JSON format.
-    - response_data: Stores response data in JSON format.
+**1.1 → 1.2:**
 
-  - document table:
-    - document_files: Stores files related to the document in JSON format.
-  - process_instance table:
-    - process_code: Stores a code identifying the process instance.
+- New provenance properties on all tables (data_record_version, data_source_agency, data_source_system, last_updated, record_owner_agency, retrieved_timestamp)
+- decision_element: added expected_evaluation_data, response_data (JSON)
+- document: added document_files (JSON)
+- process_instance: added process_code
+- Type changes: document_summary, document_toc, result_data now JSON format
 
-- Column Type Changes:
+**1.0 → 1.1:**
 
-  - For the document and process_decision_payload tables, existing columns were changed from text to JSON format:
-    - document_summary and document_toc are now stored as JSON.
-    - result_data in process_decision_payload is now stored as JSON.
-
-
-
-## Documentation
-
-Documentation (found in [docs](./docs)) contains the technical documentation for the NEPA Data Standard.  
-For an overview of the data standard, see the Permitting Innovation Center website's [Data Standards](https://permitting.innovation.gov/resources/data-standard/).  
-
-## Supporting scripts
-
-The repository contains scripts (found in [scripts](./scripts)) used primarily to validate the toolkit files, which are generated from a source database.  These scripts may be useful for others creating their own implementation.  Scripts include:
-
-  - JSON schema correctness using AJV
-  - YAML/OpenAPI/Database crosswalk validation against [NEPA schema](./src/jsonschema/nepa.schema.json)
-  - Example file compliance with schemas
-  - Code linting and quality checks
-
-
-## Development
-
-### Prerequisites
-
-- Node.js 22 or higher
-
-### Getting Started
-
-```bash
-# Install dependencies
-npm install
-
-# Review package.json for available commands
-npm run validate:schemas
-npm run validate:examples
-npm run validate:csv
-```
-
+- Added SQL database files to toolkit (no data structure changes)
 
 ## Contributing
 
-See [CONTRIBUTING](CONTRIBUTING.md) for additional information.
+See [CONTRIBUTING.md](CONTRIBUTING.md). This project follows the [TTS Code of Conduct](https://handbook.tts.gsa.gov/about-us/code-of-conduct/).
 
 ## Public domain
 
-This project is in the worldwide [public domain](LICENSE.md). As stated in [CONTRIBUTING](CONTRIBUTING.md):
-
-> This project is in the public domain within the United States, and copyright and related rights in the work worldwide are waived through the [CC0 1.0 Universal public domain dedication](https://creativecommons.org/publicdomain/zero/1.0/).
->
-> All contributions to this project will be released under the CC0 dedication. By submitting a pull request, you are agreeing to comply with this waiver of copyright interest.
+This project is in the worldwide [public domain](LICENSE.md). All contributions are released under the [CC0 1.0 Universal public domain dedication](https://creativecommons.org/publicdomain/zero/1.0/).

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/policy-statement.schema.json",
+  "title": "PolicyStatement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_id",
+    "data_layer_id",
+    "policy_name",
+    "jurisdiction",
+    "organization",
+    "reference",
+    "narrative",
+    "condition"
+  ],
+  "properties": {
+    "policy_id": { "type": "string" },
+    "catalog_id": {
+      "type": ["string", "null"],
+      "description": "Catalogue profile that owns this policy statement. Required by multi-catalogue implementations even though optional here for compatibility with existing records."
+    },
+    "data_layer_id": { "type": "string" },
+
+    "policy_name": { "type": "string", "minLength": 1 },
+    "jurisdiction": { "type": "string", "minLength": 1 },
+    "organization": { "type": "string", "minLength": 1 },
+
+    "description": { "type": ["string", "null"] },
+    "reference": { "type": "string", "minLength": 1 },
+    "narrative": { "type": "string", "minLength": 1 },
+
+    "outcomes": {
+      "type": "array",
+      "default": [],
+      "description": "Possible catalogue-defined interpretations for matched, non-matched, or indeterminate evaluation states. Empty is permitted for legacy or decision-model-only records; executable policies should explicitly define every outcome they intend to emit.",
+      "items": {
+        "$ref": "https://example.org/schemas/policy-outcome.schema.json"
+      }
+    },
+
+    "process_model": { "type": ["string", "null"] },
+
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger_type", "intersect_required", "predicate_required"],
+      "properties": {
+        "trigger_type": { "type": "string", "enum": ["intersect", "within_distance", "attribute_predicate", "compound"] },
+        "intersect_required": { "type": "boolean" },
+        "buffer_distance_m": { "type": ["number", "null"], "minimum": 0 },
+        "predicate": {
+          "$ref": "https://example.org/schemas/common-jsonlogic.schema.json"
+        },
+        "predicate_required": { "type": "boolean" },
+
+        "dmmn_ref": { "type": ["string", "null"] },
+        "dmmn_inline": { "type": ["object", "null"], "additionalProperties": true }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "trigger_type": { "const": "within_distance" } } },
+          "then": { "required": ["buffer_distance_m"], "properties": { "buffer_distance_m": { "type": "number", "exclusiveMinimum": 0 } } }
+        },
+        {
+          "if": { "properties": { "predicate_required": { "const": true } } },
+          "then": { "required": ["predicate"] }
+        }
+      ]
+    },
+
+    "status": { "type": "string", "enum": ["active", "deprecated", "retired"], "default": "active" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

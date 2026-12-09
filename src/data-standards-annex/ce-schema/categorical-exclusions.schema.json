@@ -1,0 +1,948 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ce-explorer.pic.gov/schema/ce-source.schema.json",
+  "title": "NEPA Categorical Exclusions Catalog",
+  "description": "One agency's categorical exclusion (CE) catalog. The file holds agency and release metadata, the CE tables joined by source_exclusion_id, and lineage for any CE adopted from another agency. This standard is the source of truth for agency CE files; CE Explorer's harvester accepts files that are valid under it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "agency",
+    "categorical_exclusions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3"
+      ],
+      "description": "Select the version of this standard the file follows. Use 1.3 for new files. Versions 1.0, 1.1 and 1.2 are accepted unchanged; tags require 1.3, deletion annotations require 1.2 or later, and catalog details are required from 1.1.",
+      "title": "Schema version"
+    },
+    "agency": {
+      "type": "object",
+      "description": "Identify the agency that publishes this catalog and the legal basis for its CE procedures.",
+      "additionalProperties": false,
+      "required": [
+        "abbreviation",
+        "legal_reference"
+      ],
+      "properties": {
+        "abbreviation": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]*$",
+          "maxLength": 16,
+          "description": "Enter the agency's uppercase abbreviation, such as DOE. It must match the agency's entry in the PIC registry and is used, with each source exclusion ID, to identify CEs across agencies.",
+          "title": "Agency abbreviation"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. Enter the agency's full official name. For registered agencies, the name in the PIC registry is used for display.",
+          "title": "Agency name"
+        },
+        "legal_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "citation",
+            "url"
+          ],
+          "properties": {
+            "citation": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Enter the human-readable citation for the agency's CE procedures, such as 40 CFR part 6.",
+              "title": "Citation"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://",
+              "description": "Enter an HTTPS URL where reviewers can read the cited procedures.",
+              "title": "Source link"
+            }
+          },
+          "title": "Legal reference",
+          "description": "Cite the agency's NEPA procedures that establish these CEs."
+        }
+      },
+      "title": "Publishing agency"
+    },
+    "published": {
+      "type": "object",
+      "description": "Optional but strongly recommended. Describe this release of the catalog.",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "Enter the agency's own label for this release, such as 2026-07. It is independent of the schema version.",
+          "title": "Release version"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date",
+          "description": "Enter the date the agency last changed the CE content in this release.",
+          "title": "Last updated"
+        },
+        "current_as_of": {
+          "type": "string",
+          "format": "date",
+          "description": "Enter the date through which the agency has verified that this release reflects its current CEs.",
+          "title": "Current as of"
+        }
+      },
+      "title": "Release"
+    },
+    "categorical_exclusions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_exclusions",
+        "exclusion_details",
+        "exclusion_conditions",
+        "exclusion_extraordinary_circumstances"
+      ],
+      "description": "The CE tables. Every row in a child table names the core exclusion it belongs to by source_exclusion_id.",
+      "properties": {
+        "core_exclusions": {
+          "type": "array",
+          "description": "Add one record for each categorical exclusion, including adopted CEs.",
+          "items": {
+            "$ref": "#/$defs/coreExclusion"
+          },
+          "title": "Core exclusions"
+        },
+        "exclusion_details": {
+          "type": "array",
+          "description": "Add at most one record per exclusion with its display title, section heading, introduction and source link.",
+          "items": {
+            "$ref": "#/$defs/exclusionDetail"
+          },
+          "title": "Exclusion details"
+        },
+        "exclusion_conditions": {
+          "type": "array",
+          "description": "Add one record for each condition on each exclusion it applies to. To share a condition across exclusions, repeat the same condition ID with identical text, type and references.",
+          "items": {
+            "$ref": "#/$defs/exclusionCondition"
+          },
+          "title": "Conditions"
+        },
+        "exclusion_extraordinary_circumstances": {
+          "type": "array",
+          "description": "Add one record for each extraordinary circumstance on each exclusion it applies to. To share one across exclusions, repeat the same ID with identical text and references.",
+          "items": {
+            "$ref": "#/$defs/exclusionExtraordinaryCircumstance"
+          },
+          "title": "Extraordinary circumstances"
+        }
+      },
+      "title": "Categorical exclusions"
+    },
+    "adopted_categorical_exclusions": {
+      "type": "array",
+      "description": "Add one record for each core exclusion marked adopted. It identifies the originating agency's CE by its source exclusion ID and keeps the adopted text as this agency states it.",
+      "items": {
+        "$ref": "#/$defs/adoptionRow"
+      },
+      "title": "Adoption lineage"
+    },
+    "catalog": {
+      "$ref": "#/$defs/catalog",
+      "title": "Catalog coverage",
+      "description": "Required from schema version 1.1. Declare what this file covers and whether it is complete."
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "title": "File references",
+      "description": "Optional. List the documents this catalog as a whole is drawn from."
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/tagDefinition"
+      },
+      "title": "Tags",
+      "description": "Version 1.3 only. Optional. Define the tags this agency uses to group its CEs by topic. Each tag ID must be unique in the file. Tags mean nothing outside this file; at most 500."
+    }
+  },
+  "$defs": {
+    "ce_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Enter the stable identifier for this CE, issued or guided by CEQ. Keep it the same in every release for the same CE, and reuse it exactly in every related record. Do not use a citation or an internal database key.",
+      "title": "Source exclusion ID"
+    },
+    "coreExclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_exclusion_id",
+        "citation",
+        "ce_core"
+      ],
+      "properties": {
+        "source_exclusion_id": {
+          "$ref": "#/$defs/ce_id",
+          "title": "Source exclusion ID"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enter the agency's citation or code for this CE, such as App. B, B5.15. It is shown to people but is not the identifier, because agencies renumber.",
+          "title": "Citation"
+        },
+        "ce_core": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enter the operative text that defines the actions this CE covers. For an adopted CE, enter the text as this agency states it. Keep titles, introductions, conditions and extraordinary circumstances in their own fields.",
+          "title": "Core exclusion text"
+        },
+        "adopted": {
+          "type": "boolean",
+          "default": false,
+          "description": "Select true when this CE was adopted from another agency. An adopted CE must have an adoption lineage record.",
+          "title": "Adopted from another agency"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "deprecated"
+          ],
+          "default": "active",
+          "description": "Select deprecated for a CE the agency no longer uses but still prints. Tools hide deprecated CEs by default.",
+          "title": "Status"
+        },
+        "status_note": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Status note",
+          "description": "Optional. Explain the status, for example why a CE is deprecated."
+        },
+        "effective_from": {
+          "type": "string",
+          "format": "date",
+          "title": "Effective from",
+          "description": "Optional. Enter the date the CE took effect."
+        },
+        "effective_to": {
+          "type": "string",
+          "format": "date",
+          "title": "Effective to",
+          "description": "Optional. Enter the date the CE stopped being effective. It must not be before the effective-from date."
+        },
+        "identity": {
+          "$ref": "#/$defs/identity",
+          "title": "Identity"
+        },
+        "review": {
+          "$ref": "#/$defs/review",
+          "title": "Review"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "title": "References",
+          "description": "Optional. List the documents that establish this CE, with a locator for the exact section. Where the agency's sources identify a statute as the CE's basis, include a reference with role basis and kind statute."
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/exclusionTag"
+          },
+          "title": "Tags",
+          "description": "Version 1.3 only. Optional. List the tags that describe what this CE is about: a defined tag by its tag ID, or a free-text tag by name. List each tag once; at most 50. An adopted CE does not inherit tags from the CE it was adopted from."
+        },
+        "ce_core_annotations": {
+          "$ref": "#/$defs/textAnnotations",
+          "title": "Deletion marks on the core text",
+          "description": "Version 1.2 or later. Mark words the source prints struck through. The core text keeps those words."
+        }
+      },
+      "title": "Core exclusion",
+      "description": "The identity, citation, operative text, adoption flag and lifecycle of one categorical exclusion."
+    },
+    "exclusionDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_exclusion_id"
+      ],
+      "properties": {
+        "source_exclusion_id": {
+          "$ref": "#/$defs/ce_id",
+          "title": "Exclusion",
+          "description": "Enter the source exclusion ID of the core exclusion these details describe."
+        },
+        "header": {
+          "type": "string",
+          "description": "Optional. Kept for files written before display titles and section headings were separate. New files should use display title and section heading.",
+          "title": "Header (legacy)"
+        },
+        "intro_text": {
+          "type": "string",
+          "description": "Optional. Enter context the source prints before this CE or its group.",
+          "title": "Introductory text"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Optional. Enter an HTTPS URL for the authoritative text of this specific CE.",
+          "title": "Source link"
+        },
+        "display_title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enter a short title for this one CE, distinct from the heading of the section it sits in.",
+          "title": "Display title"
+        },
+        "section_header": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Section heading",
+          "description": "Optional. Enter the heading of the source section that groups this CE with others."
+        },
+        "section_header_id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Section heading ID",
+          "description": "Optional. Enter a stable ID for the section heading. Use the same ID and heading on every CE in that section."
+        }
+      },
+      "title": "Exclusion detail",
+      "description": "Presentation details for one exclusion. None of these fields replaces the core text."
+    },
+    "exclusionCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_exclusion_id",
+        "condition_text"
+      ],
+      "properties": {
+        "source_exclusion_id": {
+          "$ref": "#/$defs/ce_id",
+          "title": "Exclusion",
+          "description": "Enter the source exclusion ID of the core exclusion this condition applies to."
+        },
+        "condition_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enter the text of a single condition as the source states it.",
+          "title": "Condition text"
+        },
+        "condition_id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Condition ID",
+          "description": "Optional. Enter a stable ID when the same condition applies to several exclusions. Every record with this ID must have identical text, type and references."
+        },
+        "requirement_type": {
+          "enum": [
+            "application_condition",
+            "application_procedure",
+            "interpretive_guidance",
+            "documentation_requirement"
+          ],
+          "title": "Requirement type",
+          "description": "Optional. Select what kind of requirement this is: a condition on using the CE, a procedure for applying it, guidance on interpreting it, or a documentation requirement."
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "title": "References",
+          "description": "Optional. List where the condition is stated, with a locator for the exact section."
+        }
+      },
+      "title": "Condition",
+      "description": "One condition, procedure, documentation requirement or guidance that applies to one exclusion."
+    },
+    "exclusionExtraordinaryCircumstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_exclusion_id",
+        "circumstance_text"
+      ],
+      "properties": {
+        "source_exclusion_id": {
+          "$ref": "#/$defs/ce_id",
+          "title": "Exclusion",
+          "description": "Enter the source exclusion ID of the core exclusion this circumstance applies to."
+        },
+        "circumstance_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enter the text of a single extraordinary circumstance as the source states it.",
+          "title": "Circumstance text"
+        },
+        "extraordinary_circumstance_id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Extraordinary circumstance ID",
+          "description": "Optional. Enter a stable ID when the same circumstance applies to several exclusions. Every record with this ID must have identical text and references."
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "title": "References",
+          "description": "Optional. List where the circumstance is stated, with a locator for the exact section."
+        }
+      },
+      "title": "Extraordinary circumstance",
+      "description": "One circumstance that calls for further review before the agency relies on this exclusion."
+    },
+    "adoptionRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_exclusion_id",
+        "adopted_from_agency_abbreviation",
+        "adopted_from_source_exclusion_id",
+        "adopted_text"
+      ],
+      "description": "Identifies the originating CE of one adopted exclusion and records the adoption.",
+      "properties": {
+        "source_exclusion_id": {
+          "$ref": "#/$defs/ce_id",
+          "description": "Enter the source exclusion ID of the adopted CE in this catalog. Its core record must be marked adopted.",
+          "title": "Adopted exclusion ID"
+        },
+        "adopted_from_agency_abbreviation": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]*$",
+          "maxLength": 16,
+          "description": "Enter the uppercase abbreviation of the agency the CE was adopted from.",
+          "title": "Originating agency abbreviation"
+        },
+        "adopted_from_source_exclusion_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enter the originating agency's source exclusion ID for the CE. Tools link adoptions by this ID, not by citation.",
+          "title": "Originating exclusion ID"
+        },
+        "adopted_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enter the full text of the adopted CE as this agency adopted it. It is kept even if the originating agency later changes or removes its CE.",
+          "title": "Adopted text"
+        },
+        "adopted_from_citation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. Enter the originating agency's citation for the CE, for readers.",
+          "title": "Originating citation"
+        },
+        "adopted_from_agency": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. Enter the full name of the agency the CE was adopted from.",
+          "title": "Originating agency name"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. Describe the adoption's scope, authority or any changes made.",
+          "title": "Notes"
+        },
+        "adoption_scope": {
+          "enum": [
+            "full",
+            "partial",
+            "modified"
+          ],
+          "title": "Adoption scope",
+          "description": "Optional. Select full, partial (only part of the originating CE) or modified. A partial adoption needs an originating locator."
+        },
+        "adopted_from_locator": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Originating locator",
+          "description": "Enter the exact part of the originating CE adopted, such as a paragraph. Required for a partial adoption."
+        },
+        "adopted_from_version": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Originating version",
+          "description": "Optional. Enter the version or edition of the originating agency's procedures that was adopted."
+        },
+        "adoption_date": {
+          "type": "string",
+          "format": "date",
+          "title": "Adoption date",
+          "description": "Optional. Enter the date the agency adopted the CE."
+        },
+        "adoption_notice_date": {
+          "type": "string",
+          "format": "date",
+          "title": "Adoption notice date",
+          "description": "Optional. Enter the date the adoption notice was published."
+        },
+        "adoption_notice_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "title": "Adoption notice link",
+          "description": "Optional. Enter an HTTPS URL for the adoption notice."
+        },
+        "adoption_authority_citation": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Adoption authority",
+          "description": "Optional. Cite the authority for the adoption, such as NEPA section 109."
+        },
+        "effective_from": {
+          "type": "string",
+          "format": "date",
+          "title": "Effective from",
+          "description": "Optional. Enter the date the adoption took effect."
+        },
+        "effective_to": {
+          "type": "string",
+          "format": "date",
+          "title": "Effective to",
+          "description": "Optional. Enter the date the adoption stopped being effective. It must not be before the effective-from date."
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "title": "References",
+          "description": "Optional. List the documents that record the adoption, such as the notice."
+        },
+        "adopted_text_annotations": {
+          "$ref": "#/$defs/textAnnotations",
+          "title": "Deletion marks on the adopted text",
+          "description": "Version 1.2 or later. Mark words the adopting agency prints struck through, such as the originating agency's name."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "adoption_scope": {
+                "const": "partial"
+              }
+            },
+            "required": [
+              "adoption_scope"
+            ]
+          },
+          "then": {
+            "required": [
+              "adopted_from_locator"
+            ]
+          }
+        }
+      ],
+      "title": "Adoption lineage record"
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citation"
+      ],
+      "properties": {
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Citation",
+          "description": "Enter the document's human-readable citation or title."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "title": "Link",
+          "description": "Optional. Enter an HTTPS URL for the document."
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Locator",
+          "description": "Optional. Enter the section, paragraph or page within the document."
+        },
+        "document_version": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Document version",
+          "description": "Optional. Enter the edition or version of the document."
+        },
+        "document_date": {
+          "type": "string",
+          "format": "date",
+          "title": "Document date",
+          "description": "Optional. Enter the date of the document."
+        },
+        "source_kind": {
+          "enum": [
+            "implementing_procedures",
+            "regulation",
+            "statute",
+            "adoption_notice",
+            "guidance",
+            "other"
+          ],
+          "title": "Kind of document",
+          "description": "Optional. Select what kind of document this is. Where a statute is the basis of a CE, give the CE's own row a reference with kind statute and role basis that cites the provision."
+        },
+        "role": {
+          "enum": [
+            "basis",
+            "condition",
+            "extraordinary_circumstance",
+            "adoption",
+            "related"
+          ],
+          "title": "Role",
+          "description": "Optional. Select what the document supports: the CE itself, a condition, an extraordinary circumstance, an adoption, or related context."
+        }
+      },
+      "title": "Reference",
+      "description": "One document that supports a record, and where in it to look."
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "is_complete_catalog"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "agency",
+            "bureau",
+            "program"
+          ],
+          "title": "Scope",
+          "description": "Select whether this file covers the whole agency, one bureau, or one program."
+        },
+        "is_complete_catalog": {
+          "type": "boolean",
+          "description": "Select true only when this file contains every CE in the declared scope. A complete agency catalog replaces all baseline records for that agency in CE Explorer. This is the publisher's assertion, not proof.",
+          "title": "Complete catalog"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Catalog name",
+          "description": "Optional. Enter the name of the procedures or catalog, such as DOE NEPA Implementing Procedures."
+        }
+      },
+      "title": "Catalog coverage",
+      "description": "What this file covers and whether it is complete."
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "bootstrap",
+            "ceq_issued",
+            "provisional"
+          ],
+          "description": "Select bootstrap for an ID from the CEQ-compiled baseline, ceq_issued for an ID formally issued by CEQ, or provisional for an ID used until one is issued.",
+          "title": "Identity status"
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Issuer",
+          "description": "Optional. Enter who issued the ID."
+        },
+        "issuance_reference": {
+          "$ref": "#/$defs/reference",
+          "title": "Issuance reference",
+          "description": "Optional. Cite the record of the ID's issuance."
+        },
+        "legacy_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": "Earlier IDs",
+          "description": "Optional. List IDs this CE was known by before, such as baseline identifiers."
+        }
+      },
+      "title": "Identity",
+      "description": "Optional. How this CE's source exclusion ID was issued."
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unreviewed",
+            "reviewed"
+          ],
+          "title": "Review status",
+          "description": "Select reviewed only when an organization has reviewed this record. A reviewed record needs a date and the reviewing organization."
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Reviewed at",
+          "description": "Enter the date and time of the review."
+        },
+        "reviewing_organization": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Reviewing organization",
+          "description": "Enter the organization that reviewed the record."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Review notes",
+          "description": "Optional. Add notes from the review."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "reviewed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reviewed_at",
+              "reviewing_organization"
+            ]
+          }
+        }
+      ],
+      "title": "Review",
+      "description": "Optional. Whether this record has been reviewed, and by whom."
+    },
+    "tagDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tag_id",
+        "name"
+      ],
+      "properties": {
+        "tag_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "title": "Tag ID",
+          "description": "Enter a stable ID for the tag, unique in this file, such as forest-management. CEs refer to the tag by this ID. Keep it the same in every release."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "title": "Tag name",
+          "description": "Enter the tag as readers should see it, such as Forest management. At most 120 characters."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "title": "Category",
+          "description": "Optional. Enter the agency category the tag belongs to, such as Resource area. Free text; use the same wording on every tag in the category."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "title": "Description",
+          "description": "Optional. Explain what the tag covers. At most 1,000 characters."
+        }
+      },
+      "title": "Tag definition",
+      "description": "One tag the agency uses to group its CEs."
+    },
+    "exclusionTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "tag_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "title": "Tag ID",
+          "description": "Enter the ID of a tag defined in this file's tags list."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "title": "Free-text tag",
+          "description": "Enter a tag that has no definition in the file. At most 120 characters."
+        }
+      },
+      "title": "Tag on a CE",
+      "description": "Exactly one of tag_id (a defined tag) or name (a free-text tag)."
+    },
+    "textAnnotations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "description": "Version 1.2 or later. Each mark gives the start and end of words the source prints struck through, counted in Unicode characters from zero with the end excluded, and repeats those words exactly. The text itself is not changed. List marks in order without overlaps; at most 64.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "start",
+          "end",
+          "text"
+        ],
+        "properties": {
+          "type": {
+            "const": "deletion",
+            "title": "Type",
+            "description": "Always deletion."
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "title": "Start",
+            "description": "Enter the position of the first deleted character, counting Unicode characters from zero."
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "title": "End",
+            "description": "Enter the position just after the last deleted character."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Deleted words",
+            "description": "Repeat the deleted words exactly as they appear in the text."
+          }
+        },
+        "title": "Deletion mark",
+        "description": "One span of struck-through words."
+      },
+      "title": "Deletion marks"
+    }
+  },
+  "$comment": "Version 1.3 of the CE data standard. Rules beyond JSON Schema are listed in nepa_ce_catalog_standard.md section 5. scripts/check-ce-file.js checks a file against this schema and those rules.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.1",
+              "1.2",
+              "1.3"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "catalog"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "not": {
+              "enum": [
+                "1.2",
+                "1.3"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "categorical_exclusions": {
+            "properties": {
+              "core_exclusions": {
+                "items": {
+                  "not": {
+                    "required": [
+                      "ce_core_annotations"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "adopted_categorical_exclusions": {
+            "items": {
+              "not": {
+                "required": [
+                  "adopted_text_annotations"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "not": {
+              "const": "1.3"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tags": false,
+          "categorical_exclusions": {
+            "properties": {
+              "core_exclusions": {
+                "items": {
+                  "properties": {
+                    "tags": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

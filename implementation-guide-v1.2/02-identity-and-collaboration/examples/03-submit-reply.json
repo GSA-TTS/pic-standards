@@ -1,0 +1,17 @@
+{
+  "in_reply_to": "0d6c1b7e-4f3a-4c2b-8e9d-000000000003",
+  "status": "accepted",
+  "process": {
+    "model_key": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 1
+  },
+  "ids": {
+    "case_event": {
+      "new_1": 9202
+    }
+  }
+}

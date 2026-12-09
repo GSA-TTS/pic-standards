@@ -1,0 +1,8 @@
+{
+  "description": "The portal's server redeems the approved request. It authenticates with a signed client assertion (private_key_jwt); the assertion is not shown.",
+  "grant_type": "authorization_code",
+  "code": "Sp1xQ7wF0kL3mN8bV5cZ2aT6",
+  "redirect_uri": "https://portal.example/connect/callback",
+  "code_verifier": "q3f9Zr0VbX2mA7kT1yN4pL8sD6hJ5wC0eR2uG9iO3aB",
+  "client_id": "applicant-portal.example"
+}

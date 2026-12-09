@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/data-layer.schema.json",
+  "title": "DataLayer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "data_layer_id",
+    "data_name",
+    "data_layer_name",
+    "primary",
+    "source",
+    "description",
+    "layer_owner_org",
+    "last_updated"
+  ],
+  "properties": {
+    "data_layer_id": { "type": "string" },
+
+    "resource_area": {
+      "type": ["string", "null"],
+      "description": "Primary resource area name (denormalized). Prefer using resource_area_id in DB.",
+      "minLength": 1
+    },
+    "resource_area_id": {
+      "type": ["string", "null"],
+      "description": "FK to ResourceArea."
+    },
+
+    "data_name": { "type": "string", "minLength": 1 },
+    "data_layer_name": { "type": "string", "minLength": 1 },
+
+    "primary": { "type": "boolean" },
+    "primary_id": {
+      "type": ["string", "null"],
+      "description": "Optional external canonical ID (publisher ID, itemId, etc)."
+    },
+
+    "source": { "type": "string", "minLength": 1 },
+
+    "description": { "type": "string", "minLength": 1 },
+
+    "last_updated": {
+      "type": "string",
+      "description": "When the underlying data was last updated.",
+      "format": "date-time"
+    },
+
+    "quality_description": { "type": "string" },
+
+    "layer_owner_org": { "type": "string", "minLength": 1 },
+    "layer_system": { "type": ["string", "null"] },
+
+    "geometry_type": {
+      "type": ["string", "null"],
+      "enum": ["point", "line", "polygon", "raster", "table", "mixed", null]
+    },
+
+    "spatial_reference": {
+      "type": ["string", "null"],
+      "description": "EPSG code as string (ex: EPSG:4326)."
+    },
+
+    "scale_or_resolution": { "type": ["string", "null"] },
+
+    "update_cadence": {
+      "type": ["string", "null"],
+      "enum": ["daily", "weekly", "monthly", "quarterly", "annually", "ad_hoc", "unknown", null]
+    },
+
+    "use_constraints": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "license": { "type": ["string", "null"] },
+        "access_restrictions": { "type": ["string", "null"] },
+        "sensitivity": { "type": ["string", "null"] }
+      }
+    },
+
+    "access_notes": { "type": ["string", "null"] },
+    "screening_notes": { "type": ["string", "null"] },
+
+    "access_endpoints": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "url", "auth"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "WMS",
+              "WMTS",
+              "WFS",
+              "ArcGISFeatureService",
+              "ArcGISMapService",
+              "ArcGISImageService",
+              "TileJSON",
+              "COG",
+              "Download",
+              "STAC",
+              "REST",
+              "SQL",
+              "Other"
+            ]
+          },
+          "url": { "type": "string", "minLength": 1 },
+          "auth": { "type": "string", "enum": ["public", "api_key", "oauth2", "vpn", "other"] },
+          "layer_identifier": {
+            "type": ["string", "null"],
+            "description": "The layer within the service at url, when the service holds more than one (for example an ArcGIS layer index or a WMS layer name)."
+          },
+          "role": {
+            "type": "string",
+            "enum": ["visualization", "analysis", "both"],
+            "default": "both",
+            "description": "What the endpoint is for: drawing the layer on a map, querying it for screening, or both. A layer may have separate endpoints for each."
+          },
+          "capabilities": {
+            "type": "array",
+            "uniqueItems": true,
+            "default": [],
+            "description": "Operations the endpoint supports, so a client can tell before calling it whether it can, for example, run a spatial filter or sample a raster.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "view_map",
+                "view_tiles",
+                "view_legend",
+                "get_extent",
+                "identify",
+                "get_feature_info",
+                "query_features",
+                "spatial_filter",
+                "attribute_filter",
+                "describe_fields",
+                "statistics",
+                "range_query",
+                "download_features",
+                "download_raster"
+              ]
+            }
+          },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+
+    "screening_endpoints": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "url"],
+        "properties": {
+          "type": { "type": "string", "enum": ["intersect", "within_distance", "raster_sample", "summary_stats", "custom"] },
+          "url": { "type": "string", "minLength": 1 },
+          "request_schema_ref": { "type": ["string", "null"] },
+          "response_schema_ref": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+
+    "keywords": { "type": "array", "items": { "type": "string" }, "default": [] },
+
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "restricted"],
+      "default": "public",
+      "description": "Who may see this catalog record. restricted records are shared only with authorized users; use_constraints and endpoint auth say who may use the data."
+    },
+
+    "status": { "type": "string", "enum": ["active", "deprecated", "retired"], "default": "active" },
+
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

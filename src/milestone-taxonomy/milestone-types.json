@@ -1,0 +1,371 @@
+{
+  "$schema": "./milestone-types.schema.json",
+  "taxonomy": "PIC milestone types",
+  "version": "1.0.0",
+  "status": "release candidate",
+  "standard_version": "1.3",
+  "description": "Standard Event Type values for Tier 1 case events (milestones) in the NEPA and Permitting Data and Technology Standard. Versioned separately from the standard. Identifiers are stable: they are never reused or renamed, and a retired type stays in the list with status deprecated.",
+  "extension_pattern": "^x-[a-z0-9]+(-[a-z0-9]+)*:[a-z0-9_]+$",
+  "extension_description": "Where no standard type fits, an agency may use its own Event Type of the form x-<agency>:<code>, for example x-usace:pcn_verification. Agency types are still Tier 1 milestones.",
+  "categories": [
+    {
+      "id": "pre_application",
+      "name": "Pre-application",
+      "definition": "Coordination between a project sponsor and agencies before an application or proposal is submitted."
+    },
+    {
+      "id": "application",
+      "name": "Application",
+      "definition": "Receipt and completeness of an application or request, and requests for more information."
+    },
+    {
+      "id": "review_level",
+      "name": "Environmental review level",
+      "definition": "The agency's determination of how it will meet NEPA for the action, including categorical exclusion determinations."
+    },
+    {
+      "id": "environmental_assessment",
+      "name": "Environmental assessment",
+      "definition": "Steps in preparing an environmental assessment (EA)."
+    },
+    {
+      "id": "environmental_impact_statement",
+      "name": "Environmental impact statement",
+      "definition": "Steps in preparing an environmental impact statement (EIS)."
+    },
+    {
+      "id": "public_participation",
+      "name": "Public participation",
+      "definition": "Public notices, comment periods and public meetings."
+    },
+    {
+      "id": "consultation",
+      "name": "Consultation",
+      "definition": "Consultation with another agency or party required by law, such as ESA section 7, NHPA section 106 or essential fish habitat consultation."
+    },
+    {
+      "id": "schedule",
+      "name": "Schedule and deadlines",
+      "definition": "Statutory and regulatory deadlines that apply to the process, and their extensions."
+    },
+    {
+      "id": "decision",
+      "name": "Decision",
+      "definition": "Preliminary and final decisions, including denials, and decisions to end a process without a decision."
+    },
+    {
+      "id": "post_decision",
+      "name": "Post-decision",
+      "definition": "Significant actions after a decision, such as notices to proceed and amended decisions."
+    }
+  ],
+  "milestone_types": [
+    {
+      "id": "pre_application_started",
+      "name": "Pre-application coordination started",
+      "category": "pre_application",
+      "definition": "The sponsor first contacts the agency about a proposed project, for example by a request for a pre-application meeting or an initial project notification. Event Date is the date the agency received it.",
+      "typical_actor": "applicant",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "pre_application_meeting",
+      "name": "Pre-application meeting held",
+      "category": "pre_application",
+      "definition": "A meeting between the sponsor and the agency, before an application is submitted, to discuss the proposal, requirements and schedule.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "application_received",
+      "name": "Application received",
+      "category": "application",
+      "definition": "The agency receives an initial application, request, notification or proposal that starts the process. Use this whatever the authorization is called (application, pre-construction notification, plan of operations, request).",
+      "typical_actor": "applicant",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "application_complete",
+      "name": "Application determined complete",
+      "category": "application",
+      "definition": "The agency determines that the application has the information it needs to begin its review, or records that it has received a complete application.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "information_requested",
+      "name": "Additional information requested",
+      "category": "application",
+      "definition": "The agency asks the applicant for more information it needs to continue the review, such as a deficiency letter.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "information_received",
+      "name": "Additional information received",
+      "category": "application",
+      "definition": "The agency receives information it asked for, a revised application, or another required submission from the applicant.",
+      "typical_actor": "applicant",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "application_withdrawn",
+      "name": "Application withdrawn",
+      "category": "application",
+      "definition": "The applicant withdraws the application or request, ending the process without a decision.",
+      "typical_actor": "applicant",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "review_level_determined",
+      "name": "Environmental review level determined",
+      "category": "review_level",
+      "definition": "The agency determines the level of NEPA review for the action: categorical exclusion, environmental assessment or environmental impact statement. Record the level in Outcome.",
+      "typical_actor": "agency",
+      "outcome_values": [
+        "categorical_exclusion",
+        "environmental_assessment",
+        "environmental_impact_statement"
+      ],
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "ce_determination",
+      "name": "Categorical exclusion determination",
+      "category": "review_level",
+      "definition": "The agency records a categorical exclusion determination for the action.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "ea_draft_issued",
+      "name": "Draft environmental assessment issued",
+      "category": "environmental_assessment",
+      "definition": "The agency releases a draft EA, or a draft finding of no significant impact, for public or agency review.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "ea_final_issued",
+      "name": "Final environmental assessment issued",
+      "category": "environmental_assessment",
+      "definition": "The agency issues the final EA.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "fonsi_issued",
+      "name": "Finding of no significant impact issued",
+      "category": "environmental_assessment",
+      "definition": "The agency issues a finding of no significant impact (FONSI) on an environmental assessment.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "eis_noi_published",
+      "name": "Notice of intent published",
+      "category": "environmental_impact_statement",
+      "definition": "The notice of intent to prepare an EIS is published in the Federal Register.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "scoping_completed",
+      "name": "Scoping completed",
+      "category": "environmental_impact_statement",
+      "definition": "The agency completes scoping for the EIS.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "eis_draft_noa_published",
+      "name": "Draft EIS notice of availability published",
+      "category": "environmental_impact_statement",
+      "definition": "The notice of availability of the draft EIS is published in the Federal Register.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "eis_final_noa_published",
+      "name": "Final EIS notice of availability published",
+      "category": "environmental_impact_statement",
+      "definition": "The notice of availability of the final EIS is published in the Federal Register.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "rod_issued",
+      "name": "Record of decision issued",
+      "category": "environmental_impact_statement",
+      "definition": "The agency signs and issues its record of decision (ROD) on the EIS.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "public_notice_published",
+      "name": "Public notice published",
+      "category": "public_participation",
+      "definition": "The agency publishes a notice about the process, such as a public notice of an application or a notice of receipt in the Federal Register. Notices of intent and notices of availability have their own types.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "comment_period_opened",
+      "name": "Comment period opened",
+      "category": "public_participation",
+      "definition": "A public comment period opens. Event Date is the first day of the period.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "comment_period_closed",
+      "name": "Comment period closed",
+      "category": "public_participation",
+      "definition": "A public comment period closes. Event Date is the last day of the period.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "public_meeting_held",
+      "name": "Public meeting held",
+      "category": "public_participation",
+      "definition": "The agency holds a public meeting or hearing about the process.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "consultation_requested",
+      "name": "Consultation requested",
+      "category": "consultation",
+      "definition": "The agency requests or initiates a consultation, for example by submitting an ESA consultation package or initiating NHPA section 106 consultation with a SHPO or THPO.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "consultation_approach_determined",
+      "name": "Consultation approach determined",
+      "category": "consultation",
+      "definition": "The agency notifies the consulting parties how it will carry out a consultation, for example that it will use NEPA substitution for NHPA section 106 (36 CFR 800.8(c)).",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "consultation_package_complete",
+      "name": "Consultation package determined complete",
+      "category": "consultation",
+      "definition": "The consulting agency determines that the request or package it received is complete, so consultation can proceed.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "consultation_concluded",
+      "name": "Consultation concluded",
+      "category": "consultation",
+      "definition": "The consultation ends, for example when a biological opinion, concurrence letter, conservation recommendations or a letter of recommendation is issued.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "deadline_set",
+      "name": "Deadline set",
+      "category": "schedule",
+      "definition": "A deadline that applies to the process is recorded, whether it is set by statute, regulation or the agency. Target Date is the deadline; Description says where it comes from.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "deadline_extended",
+      "name": "Deadline extended",
+      "category": "schedule",
+      "definition": "The agency extends a deadline that applies to the process. Target Date is the new deadline; Description gives the reason.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "preliminary_decision_issued",
+      "name": "Preliminary decision issued",
+      "category": "decision",
+      "definition": "The agency issues a draft or proposed decision, such as a draft permit, a proposed authorization published for comment, or a preliminary determination.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "authorization_decision",
+      "name": "Authorization decision issued",
+      "category": "decision",
+      "definition": "The agency issues its final decision on the authorization, including a denial. Record the result in Outcome.",
+      "typical_actor": "agency",
+      "outcome_values": [
+        "approved",
+        "approved_with_conditions",
+        "denied"
+      ],
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "process_concluded",
+      "name": "Process concluded",
+      "category": "decision",
+      "definition": "The process ends with its work complete, where no other decision type applies, for example when an EA process ends with a decision to prepare an EIS.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "process_terminated",
+      "name": "Process terminated",
+      "category": "decision",
+      "definition": "The agency ends the process without a decision, for reasons other than the applicant withdrawing.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "notice_to_proceed_issued",
+      "name": "Notice to proceed issued",
+      "category": "post_decision",
+      "definition": "The agency authorizes the applicant to begin work under a decision already made.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    },
+    {
+      "id": "decision_amended",
+      "name": "Decision amended",
+      "category": "post_decision",
+      "definition": "The agency amends or modifies a decision it has already issued, such as an amended record of decision or a permit modification.",
+      "typical_actor": "agency",
+      "status": "active",
+      "added_in": "1.0.0"
+    }
+  ]
+}

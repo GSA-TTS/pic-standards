@@ -1,0 +1,74 @@
+{
+  "$comment": "Rules the JSON Schema adds to the columns generated from the reference Supabase database. Each key is table.column; its value is merged over the generated property. A refinement may narrow a column (such as the shape of a json column) but must not contradict the database: the conformance tests check that the reference sample data still validates. Rules the database itself should enforce (allowed values, required columns) belong in Supabase instead.",
+  "document.url": {
+    "format": "uri"
+  },
+  "legal_structure.url": {
+    "format": "uri"
+  },
+  "project.location_object": {
+    "type": [
+      "object",
+      "null"
+    ],
+    "properties": {
+      "description": {
+        "type": "string",
+        "description": "Text description of the project location"
+      },
+      "gis_reference": {
+        "type": "string",
+        "description": "Reference to associated GIS data"
+      }
+    },
+    "required": [
+      "description"
+    ]
+  },
+  "gis_data.container_inventory": {
+    "properties": {
+      "format": {
+        "type": "string",
+        "description": "Format of the GIS data"
+      },
+      "access_method": {
+        "type": "string",
+        "description": "Method to access the GIS data"
+      },
+      "coordinate_system": {
+        "type": "string",
+        "description": "Spatial reference system used"
+      },
+      "bounding_box": {
+        "type": "object",
+        "description": "Geographic extent of the data",
+        "properties": {
+          "north": {
+            "type": "number",
+            "description": "Northern boundary coordinate"
+          },
+          "south": {
+            "type": "number",
+            "description": "Southern boundary coordinate"
+          },
+          "east": {
+            "type": "number",
+            "description": "Eastern boundary coordinate"
+          },
+          "west": {
+            "type": "number",
+            "description": "Western boundary coordinate"
+          }
+        }
+      },
+      "purpose": {
+        "type": "string",
+        "description": "Purpose of the GIS data (project-specific, analysis, or foundational layers)"
+      }
+    },
+    "type": [
+      "object",
+      "null"
+    ]
+  }
+}

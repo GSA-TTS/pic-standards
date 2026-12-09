@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.3",
+  "agency": {
+    "abbreviation": "EDNR",
+    "name": "Example Department of Natural Resources",
+    "legal_reference": {
+      "citation": "EDNR NEPA Implementing Procedures",
+      "url": "https://example.gov/ednr/nepa-procedures"
+    }
+  },
+  "published": {
+    "version": "2026-12",
+    "last_updated": "2026-12-03",
+    "current_as_of": "2026-12-03"
+  },
+  "catalog": {
+    "scope": "program",
+    "is_complete_catalog": false,
+    "name": "EDNR NEPA Implementing Procedures, tagged excerpt"
+  },
+  "tags": [
+    {
+      "tag_id": "facilities",
+      "name": "Facilities",
+      "category": "Activity type",
+      "description": "Work on buildings, utilities and other built structures the agency operates."
+    },
+    {
+      "tag_id": "recreation",
+      "name": "Recreation",
+      "category": "Resource area",
+      "description": "Actions on trails, campgrounds, boat ramps and other recreation sites."
+    }
+  ],
+  "categorical_exclusions": {
+    "core_exclusions": [
+      {
+        "source_exclusion_id": "EDNR-0001",
+        "citation": "EDNR Procedures, App. B, B1.1",
+        "ce_core": "Routine facility maintenance with no expansion of operational footprint.",
+        "tags": [
+          { "tag_id": "facilities" }
+        ]
+      },
+      {
+        "source_exclusion_id": "EDNR-0002",
+        "citation": "EDNR Procedures, App. B, B1.2",
+        "ce_core": "Repair of existing trails within their established alignment.",
+        "tags": [
+          { "tag_id": "recreation" },
+          { "name": "Trail work" }
+        ]
+      },
+      {
+        "source_exclusion_id": "EDNR-0003",
+        "citation": "EDNR Procedures, App. A, A1",
+        "ce_core": "Personnel, budget and other administrative actions."
+      }
+    ],
+    "exclusion_details": [
+      {
+        "source_exclusion_id": "EDNR-0001",
+        "display_title": "B1.1 — Routine facility maintenance",
+        "section_header": "Facilities and infrastructure",
+        "section_header_id": "header-ednr-facilities"
+      },
+      {
+        "source_exclusion_id": "EDNR-0002",
+        "display_title": "B1.2 — Trail repair",
+        "section_header": "Facilities and infrastructure",
+        "section_header_id": "header-ednr-facilities"
+      },
+      {
+        "source_exclusion_id": "EDNR-0003",
+        "display_title": "A1 — Administrative actions",
+        "section_header": "Administrative actions",
+        "section_header_id": "header-ednr-administrative"
+      }
+    ],
+    "exclusion_conditions": [],
+    "exclusion_extraordinary_circumstances": []
+  }
+}

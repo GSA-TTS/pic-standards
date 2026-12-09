@@ -1,0 +1,30 @@
+{
+  "in_reply_to": "0d6c1b7e-4f3a-4c2b-8e9d-000000000001",
+  "status": "accepted",
+  "process": {
+    "model_key": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 0
+  },
+  "ids": {
+    "project": {
+      "2001": 8001
+    },
+    "gis_data": {
+      "4001": 8401
+    },
+    "document": {
+      "5001": 8501
+    },
+    "process_decision_payload": {
+      "sf299.project": 9101,
+      "sf299.applicant": 9102,
+      "sf299.right-of-way": 9103,
+      "sf299.environmental": 9104,
+      "sf299.certification": 9105
+    }
+  }
+}

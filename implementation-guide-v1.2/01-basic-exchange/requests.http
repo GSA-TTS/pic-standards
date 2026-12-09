@@ -1,0 +1,263 @@
+# Example 1: the REST calls for each trip, in order.
+#
+# {{api}} is the base URL of a server that exposes the standard's tables through
+# the REST API in src/openapi (for example https://permits.example.gov/rest).
+# Every create sets its row's id, so later requests can refer to it and the IDs
+# match model.json and case-approved.json. In a real exchange, leave id out and
+# read the ID the server assigns from each response (Prefer: return=representation).
+#
+# Run in order against an empty server (trip 1), or against one loaded with
+# model.sql (trips 2 and 3), every request succeeds and creates the rows in
+# case-approved.json with the same IDs. Some bodies are shortened to keep the
+# file readable: the BPMN and DMN text, the project and file details, the route,
+# and the section saves (only one is shown). The full values are in model.json
+# and case-approved.json.
+
+@api = https://permits.example.gov/rest
+@json = application/json
+
+########################################################################
+# Trip 1: the agency publishes its process model
+########################################################################
+
+### 1.1 Agency: publish the legal basis
+POST {{api}}/legal_structure
+Content-Type: {{json}}
+Prefer: return=representation
+
+{"id": 101, "title": "Rights-of-way on public lands", "citation": "43 U.S.C. 1761; 43 CFR part 2800", "url": "https://www.ecfr.gov/current/title-43/subtitle-B/chapter-II/subchapter-B/part-2800"}
+
+### 1.2 Agency: publish the process model (bpmn_model and DMN_model as in model.json)
+POST {{api}}/process_model
+Content-Type: {{json}}
+Prefer: return=representation
+
+{"id": 101, "title": "Right-of-Way Application (SF-299)", "agency": "Example Land Agency", "legal_structure_id": 101, "other": {"model_key": "sf299-row", "model_version": "1.0.0"}, "bpmn_model": {"format": "application/bpmn+xml", "bpmn_version": "2.0", "process_id": "sf299_row", "xml": "<definitions …>"}, "DMN_model": {"format": "application/dmn+xml", "dmn_version": "1.3", "xml": "<definitions …>"}}
+
+### 1.3 Agency: publish the sections (one decision_element each; full rows in model.json)
+POST {{api}}/decision_element
+Content-Type: {{json}}
+Prefer: return=representation
+
+[{"id": 1011, "process_model": 101, "process_model_internal_reference_id": "sf299.project", "title": "Project Information", "form_data": {"type": "object", "properties": {"title": {"type": "string"}}}, "other": {"section_order": 1}}]
+
+### 1.4 Portal: find the model by its stable key, not by numeric ID
+GET {{api}}/process_model?other->>model_key=eq.sf299-row&order=id.desc&limit=1&select=id,title,description,agency,legal_structure_id,screening_description,screening_desc_json,bpmn_model,DMN_model,other
+
+### 1.5 Portal: read the legal basis
+GET {{api}}/legal_structure?id=eq.101&select=id,title,citation,url
+
+### 1.6 Portal: read the sections in order
+GET {{api}}/decision_element?process_model=eq.101&select=id,title,description,process_model_internal_reference_id,form_data,response_data,other&order=other->section_order.asc
+
+########################################################################
+# Trip 2: the applicant portal sends the application
+########################################################################
+
+### 2.1 Portal: check whether this application was already created (makes retries safe)
+GET {{api}}/project?other->>portal_reference=eq.APP-2026-0042&select=id
+
+### 2.2 Portal: create the project
+POST {{api}}/project
+Content-Type: {{json}}
+Prefer: return=representation
+
+{"id": 2001, "title": "Mesa Valley water pipeline", "sector": "water", "type": "pipeline", "sponsor": "Mesa Valley Water Cooperative", "lead_agency": "Example Land Agency", "current_status": "pre-application", "data_source_system": "applicant-portal", "other": {"portal_reference": "APP-2026-0042"}}
+
+### 2.3 Portal: create the process instance for this model
+POST {{api}}/process_instance
+Content-Type: {{json}}
+Prefer: return=representation
+
+{"id": 3001, "parent_project_id": 2001, "process_model": 101, "type": "Right-of-way grant", "status": "planned", "stage": "draft", "lead_agency": "Example Land Agency", "data_source_system": "applicant-portal"}
+
+### 2.4 Portal: create one payload per section
+POST {{api}}/process_decision_payload
+Content-Type: {{json}}
+Prefer: return=representation
+
+[{"id": 6001, "process_decision_element": 1011, "process": 3001, "project": 2001, "evaluation_data": {}, "data_record_version": "1"},
+ {"id": 6002, "process_decision_element": 1012, "process": 3001, "project": 2001, "evaluation_data": {}, "data_record_version": "1"},
+ {"id": 6003, "process_decision_element": 1013, "process": 3001, "project": 2001, "evaluation_data": {}, "data_record_version": "1"},
+ {"id": 6004, "process_decision_element": 1014, "process": 3001, "project": 2001, "evaluation_data": {}, "data_record_version": "1"},
+ {"id": 6005, "process_decision_element": 1015, "process": 3001, "project": 2001, "evaluation_data": {}, "data_record_version": "1"}]
+
+### 2.5 Portal: record the start
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+{"id": 7001, "parent_process_id": 3001, "type": "application_started", "name": "Application started", "status": "completed", "tier": 1, "assigned_entity": "applicant", "source": "applicant-portal", "public_access": false, "datetime": "2026-02-02T15:00:03Z"}
+
+### 2.6 Portal: attach the route (GeoJSON, longitude first)
+POST {{api}}/gis_data
+Content-Type: {{json}}
+Prefer: return=representation
+
+{"id": 4001, "parent_project_id": 2001, "description": "Proposed pipeline route", "centroid_lat": 38.584, "centroid_lon": -112.072, "data_container": {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {}, "geometry": {"type": "LineString", "coordinates": [[-112.101, 38.571], [-112.043, 38.597]]}}]}, "other": {"role": "project_location", "crs": "EPSG:4326"}}
+
+### 2.7 Portal: attach a supporting document
+POST {{api}}/document
+Content-Type: {{json}}
+Prefer: return=representation
+
+{"id": 5001, "parent_process_id": 3001, "title": "Biological survey of the proposed route", "document_type": "Supporting document", "status": "final", "public_access": false, "document_files": [{"file_name": "mesa-valley-biological-survey.pdf", "media_type": "application/pdf", "size_bytes": 482113, "url": "https://files.applicant-portal.example/projects/2001/mesa-valley-biological-survey.pdf"}]}
+
+### 2.8 Portal: save a section (repeat per section; answers must validate against the section's form_data)
+PATCH {{api}}/process_decision_payload?id=eq.6003
+Content-Type: {{json}}
+
+{"evaluation_data": {"facility_description": "Buried 12-inch PVC water line with two access manholes.", "length_miles": 3.4, "width_feet": 50, "term_years": 30, "legal_description": "T. 28 S., R. 4 W., sections 12 and 13, Salt Lake Meridian", "location_gis_data_id": 4001}}
+
+### 2.9 Portal: submit (instance, then project, then the event)
+PATCH {{api}}/process_instance?id=eq.3001
+Content-Type: {{json}}
+
+{"stage": "submitted", "status": "underway", "start_date": "2026-02-04"}
+
+### 2.10
+PATCH {{api}}/project?id=eq.2001
+Content-Type: {{json}}
+
+{"current_status": "underway"}
+
+### 2.11
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+{"id": 7002, "parent_process_id": 3001, "type": "application_submitted", "name": "Application submitted", "status": "completed", "tier": 1, "assigned_entity": "agency", "source": "applicant-portal", "public_access": false, "datetime": "2026-02-04T18:30:00Z"}
+
+########################################################################
+# Trip 3: the agency reviews and reports back through case events
+########################################################################
+
+### 3.1 Agency: find submitted applications for its model
+GET {{api}}/process_instance?process_model=eq.101&stage=eq.submitted&select=id,parent_project_id,stage,start_date
+
+### 3.2 Agency: read the answers
+GET {{api}}/process_decision_payload?process=eq.3001&select=id,process_decision_element,evaluation_data,data_record_version
+
+### 3.3 Agency: acknowledge receipt
+PATCH {{api}}/process_instance?id=eq.3001
+Content-Type: {{json}}
+
+{"stage": "in_review"}
+
+### 3.4
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+{"id": 7003, "parent_process_id": 3001, "type": "application_received", "name": "Application received", "status": "completed", "tier": 1, "assigned_entity": "agency", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-05T14:00:00Z"}
+
+### 3.5 Agency: record the section reviews: four approved...
+PATCH {{api}}/process_decision_payload?id=in.(6001,6002,6004,6005)
+Content-Type: {{json}}
+
+{"result": "Approved", "result_bool": true, "result_source": "agency-permitting-system"}
+
+### 3.6 ...and one rejected, with feedback for the applicant
+PATCH {{api}}/process_decision_payload?id=eq.6003
+Content-Type: {{json}}
+
+{"result": "Rejected", "result_bool": false, "result_notes": "A 50-foot permanent width is more than a buried water line normally needs. Please justify it or reduce it.", "result_source": "agency-permitting-system"}
+
+### 3.7 Agency: one event per section review
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+[{"id": 7004, "parent_process_id": 3001, "type": "section_reviewed", "name": "Section approved: sf299.project", "outcome": "Approved", "status": "completed", "tier": 2, "assigned_entity": "agency", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-09T21:00:00Z", "other": {"section_ref": "sf299.project", "payload_id": 6001}},
+ {"id": 7005, "parent_process_id": 3001, "type": "section_reviewed", "name": "Section approved: sf299.applicant", "outcome": "Approved", "status": "completed", "tier": 2, "assigned_entity": "agency", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-09T21:00:00Z", "other": {"section_ref": "sf299.applicant", "payload_id": 6002}},
+ {"id": 7006, "parent_process_id": 3001, "type": "section_reviewed", "name": "Section rejected: sf299.right-of-way", "outcome": "Rejected", "status": "completed", "tier": 2, "assigned_entity": "agency", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-09T21:00:00Z", "other": {"section_ref": "sf299.right-of-way", "payload_id": 6003}},
+ {"id": 7007, "parent_process_id": 3001, "type": "section_reviewed", "name": "Section approved: sf299.environmental", "outcome": "Approved", "status": "completed", "tier": 2, "assigned_entity": "agency", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-09T21:00:00Z", "other": {"section_ref": "sf299.environmental", "payload_id": 6004}},
+ {"id": 7008, "parent_process_id": 3001, "type": "section_reviewed", "name": "Section approved: sf299.certification", "outcome": "Approved", "status": "completed", "tier": 2, "assigned_entity": "agency", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-09T21:00:00Z", "other": {"section_ref": "sf299.certification", "payload_id": 6005}}]
+
+### 3.8 Agency: the DMN decision gives "returned"; record it
+PATCH {{api}}/process_instance?id=eq.3001
+Content-Type: {{json}}
+
+{"stage": "returned"}
+
+### 3.9
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+{"id": 7009, "parent_process_id": 3001, "type": "application_returned", "name": "Application returned", "outcome": "Returned", "status": "completed", "tier": 1, "assigned_entity": "applicant", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-09T21:05:00Z", "other": {"sections_rejected": ["sf299.right-of-way"]}}
+
+### 3.10 Agency: ask the applicant a question
+POST {{api}}/case_event
+Content-Type: {{json}}
+Prefer: return=representation
+
+{"id": 7010, "parent_process_id": 3001, "type": "message", "name": "Question about the right-of-way width", "description": "Do you need the full 50 feet after construction, or only while the trench is open?", "status": "pending", "tier": 3, "assigned_entity": "applicant", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-09T21:06:00Z", "other": {"from": "agency", "to": "applicant", "requires_response": true}}
+
+### 3.11 Portal: poll for new events since the last one seen
+GET {{api}}/case_event?parent_process_id=eq.3001&datetime=gt.2026-02-04T18:30:00Z&order=datetime.asc,id.asc
+
+### 3.12 Portal: read the reviewer's feedback
+GET {{api}}/process_decision_payload?process=eq.3001&result_bool=eq.false&select=id,process_decision_element,result,result_notes
+
+### 3.13 Portal: answer the question
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+{"id": 7011, "parent_process_id": 3001, "parent_event_id": 7010, "type": "message", "name": "Re: Question about the right-of-way width", "description": "Only during construction. We have reduced the permanent width to 30 feet.", "status": "completed", "tier": 3, "assigned_entity": "agency", "source": "applicant-portal", "public_access": false, "datetime": "2026-02-11T16:40:00Z", "other": {"from": "applicant", "to": "agency", "requires_response": false}}
+
+### 3.14 Portal: close the question it answered
+PATCH {{api}}/case_event?id=eq.7010
+Content-Type: {{json}}
+
+{"status": "completed", "outcome": "Answered"}
+
+### 3.15 Portal: fix the section; clearing the old review marks it for another look
+PATCH {{api}}/process_decision_payload?id=eq.6003
+Content-Type: {{json}}
+
+{"evaluation_data": {"facility_description": "Buried 12-inch PVC water line with two access manholes. A 30-foot permanent width covers the trench and an access track; a further 20 feet is needed only during construction.", "length_miles": 3.4, "width_feet": 30, "term_years": 30, "legal_description": "T. 28 S., R. 4 W., sections 12 and 13, Salt Lake Meridian", "location_gis_data_id": 4001}, "result": null, "result_bool": null, "result_notes": null, "data_record_version": "2"}
+
+### 3.16 Portal: resubmit
+PATCH {{api}}/process_instance?id=eq.3001
+Content-Type: {{json}}
+
+{"stage": "submitted"}
+
+### 3.17
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+{"id": 7012, "parent_process_id": 3001, "type": "application_resubmitted", "name": "Application resubmitted", "status": "completed", "tier": 1, "assigned_entity": "agency", "source": "applicant-portal", "public_access": false, "datetime": "2026-02-11T16:45:00Z", "other": {"sections_changed": ["sf299.right-of-way"]}}
+
+### 3.18 Agency: approve the revised section; the DMN decision now gives "approved"
+PATCH {{api}}/process_decision_payload?id=eq.6003
+Content-Type: {{json}}
+
+{"result": "Approved", "result_bool": true, "result_notes": "Revised width accepted.", "result_source": "agency-permitting-system"}
+
+### 3.19
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+{"id": 7013, "parent_process_id": 3001, "type": "section_reviewed", "name": "Section approved: sf299.right-of-way", "description": "Revised width accepted.", "outcome": "Approved", "status": "completed", "tier": 2, "assigned_entity": "agency", "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-12T17:00:00Z", "other": {"section_ref": "sf299.right-of-way", "payload_id": 6003}}
+
+### 3.20 Agency: issue the decision document
+POST {{api}}/document
+Content-Type: {{json}}
+Prefer: return=representation
+
+{"id": 5002, "parent_process_id": 3001, "title": "Right-of-way grant, Mesa Valley water pipeline", "document_type": "Decision", "status": "issued", "public_access": true, "publish_date": "2026-02-12", "prepared_by": "Example Land Agency"}
+
+### 3.21 Agency: close the process
+PATCH {{api}}/process_instance?id=eq.3001
+Content-Type: {{json}}
+
+{"stage": "approved", "status": "completed", "outcome": "Approved", "complete_date": "2026-02-12", "agency_id": "ROW-2026-0117"}
+
+### 3.22
+PATCH {{api}}/project?id=eq.2001
+Content-Type: {{json}}
+
+{"current_status": "completed"}
+
+### 3.23
+POST {{api}}/case_event
+Content-Type: {{json}}
+
+{"id": 7014, "parent_process_id": 3001, "type": "application_approved", "name": "Application approved", "outcome": "Approved", "status": "completed", "tier": 1, "assigned_entity": "applicant", "related_document_id": 5002, "source": "agency-permitting-system", "public_access": false, "datetime": "2026-02-12T17:05:00Z"}

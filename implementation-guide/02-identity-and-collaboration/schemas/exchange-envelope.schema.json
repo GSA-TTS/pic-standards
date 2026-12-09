@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pic-standards:implementation-guide:exchange-envelope:1",
+  "title": "Exchange envelope and response",
+  "description": "Messages two linked systems post to each other's exchange endpoint, and the replies. A bundle is a data document of the standard (src/jsonschema/nepa.schema.json): rows keyed by table name. Part of the implementation guide's Example 2, not of the standard.",
+  "oneOf": [{ "$ref": "#/$defs/envelope" }, { "$ref": "#/$defs/response" }],
+  "$defs": {
+    "bundle": {
+      "description": "Standard records, keyed by table name. Validate separately against nepa.schema.json. Account identifiers never appear in a bundle.",
+      "type": "object",
+      "propertyNames": {
+        "enum": ["project", "process_instance", "process_decision_payload", "case_event", "document", "gis_data", "decision_element"]
+      },
+      "additionalProperties": { "type": "array", "items": { "type": "object" } }
+    },
+    "process": {
+      "description": "Which application the message is about, in both systems' IDs.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_code", "model_version", "source_project_id"],
+      "properties": {
+        "model_code": { "type": "string" },
+        "model_version": { "type": "string" },
+        "source_project_id": { "description": "The project's ID in the system that started the exchange.", "type": "integer" },
+        "target_project_id": { "description": "The project's ID in the agency system, once handed off.", "type": "integer" },
+        "target_process_id": { "description": "The process_instance ID in the agency system, once handed off.", "type": "integer" },
+        "revision": {
+          "description": "The agency record's workflow revision the sender last saw. Guards stage changes (submit) against stale state.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "message_id", "sent_at", "sender", "grant_id", "process", "payload"],
+      "properties": {
+        "contract_version": { "const": "1.0" },
+        "message_id": { "description": "Unique per message. The receiver uses it to ignore repeats.", "type": "string", "format": "uuid" },
+        "sent_at": { "type": "string", "format": "date-time" },
+        "sender": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["system"],
+          "properties": { "system": { "type": "string" } }
+        },
+        "grant_id": {
+          "description": "The link grant the person approved. It stands for the person in both systems; no account identifier crosses.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "process": { "$ref": "#/$defs/process" },
+        "payload": {
+          "oneOf": [
+            {
+              "description": "First transfer of a project to the agency.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "bundle"],
+              "properties": {
+                "type": { "const": "handoff" },
+                "bundle": { "$ref": "#/$defs/bundle" }
+              }
+            },
+            {
+              "description": "Section answers, documents, messages, or a stage change (submit). A process_decision_payload row whose other.patch is set is a single-field patch (collaboration extension).",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "bundle"],
+              "properties": {
+                "type": { "const": "write" },
+                "bundle": { "$ref": "#/$defs/bundle" }
+              }
+            },
+            {
+              "description": "Ask for the current state of the agency record.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type"],
+              "properties": {
+                "type": { "const": "read" },
+                "detail": { "description": "Include decision elements, every payload and every event.", "type": "boolean" }
+              }
+            },
+            {
+              "description": "Agency to linked system: what changed (collaboration extension).",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "bundle"],
+              "properties": {
+                "type": { "const": "notify" },
+                "bundle": { "$ref": "#/$defs/bundle" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in_reply_to", "status"],
+      "properties": {
+        "in_reply_to": { "description": "The message_id being answered.", "type": "string", "format": "uuid" },
+        "status": {
+          "description": "accepted: applied. duplicate: already applied, nothing done again. conflict: a version or revision check failed. rejected: not allowed or not valid.",
+          "enum": ["accepted", "duplicate", "conflict", "rejected"]
+        },
+        "process": { "$ref": "#/$defs/process" },
+        "ids": {
+          "description": "IDs the receiver assigned, by table: the sender's reference to the receiver's ID.",
+          "type": "object",
+          "additionalProperties": { "type": "object", "additionalProperties": { "type": "integer" } }
+        },
+        "bundle": { "$ref": "#/$defs/bundle" },
+        "conflict": {
+          "description": "The current state when a field version or revision check failed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["payload_id", "field", "current_value", "current_version"],
+          "properties": {
+            "payload_id": { "type": "integer" },
+            "field": { "type": "string" },
+            "current_value": {},
+            "current_version": { "type": "integer", "minimum": 0 },
+            "updated_at": { "type": "string", "format": "date-time" },
+            "via": { "description": "The system the current value came from. Never a person.", "type": "string" }
+          }
+        },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "message"],
+          "properties": {
+            "code": { "enum": ["grant_revoked", "grant_scope", "not_linked", "invalid_record", "stage", "unsupported"] },
+            "message": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

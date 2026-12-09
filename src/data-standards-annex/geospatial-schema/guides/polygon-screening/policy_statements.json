@@ -1,0 +1,260 @@
+[
+  {
+    "policy_id": "critical-habitat-within-500m",
+    "catalog_id": "example-polygon-screening",
+    "data_layer_id": "fws-critical-habitat",
+    "policy_name": "Critical habitat within 500 meters",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "ESA section 7; 50 CFR 402.02 (action area)",
+    "narrative": "Critical habitat near the footprint may be within the action area.",
+    "outcomes": [
+      {
+        "outcome_code": "action_area_review",
+        "applies_when": "condition_matched",
+        "label": "Action area review indicated",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "Critical habitat is within 500 meters of the footprint.",
+        "actions": [
+          {
+            "action_type": "consultation",
+            "label": "Evaluate the action area",
+            "description": null,
+            "disposition": "recommended",
+            "organization": "U.S. Fish and Wildlife Service",
+            "role": null,
+            "parameters": null
+          }
+        ],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: {{metrics.proximity.0.feature_count}} feature(s) within {{metrics.proximity.0.distance_m}} m of the footprint."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Evaluate whether critical habitat is in the action area ({{policy.reference}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_critical_habitat_nearby",
+        "applies_when": "condition_not_matched",
+        "label": "None within 500 m",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "No critical habitat within 500 meters.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: none within 500 m of the footprint."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      }
+    ],
+    "process_model": "polygon-screening",
+    "condition": {
+      "trigger_type": "within_distance",
+      "intersect_required": false,
+      "buffer_distance_m": 500,
+      "predicate_required": false,
+      "predicate": null
+    }
+  },
+  {
+    "policy_id": "flood-hazard-intersect",
+    "catalog_id": "example-polygon-screening",
+    "data_layer_id": "fema-flood-hazard",
+    "policy_name": "Footprint in a special flood hazard area",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "Executive Order 11988",
+    "narrative": "Work in a special flood hazard area calls for a floodplain evaluation.",
+    "outcomes": [
+      {
+        "outcome_code": "floodplain_evaluation",
+        "applies_when": "condition_matched",
+        "label": "Floodplain evaluation indicated",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The footprint intersects a flood hazard area.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the footprint intersects {{metrics.feature_count}} area(s), about {{metrics.intersect_area_m2}} square meters."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Prepare a floodplain evaluation ({{policy.reference}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_flood_hazard",
+        "applies_when": "condition_not_matched",
+        "label": "No flood hazard area",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The footprint does not intersect a flood hazard area.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the footprint does not intersect a special flood hazard area."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      }
+    ],
+    "process_model": "polygon-screening",
+    "condition": {
+      "trigger_type": "intersect",
+      "intersect_required": true,
+      "buffer_distance_m": null,
+      "predicate_required": false,
+      "predicate": null
+    }
+  },
+  {
+    "policy_id": "wetlands-intersect",
+    "catalog_id": "example-polygon-screening",
+    "data_layer_id": "fws-wetlands",
+    "policy_name": "Footprint in a mapped wetland",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "Executive Order 11990; Clean Water Act section 404",
+    "narrative": "Mapped wetlands in the footprint call for a delineation.",
+    "outcomes": [
+      {
+        "outcome_code": "wetland_delineation",
+        "applies_when": "condition_matched",
+        "label": "Delineation indicated",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The footprint intersects mapped wetlands.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the footprint intersects {{metrics.feature_count}} mapped wetland(s)."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Delineate wetlands in the footprint ({{policy.reference}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_mapped_wetlands",
+        "applies_when": "condition_not_matched",
+        "label": "No mapped wetlands",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The footprint does not intersect mapped wetlands.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the footprint does not intersect mapped wetlands."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "wetlands_not_screened",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not screened",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The wetlands service did not answer.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: not screened ({{result.message}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Screen for wetlands again, or check the National Wetlands Inventory directly."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Incomplete: some layers could not be screened",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "polygon-screening",
+    "condition": {
+      "trigger_type": "intersect",
+      "intersect_required": true,
+      "buffer_distance_m": null,
+      "predicate_required": false,
+      "predicate": null
+    }
+  }
+]

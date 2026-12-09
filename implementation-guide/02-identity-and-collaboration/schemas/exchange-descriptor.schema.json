@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pic-standards:implementation-guide:exchange-descriptor:1",
+  "title": "Exchange descriptor",
+  "description": "What an agency system publishes at /.well-known/nepa-exchange so another system can discover how to exchange records with it. Part of the implementation guide's Example 2, not of the standard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["system", "name", "contract_versions", "endpoints", "process_models", "scopes", "status_map"],
+  "properties": {
+    "system": {
+      "description": "Stable identifier of the publishing system, used as sender.system in envelopes.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "contract_versions": {
+      "description": "Envelope contract versions this system accepts.",
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorize", "token", "exchange", "jwks"],
+      "properties": {
+        "authorize": { "description": "Where a person approves a link request.", "type": "string", "format": "uri" },
+        "token": { "description": "Where the requesting system redeems an approved link request.", "type": "string", "format": "uri" },
+        "exchange": { "description": "Where envelopes are posted.", "type": "string", "format": "uri" },
+        "jwks": { "description": "This system's public keys, for verifying the tokens it signs.", "type": "string", "format": "uri" }
+      }
+    },
+    "process_models": {
+      "description": "Models this system accepts applications for, by stable key.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model_code", "model_version"],
+        "properties": {
+          "model_code": { "type": "string" },
+          "model_version": { "type": "string" }
+        }
+      }
+    },
+    "scopes": {
+      "description": "Link scopes a person can grant. transfer: hand off a project once. delegated: keep working on it through the requesting system.",
+      "type": "array",
+      "items": { "enum": ["transfer", "delegated"] },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status_map": {
+      "description": "This system's process_instance.stage values mapped to the standard's process_instance.status values, so a mirror can show progress.",
+      "type": "object",
+      "additionalProperties": { "enum": ["planned", "underway", "paused", "completed"] }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "collaboration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "operations"],
+          "properties": {
+            "version": { "type": "string" },
+            "operations": {
+              "description": "patch: accepts single-field edits under a field version. notify: pushes changes to the linked system.",
+              "type": "array",
+              "items": { "enum": ["patch", "notify"] },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

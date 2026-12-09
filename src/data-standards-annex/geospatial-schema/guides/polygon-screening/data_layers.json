@@ -1,0 +1,152 @@
+[
+  {
+    "data_layer_id": "fws-critical-habitat",
+    "resource_area_id": "critical-habitat",
+    "data_name": "USFWS Critical Habitat",
+    "data_layer_name": "Critical Habitat - Polygon Features",
+    "primary": true,
+    "source": "U.S. Fish and Wildlife Service",
+    "description": "Designated critical habitat for listed species.",
+    "last_updated": "2026-09-15T00:00:00Z",
+    "layer_owner_org": "U.S. Fish and Wildlife Service",
+    "layer_system": "ArcGIS",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "Counted with an ArcGIS REST query: intersect, then once per buffer distance a policy uses.",
+    "access_endpoints": [
+      {
+        "type": "ArcGISFeatureService",
+        "url": "https://services.arcgis.example/fws/CriticalHabitat/FeatureServer/0",
+        "auth": "public",
+        "layer_identifier": "0",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "view_legend",
+          "get_extent",
+          "identify",
+          "query_features",
+          "spatial_filter",
+          "attribute_filter",
+          "describe_fields",
+          "statistics",
+          "download_features"
+        ],
+        "notes": null
+      }
+    ],
+    "screening_endpoints": [
+      {
+        "type": "intersect",
+        "url": "https://services.arcgis.example/fws/CriticalHabitat/FeatureServer/0/query",
+        "request_schema_ref": null,
+        "response_schema_ref": null,
+        "notes": "returnCountOnly=true"
+      }
+    ],
+    "keywords": [
+      "critical-habitat"
+    ],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "fema-flood-hazard",
+    "resource_area_id": "floodplains",
+    "data_name": "FEMA Flood Hazard Areas",
+    "data_layer_name": "S_FLD_HAZ_AR",
+    "primary": true,
+    "source": "Federal Emergency Management Agency",
+    "description": "Special flood hazard areas from the National Flood Hazard Layer.",
+    "last_updated": "2026-09-15T00:00:00Z",
+    "layer_owner_org": "Federal Emergency Management Agency",
+    "layer_system": "ArcGIS",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "Counted with an ArcGIS REST query: intersect, then once per buffer distance a policy uses.",
+    "access_endpoints": [
+      {
+        "type": "ArcGISFeatureService",
+        "url": "https://services.arcgis.example/fema/NFHL/MapServer/28",
+        "auth": "public",
+        "layer_identifier": "28",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "view_legend",
+          "get_extent",
+          "identify",
+          "query_features",
+          "spatial_filter",
+          "attribute_filter",
+          "describe_fields",
+          "statistics",
+          "download_features"
+        ],
+        "notes": null
+      }
+    ],
+    "screening_endpoints": [
+      {
+        "type": "intersect",
+        "url": "https://services.arcgis.example/fema/NFHL/MapServer/28/query",
+        "request_schema_ref": null,
+        "response_schema_ref": null,
+        "notes": "returnCountOnly=true"
+      }
+    ],
+    "keywords": [
+      "floodplains"
+    ],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "fws-wetlands",
+    "resource_area_id": "wetlands",
+    "data_name": "National Wetlands Inventory",
+    "data_layer_name": "Wetlands",
+    "primary": true,
+    "source": "U.S. Fish and Wildlife Service",
+    "description": "Mapped wetlands and deepwater habitats.",
+    "last_updated": "2026-09-15T00:00:00Z",
+    "layer_owner_org": "U.S. Fish and Wildlife Service",
+    "layer_system": "ArcGIS",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "Counted with an ArcGIS REST query: intersect, then once per buffer distance a policy uses.",
+    "access_endpoints": [
+      {
+        "type": "ArcGISFeatureService",
+        "url": "https://services.arcgis.example/fws/Wetlands/MapServer/0",
+        "auth": "public",
+        "layer_identifier": "0",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "view_legend",
+          "get_extent",
+          "identify",
+          "query_features",
+          "spatial_filter",
+          "attribute_filter",
+          "describe_fields",
+          "statistics",
+          "download_features"
+        ],
+        "notes": null
+      }
+    ],
+    "screening_endpoints": [
+      {
+        "type": "intersect",
+        "url": "https://services.arcgis.example/fws/Wetlands/MapServer/0/query",
+        "request_schema_ref": null,
+        "response_schema_ref": null,
+        "notes": "returnCountOnly=true"
+      }
+    ],
+    "keywords": [
+      "wetlands"
+    ],
+    "visibility": "public"
+  }
+]

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/catalogue-registry.schema.json",
+  "title": "CatalogueRegistry",
+  "description": "A versioned manifest for loading multiple catalogue profiles while retaining shared operational layers, candidates, and explicit data needs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_version",
+    "default_catalogue_ids",
+    "catalogues",
+    "entries",
+    "policies"
+  ],
+  "properties": {
+    "registry_version": { "type": "string", "minLength": 1 },
+    "default_catalogue_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "catalogues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "catalog_id",
+          "catalog_version",
+          "name",
+          "organization",
+          "description",
+          "catalogue_type"
+        ],
+        "properties": {
+          "catalog_id": { "type": "string", "minLength": 1 },
+          "catalog_version": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "organization": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "catalogue_type": {
+            "type": "string",
+            "enum": ["screening", "research", "hybrid"]
+          },
+          "authority_references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["citation"],
+              "properties": {
+                "citation": { "type": "string", "minLength": 1 },
+                "url": { "type": ["string", "null"] },
+                "description": { "type": ["string", "null"] }
+              }
+            },
+            "description": "Optional authorities that define or organize the catalogue profile. Layer-specific interpretations remain in PolicyStatement records."
+          },
+          "keywords": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Terms for finding the catalogue profile."
+          },
+          "resource_area_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Resource areas the catalogue profile mainly covers, for finding it."
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["public", "restricted"],
+            "default": "public",
+            "description": "Who may see the catalogue profile."
+          },
+          "entry_order": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "entry_id values in the order clients should list this profile's entries. Each must be an entry of this profile; entries not listed follow, in registry order."
+          },
+          "published_at": { "type": ["string", "null"], "format": "date-time" },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Optional catalogue-specific metadata, including derived statistics."
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry_id",
+          "catalog_ids",
+          "name",
+          "description",
+          "record_type",
+          "screening_readiness",
+          "readiness_message",
+          "data_gaps",
+          "operational_layer"
+        ],
+        "properties": {
+          "entry_id": { "type": "string", "minLength": 1 },
+          "catalog_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "record_type": {
+            "type": "string",
+            "enum": ["operational_layer", "dataset_candidate", "data_need"]
+          },
+          "resource_area_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "screening_readiness": {
+            "type": "string",
+            "enum": ["ready", "not_ready", "not_screenable"]
+          },
+          "readiness_message": { "type": "string", "minLength": 1 },
+          "data_gaps": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "description": "Extensible catalogue-defined codes; independent of screening_readiness."
+          },
+          "source_references": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Optional identifiers or locators in non-normative source inventories."
+          },
+          "operational_layer": {
+            "anyOf": [
+              { "$ref": "https://example.org/schemas/data-layer.schema.json" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "record_type": { "const": "operational_layer" } },
+              "required": ["record_type"]
+            },
+            "then": {
+              "properties": {
+                "screening_readiness": { "const": "ready" },
+                "operational_layer": {
+                  "$ref": "https://example.org/schemas/data-layer.schema.json"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "screening_readiness": {
+                  "enum": ["not_ready", "not_screenable"]
+                },
+                "operational_layer": { "type": "null" }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": { "record_type": { "const": "data_need" } },
+              "required": ["record_type"]
+            },
+            "then": {
+              "properties": { "screening_readiness": { "const": "not_screenable" } }
+            }
+          }
+        ]
+      }
+    },
+    "policies": {
+      "type": "array",
+      "items": {
+        "$ref": "https://example.org/schemas/policy-statement.schema.json"
+      }
+    }
+  }
+}

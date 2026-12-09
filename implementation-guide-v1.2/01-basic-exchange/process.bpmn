@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+             id="sf299_row_definitions"
+             targetNamespace="https://example.gov/process-models/sf299-row">
+  <process id="sf299_row" name="Right-of-Way Application (SF-299)" isExecutable="false">
+    <laneSet id="lanes">
+      <lane id="lane_applicant" name="Applicant">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>complete_sections</flowNodeRef>
+        <flowNodeRef>submit_application</flowNodeRef>
+      </lane>
+      <lane id="lane_agency" name="Agency">
+        <flowNodeRef>review_sections</flowNodeRef>
+        <flowNodeRef>determine_outcome</flowNodeRef>
+        <flowNodeRef>outcome_gateway</flowNodeRef>
+        <flowNodeRef>end_approved</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Application started">
+      <outgoing>flow_start</outgoing>
+    </startEvent>
+    <userTask id="complete_sections" name="Complete application sections">
+      <documentation>One task per decision element. Each save writes the section's process_decision_payload.</documentation>
+      <incoming>flow_start</incoming>
+      <incoming>flow_returned</incoming>
+      <outgoing>flow_complete</outgoing>
+    </userTask>
+    <userTask id="submit_application" name="Submit application">
+      <incoming>flow_complete</incoming>
+      <outgoing>flow_submit</outgoing>
+    </userTask>
+    <userTask id="review_sections" name="Review each section">
+      <documentation>The agency records result, result_bool and result_notes on each section's payload.</documentation>
+      <incoming>flow_submit</incoming>
+      <outgoing>flow_review</outgoing>
+    </userTask>
+    <businessRuleTask id="determine_outcome" name="Determine application outcome" implementation="##unspecified">
+      <documentation>Evaluates the decision application_outcome in this model's DMN_model.</documentation>
+      <incoming>flow_review</incoming>
+      <outgoing>flow_outcome</outgoing>
+    </businessRuleTask>
+    <exclusiveGateway id="outcome_gateway" name="Outcome?">
+      <incoming>flow_outcome</incoming>
+      <outgoing>flow_approved</outgoing>
+      <outgoing>flow_returned</outgoing>
+    </exclusiveGateway>
+    <endEvent id="end_approved" name="Application approved">
+      <incoming>flow_approved</incoming>
+    </endEvent>
+    <sequenceFlow id="flow_start" sourceRef="start" targetRef="complete_sections" />
+    <sequenceFlow id="flow_complete" sourceRef="complete_sections" targetRef="submit_application" />
+    <sequenceFlow id="flow_submit" sourceRef="submit_application" targetRef="review_sections" />
+    <sequenceFlow id="flow_review" sourceRef="review_sections" targetRef="determine_outcome" />
+    <sequenceFlow id="flow_outcome" sourceRef="determine_outcome" targetRef="outcome_gateway" />
+    <sequenceFlow id="flow_approved" name="approved" sourceRef="outcome_gateway" targetRef="end_approved">
+      <conditionExpression>outcome = "approved"</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="flow_returned" name="returned" sourceRef="outcome_gateway" targetRef="complete_sections">
+      <conditionExpression>outcome = "returned"</conditionExpression>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="sf299_row">
+      <bpmndi:BPMNShape id="lane_applicant_di" bpmnElement="lane_applicant" isHorizontal="true">
+        <dc:Bounds x="100" y="60" width="900" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_agency_di" bpmnElement="lane_agency" isHorizontal="true">
+        <dc:Bounds x="100" y="220" width="900" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="162" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="complete_sections_di" bpmnElement="complete_sections">
+        <dc:Bounds x="250" y="100" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="submit_application_di" bpmnElement="submit_application">
+        <dc:Bounds x="420" y="100" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="review_sections_di" bpmnElement="review_sections">
+        <dc:Bounds x="420" y="260" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="determine_outcome_di" bpmnElement="determine_outcome">
+        <dc:Bounds x="590" y="260" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="outcome_gateway_di" bpmnElement="outcome_gateway" isMarkerVisible="true">
+        <dc:Bounds x="765" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_approved_di" bpmnElement="end_approved">
+        <dc:Bounds x="882" y="282" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_start_di" bpmnElement="flow_start">
+        <di:waypoint x="198" y="140" />
+        <di:waypoint x="250" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_complete_di" bpmnElement="flow_complete">
+        <di:waypoint x="370" y="140" />
+        <di:waypoint x="420" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_submit_di" bpmnElement="flow_submit">
+        <di:waypoint x="480" y="180" />
+        <di:waypoint x="480" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_review_di" bpmnElement="flow_review">
+        <di:waypoint x="540" y="300" />
+        <di:waypoint x="590" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_outcome_di" bpmnElement="flow_outcome">
+        <di:waypoint x="710" y="300" />
+        <di:waypoint x="765" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_approved_di" bpmnElement="flow_approved">
+        <di:waypoint x="815" y="300" />
+        <di:waypoint x="882" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_returned_di" bpmnElement="flow_returned">
+        <di:waypoint x="790" y="275" />
+        <di:waypoint x="790" y="80" />
+        <di:waypoint x="310" y="80" />
+        <di:waypoint x="310" y="100" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

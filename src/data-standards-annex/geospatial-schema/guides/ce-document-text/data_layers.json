@@ -1,0 +1,92 @@
+[
+  {
+    "data_layer_id": "nepassist-nrhp",
+    "resource_area_id": "historic-properties",
+    "data_name": "National Register of Historic Places (NEPAssist)",
+    "data_layer_name": "NRHP",
+    "primary": true,
+    "source": "National Park Service",
+    "description": "Within 0.1 miles of a historic property on the National Register of Historic Places?",
+    "last_updated": "2026-10-01T00:00:00Z",
+    "layer_owner_org": "National Park Service",
+    "layer_system": "NEPAssist",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "Answered by the NEPAssist question for this layer, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "access_endpoints": [],
+    "screening_endpoints": [
+      {
+        "type": "custom",
+        "url": "https://nepassisttool.epa.gov/nepassist/nepaRESTbroker.aspx",
+        "request_schema_ref": null,
+        "response_schema_ref": null,
+        "notes": "NEPAssist question for layer NRHP"
+      }
+    ],
+    "keywords": [
+      "nepassist",
+      "historic-properties"
+    ],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "nepassist-critical-habitat",
+    "resource_area_id": "critical-habitat",
+    "data_name": "ESA critical habitat (NEPAssist)",
+    "data_layer_name": "ESADesignatedCriticalHabitatAreasPOLY",
+    "primary": true,
+    "source": "U.S. Fish and Wildlife Service",
+    "description": "Within 0.1 miles of an ESA-designated Critical Habitat Area per U.S. Fish & Wildlife Service?",
+    "last_updated": "2026-10-01T00:00:00Z",
+    "layer_owner_org": "U.S. Fish and Wildlife Service",
+    "layer_system": "NEPAssist",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "Answered by the NEPAssist question for this layer, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "access_endpoints": [],
+    "screening_endpoints": [
+      {
+        "type": "custom",
+        "url": "https://nepassisttool.epa.gov/nepassist/nepaRESTbroker.aspx",
+        "request_schema_ref": null,
+        "response_schema_ref": null,
+        "notes": "NEPAssist question for layer ESADesignatedCriticalHabitatAreasPOLY"
+      }
+    ],
+    "keywords": [
+      "nepassist",
+      "critical-habitat"
+    ],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "nepassist-wetlands",
+    "resource_area_id": "wetlands",
+    "data_name": "National Wetlands Inventory (NEPAssist)",
+    "data_layer_name": "NWIWetlands",
+    "primary": true,
+    "source": "U.S. Fish and Wildlife Service",
+    "description": "Within 0.1 miles of an NWI wetland?",
+    "last_updated": "2026-10-01T00:00:00Z",
+    "layer_owner_org": "U.S. Fish and Wildlife Service",
+    "layer_system": "NEPAssist",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "Answered by the NEPAssist question for this layer, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "access_endpoints": [],
+    "screening_endpoints": [
+      {
+        "type": "custom",
+        "url": "https://nepassisttool.epa.gov/nepassist/nepaRESTbroker.aspx",
+        "request_schema_ref": null,
+        "response_schema_ref": null,
+        "notes": "NEPAssist question for layer NWIWetlands"
+      }
+    ],
+    "keywords": [
+      "nepassist",
+      "wetlands"
+    ],
+    "visibility": "public"
+  }
+]

@@ -1,302 +1,339 @@
-table,column,data_type,description,is_generated
-case_event,id,bigint,database id,NO
-case_event,created_at,timestamp with time zone,created,NO
-case_event,parent_process_id,bigint,Reference to Process ID of the associated NEPA process for this event.,NO
-case_event,parent_event_id,bigint,"If applicable, the parent ID of the event. ",NO
-case_event,related_document_id,bigint," Reference to Document ID of the document related to the event. Optional.",NO
-case_event,name,text,Name of event,NO
-case_event,description,text,"Description of event. ",NO
-case_event,source,text,Link to information about the event.,NO
-case_event,type,text,"Event class (e.g., NOI, ROD)",NO
-case_event,public_access,boolean,Indicates whether events can be displayed publicly. (Binary Y/N),NO
-case_event,tier,bigint,"Optional event hierarchy (e.g., Tier 1 NOI, Tier 2 Scoping Complete, Tier 3 Task assigned to Jane Doe). ",NO
-case_event,status,text,"Pending, completed, in progress.",NO
-case_event,outcome,text,Result or action taken.,NO
-case_event,assigned_entity,text,Responsible individuals or agencies.,NO
-case_event,datetime,timestamp with time zone,Date and time of event,NO
-case_event,following_segment_name,text,"Name of segment following this event (e.g. if this is ""start of scoping"" the next segment is ""scoping"").",NO
-case_event,related_engagement_id,bigint,Related engagement event if applicable,NO
-case_event,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-case_event,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-case_event,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-case_event,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-case_event,data_record_version,text,This is the version of this data record.,NO
-case_event,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-case_event,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-comment,id,bigint,database id,NO
-comment,created_at,timestamp with time zone,created,NO
-comment,parent_document_id,bigint,Reference to Document ID of the document to which the comment is related.,NO
-comment,commenter_entity,text,Individual or organization.,NO
-comment,date_submitted,date,Submission date.,NO
-comment,submission_method,text,"Online, email, mail, in-person.",NO
-comment,content_text,text,Text of the comment.,NO
-comment,content_json,json,Text of the comment (json object if applicable),NO
-comment,response_text,text,"Formal reply, if applicable.",NO
-comment,response_json,json,"Formal reply, if applicable. (json object if applicable)",NO
-comment,public_source,boolean,Whether comment came from member of the public,NO
-comment,public_access,boolean,Whether comment should be viewed by public,NO
-comment,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-comment,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-comment,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-comment,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-comment,data_record_version,text,This is the version of this data record.,NO
-comment,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-comment,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-decision_element,id,bigint,database id,NO
-decision_element,created_at,timestamp with time zone,created,NO
-decision_element,process_model,bigint,Parent process model,NO
-decision_element,legal_structure_id,bigint,"If applicable, legal structure related to specific criteria",NO
-decision_element,title,text,Name of element,NO
-decision_element,description,text,Plain language description of the criterion,NO
-decision_element,measure,text,A description of the type of thing being measured in the criteria (e.g. threshold of contamination),NO
-decision_element,threshold,double precision,numeric value of the triggering measure (if applicable),NO
-decision_element,spatial,boolean,Whether the criterion is a spatial relationship,NO
-decision_element,intersect,boolean,If the spatial relationship is a simple intersection (e.g. floodplain),NO
-decision_element,spatial_reference,json," A container for reference to the screening criteria (e.g. api call for wetland data)",NO
-decision_element,form_text,text,Text data to display on a screening form for a user to input data,NO
-decision_element,form_response_desc,text,"A description of the type of response expected on the form (e.g. text, select from list, number)",NO
-decision_element,form_data,json,"Formatted response for a formbuilder application (e.g. likert scale, number, etc)",NO
-decision_element,evaluation_method,text,"A description of how the response is matched against the condition and what the results could be. ",NO
-decision_element,evaluation_dmn,json,Decision Model Notation description of evaluation of decision element.,NO
-decision_element,category,text,"The category of the process decision element, such as limitation, condition, core, or extraordinary circumstances.",NO
-decision_element,process_model_internal_reference_id,text,"Process models may have complex decision trees - this string can reference the specific piece of the process model that this decision element applies to. ",NO
-decision_element,parent_decision_element_id,bigint,"If this decision element depends on another decision element (e.g. if answer a is yes, ask question b), this field can be used to reference the parent decision element. ",NO
-decision_element,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-decision_element,expected_evaluation_data,jsonb,null,NO
-decision_element,response_data,jsonb,"This jsonb field should contain the structure of data that will be returned by the logic engine - for example, if the response will be a json object containing a series of boolean yes/no indicators, this should specify the schema. ",NO
-decision_element,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-decision_element,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-decision_element,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-decision_element,data_record_version,text,This is the version of this data record.,NO
-decision_element,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-decision_element,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-document,id,bigint,database id,NO
-document,created_at,timestamp with time zone,creation date,NO
-document,parent_process_id,bigint,Reference to Process ID of parent process for the document,NO
-document,related_document_id,bigint,Unique identification number for related document (if applicable),NO
-document,title,text,Document title.,NO
-document,volume_title,text,"Volume title (e.g., Appendix)",NO
-document,document_revision,text,"Indicates which revision of the document (e.g., first revised Draft EIS).",NO
-document,revision_number,bigint,"Indicates which revision of the document (e.g., first revised Draft EIS) - numeric form",NO
-document,supplement_number,bigint,Indicates supplement number,NO
-document,publish_date,date,Publication or submission date.,NO
-document,prepared_by,text,Responsible entity.,NO
-document,status,text,"Document production phase. ",NO
-document,public_access,boolean,Public or restricted.,NO
-document,url,text,Online link if available.,NO
-document,notes,text,Miscellaneous notes.,NO
-document,document_summary,jsonb,container for summary information,NO
-document,document_toc,jsonb,the table of contents (or heading structure) of the document.,NO
-document,document_type,text,"Document category, such as EIS, EA, etc. ",NO
-document,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-document,document_files,jsonb,"This jsonb field should contain any document files if applicable; this is an optional way of storing or transmitting files and is not necessary as this is primarily a data record for metadata about the document rather than the document itself. ",NO
-document,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-document,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-document,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-document,data_record_version,text,This is the version of this data record.,NO
-document,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-document,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-engagement,id,bigint,database id,NO
-engagement,created_at,timestamp with time zone,created,NO
-engagement,parent_process_id,bigint,"If associated with a process, the related process ID",NO
-engagement,type,text,"Optional category or other classification for the type of event (e.g. public meeting, comment period, consultation period)",NO
-engagement,location,text,"Physical, virtual, hybrid. (Note that this may also be attached as a relationship with a GIS object). ",NO
-engagement,related_document_id,bigint,Reference to Document ID of the documents released or referenced for this event.,NO
-engagement,attendance,bigint,Participant count.,NO
-engagement,participation,json,Container for participation data,NO
-engagement,notes,text,"additional notes. ",NO
-engagement,start_datetime,timestamp with time zone,Engagement start date/time,NO
-engagement,end_datetime,timestamp with time zone,Engagement end date/time,NO
-engagement,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-engagement,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-engagement,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-engagement,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-engagement,data_record_version,text,This is the version of this data record.,NO
-engagement,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-engagement,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-gis_data,id,bigint,database id,NO
-gis_data,created_at,timestamp with time zone,created date,NO
-gis_data,parent_project_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",NO
-gis_data,parent_process_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",NO
-gis_data,parent_document_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",NO
-gis_data,parent_case_event_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",NO
-gis_data,parent_comment_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",NO
-gis_data,parent_engagement_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)",NO
-gis_data,description,text,Optional description,NO
-gis_data,extent,text,"Optional. ",NO
-gis_data,centroid_lat,double precision,Option to specify single point or centroid for rapid plotting,NO
-gis_data,centroid_lon,double precision,Option to specify single point or centroid for rapid plotting,NO
-gis_data,creator,text,Organization or individual.,NO
-gis_data,creator_contact,jsonb,Contact card-type data for creator.,NO
-gis_data,notes,text,Miscellaneous notes.,NO
+table,column,data_type,description
+case_event,id,bigint,database id
+case_event,created_at,timestamp with time zone,created
+case_event,parent_process_id,bigint,Reference to Process ID of the associated NEPA process for this event.
+case_event,parent_event_id,bigint,"If applicable, the parent ID of the event: the milestone a task belongs to, or the message a reply answers."
+case_event,related_document_id,bigint, Reference to Document ID of the document related to the event. Optional.
+case_event,name,text,Name of event
+case_event,description,text,Description of event. 
+case_event,source,text,"Link (URL) to information about the event. To name the system the record came from, use data_source_system."
+case_event,type,text,"Event class. For a milestone (tier 1), a milestone type ID from the milestone taxonomy (e.g. application_complete, eis_noi_published) or an agency type of the form x-<agency>:<code>. Other events use the source system's or agency's codes (e.g. scoping_complete, submission, message, task)."
+case_event,public_access,boolean,Indicates whether events can be displayed publicly. (Binary Y/N)
+case_event,tier,bigint,"Event hierarchy. Tier 1 events are milestones: significant events used for interagency reporting, schedules and performance measures. Tier 2 events are more detailed process events and tier 3 events are tasks, each usually under a parent event."
+case_event,status,text,"Event status: planned, in progress, paused, completed, cancelled or not applicable. Milestones (tier 1) use only these values."
+case_event,outcome,text,Result or action taken.
+case_event,assigned_entity,text,Responsible individuals or agencies.
+case_event,datetime,timestamp with time zone,"When the event happened, or for an event not yet completed, when it is currently expected to happen. For a milestone, the actual date once completed. Use this, not last_updated, to order events."
+case_event,following_segment_name,text,"Name of segment following this event (e.g. if this is ""start of scoping"" the next segment is ""scoping"")."
+case_event,related_engagement_id,bigint,Related engagement event if applicable
+case_event,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+case_event,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+case_event,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+case_event,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+case_event,data_record_version,text,This is the version of this data record.
+case_event,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+case_event,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+case_event,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+case_event,parent_project_id,bigint,Reference to Project ID of the project this event belongs to. Set it for events about the project as a whole; events about one process also set parent_process_id.
+case_event,actor,text,"Who or what performed the action the event records: a person, system or agency, as the source system identifies it. Not the same as assigned_entity, which is who is responsible."
+case_event,actor_type,text,"What kind of actor performed it, e.g. person, system, agency, applicant."
+case_event,related_decision_element_id,bigint,Reference to the Decision Element (process model step) this event completes or tracks. Optional.
+case_event,response_required,boolean,For an event that is a message or request: true if the recipient is expected to respond. Close it with a reply event whose parent_event_id is this event.
+case_event,from_party,text,"For a message or request: the party it is from, e.g. applicant, lead agency, cooperating agency, or an agency name."
+case_event,to_party,text,"For a message or request: the party it is addressed to, in the same terms as from_party."
+case_event,baseline_date,date,For a planned event or milestone: the first target date set for it. Not changed when the schedule changes.
+case_event,target_date,date,"For a planned event or milestone: the current target date. Updated when the schedule changes and kept once the event is completed, when datetime holds the actual date."
+comment,id,bigint,database id
+comment,created_at,timestamp with time zone,created
+comment,parent_document_id,bigint,Reference to Document ID of the document to which the comment is related.
+comment,commenter_entity,text,Individual or organization.
+comment,date_submitted,date,Submission date.
+comment,submission_method,text,"Online, email, mail, in-person."
+comment,content_text,text,Text of the comment.
+comment,content_json,json,Text of the comment (json object if applicable)
+comment,response_text,text,"Formal reply, if applicable."
+comment,response_json,json,"Formal reply, if applicable. (json object if applicable)"
+comment,public_source,boolean,Whether comment came from member of the public
+comment,public_access,boolean,Whether comment should be viewed by public
+comment,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+comment,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+comment,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+comment,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+comment,data_record_version,text,This is the version of this data record.
+comment,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+comment,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+comment,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+decision_element,id,bigint,database id
+decision_element,created_at,timestamp with time zone,created
+decision_element,process_model,bigint,Parent process model
+decision_element,legal_structure_id,bigint,"If applicable, legal structure related to specific criteria"
+decision_element,title,text,Name of element
+decision_element,description,text,Plain language description of the criterion
+decision_element,measure,text,A description of the type of thing being measured in the criteria (e.g. threshold of contamination)
+decision_element,threshold,double precision,numeric value of the triggering measure (if applicable)
+decision_element,spatial,boolean,Whether the criterion is a spatial relationship
+decision_element,intersect,boolean,If the spatial relationship is a simple intersection (e.g. floodplain)
+decision_element,spatial_reference,json, A container for reference to the screening criteria (e.g. api call for wetland data)
+decision_element,form_text,text,Text data to display on a screening form for a user to input data
+decision_element,form_response_desc,text,"A description of the type of response expected on the form (e.g. text, select from list, number)"
+decision_element,form_data,json,JSON Schema of the response this element collects. Forms are rendered from it and responses (process_decision_payload.evaluation_data) validated against it.
+decision_element,evaluation_method,text,A description of how the response is matched against the condition and what the results could be. 
+decision_element,evaluation_dmn,json,Decision Model Notation description of evaluation of decision element.
+decision_element,category,text,"The legal role of the element in the process, such as limitation, condition, core criterion, or extraordinary circumstance. See element_type for what kind of step it is."
+decision_element,process_model_internal_reference_id,text,Stable code for this element within its process model: the ID of the matching element in bpmn_model (e.g. a BPMN task ID) or another code that does not change between databases.
+decision_element,parent_decision_element_id,bigint,"If this decision element depends on another decision element (e.g. if answer a is yes, ask question b), this field can be used to reference the parent decision element. "
+decision_element,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+decision_element,expected_evaluation_data,jsonb,Example or template of the evaluation_data a payload for this element is expected to hold.
+decision_element,response_data,jsonb,"This jsonb field should contain the structure of data that will be returned by the logic engine - for example, if the response will be a json object containing a series of boolean yes/no indicators, this should specify the schema. "
+decision_element,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+decision_element,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+decision_element,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+decision_element,data_record_version,text,This is the version of this data record.
+decision_element,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+decision_element,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+decision_element,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+decision_element,sort_order,integer,"Position of this element among the elements of its process model (or of its parent element), lowest first."
+decision_element,required,boolean,Whether this element must be completed before the process can move on. Field-level requirements belong in form_data.
+decision_element,element_type,text,"What kind of step the element is, e.g. form, screening, checklist, document, review, system. See category for its legal role."
+document,id,bigint,database id
+document,created_at,timestamp with time zone,creation date
+document,parent_process_id,bigint,Reference to Process ID of parent process for the document
+document,related_document_id,bigint,Unique identification number for related document (if applicable)
+document,title,text,Document title.
+document,volume_title,text,"Volume title (e.g., Appendix)"
+document,document_revision,text,"Indicates which revision of the document (e.g., first revised Draft EIS)."
+document,revision_number,bigint,"Indicates which revision of the document (e.g., first revised Draft EIS) - numeric form"
+document,supplement_number,bigint,Indicates supplement number
+document,publish_date,date,Publication or submission date.
+document,prepared_by,text,Responsible entity.
+document,status,text,Document production phase. 
+document,public_access,boolean,Public or restricted.
+document,url,text,Online link if available.
+document,notes,text,Miscellaneous notes.
+document,document_summary,jsonb,container for summary information
+document,document_toc,jsonb,the table of contents (or heading structure) of the document.
+document,document_type,text,"Document category, such as EIS, EA, etc. "
+document,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+document,document_files,jsonb,This jsonb field should contain any document files if applicable; this is an optional way of storing or transmitting files and is not necessary as this is primarily a data record for metadata about the document rather than the document itself. 
+document,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+document,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+document,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+document,data_record_version,text,This is the version of this data record.
+document,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+document,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+document,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+engagement,id,bigint,database id
+engagement,created_at,timestamp with time zone,created
+engagement,parent_process_id,bigint,"If associated with a process, the related process ID"
+engagement,type,text,"Optional category or other classification for the type of event (e.g. public meeting, comment period, consultation period)"
+engagement,location,text,"Physical, virtual, hybrid. (Note that this may also be attached as a relationship with a GIS object). "
+engagement,related_document_id,bigint,Reference to Document ID of the documents released or referenced for this event.
+engagement,attendance,bigint,Participant count.
+engagement,participation,json,Container for participation data
+engagement,notes,text,additional notes. 
+engagement,start_datetime,timestamp with time zone,Engagement start date/time
+engagement,end_datetime,timestamp with time zone,Engagement end date/time
+engagement,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+engagement,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+engagement,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+engagement,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+engagement,data_record_version,text,This is the version of this data record.
+engagement,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+engagement,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+engagement,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+gis_data,id,bigint,database id
+gis_data,created_at,timestamp with time zone,created date
+gis_data,parent_project_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)"
+gis_data,parent_process_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)"
+gis_data,parent_document_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)"
+gis_data,parent_case_event_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)"
+gis_data,parent_comment_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)"
+gis_data,parent_engagement_id,bigint,"Reference to Foreign object attached to GIS object (one for each other entity table - expected architecture is that there is one foreign key among all these, not all possible relationships filled in)"
+gis_data,description,text,Optional description
+gis_data,extent,text,Optional. 
+gis_data,centroid_lat,double precision,Option to specify single point or centroid for rapid plotting
+gis_data,centroid_lon,double precision,Option to specify single point or centroid for rapid plotting
+gis_data,creator,text,Organization or individual.
+gis_data,creator_contact,jsonb,Contact card-type data for creator.
+gis_data,notes,text,Miscellaneous notes.
 gis_data,container_inventory,jsonb,"Inventory of map image container and GIS data container in json format (note inventory should be attached through gis_data_element objects, which may include a list of:
 -	Format: GeoJSON, Shapefile, KML.
 -	Access Method: URL, API, direct upload.
 -	Coordinate System: Spatial reference system.
 -	Bounding Box: Geographic extent.
 -	Purpose: Bespoke, analysis, or base map.
--	Reference to database: Whether this object references an identified GIS analysis in an official inventory.",NO
-gis_data,map_image,jsonb,"map image data ",NO
-gis_data,data_container,jsonb,json container for any attached GIS data,NO
-gis_data,address,text,address of centroid (if applicable),NO
-gis_data,updated_last,timestamp with time zone,Timestamp of last update to this dataset,NO
-gis_data,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-gis_data,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-gis_data,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-gis_data,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-gis_data,data_record_version,text,This is the version of this data record.,NO
-gis_data,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-gis_data,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-gis_data_element,id,bigint,database id,NO
-gis_data_element,created_at,timestamp with time zone,created date,NO
-gis_data_element,parent_gis,bigint,Parent GIS data entity,NO
-gis_data_element,container_reference,text,Reference to header or other information in GIS data container to locate this particular data element,NO
-gis_data_element,format,text,"GeoJSON, Shapefile, KML.",NO
-gis_data_element,access_method,text,"URL, API, direct upload.",NO
-gis_data_element,coordinate_system,text,Spatial reference system.,NO
-gis_data_element,top_left_lat,double precision,Geographic extent.,NO
-gis_data_element,top_left_lon,double precision,Geographic extent.,NO
-gis_data_element,bot_right_lat,double precision,Geographic extent.,NO
-gis_data_element,bot_right_lon,double precision,Geographic extent.,NO
+-	Reference to database: Whether this object references an identified GIS analysis in an official inventory."
+gis_data,map_image,jsonb,map image data 
+gis_data,data_container,jsonb,json container for any attached GIS data
+gis_data,address,text,address of centroid (if applicable)
+gis_data,updated_last,timestamp with time zone,Timestamp of last update to this dataset
+gis_data,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+gis_data,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+gis_data,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+gis_data,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+gis_data,data_record_version,text,This is the version of this data record.
+gis_data,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+gis_data,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+gis_data,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+gis_data_element,id,bigint,database id
+gis_data_element,created_at,timestamp with time zone,created date
+gis_data_element,parent_gis,bigint,Parent GIS data entity
+gis_data_element,container_reference,text,Reference to header or other information in GIS data container to locate this particular data element
+gis_data_element,format,text,"GeoJSON, Shapefile, KML."
+gis_data_element,access_method,text,"URL, API, direct upload."
+gis_data_element,coordinate_system,text,Spatial reference system.
+gis_data_element,top_left_lat,double precision,Geographic extent.
+gis_data_element,top_left_lon,double precision,Geographic extent.
+gis_data_element,bot_right_lat,double precision,Geographic extent.
+gis_data_element,bot_right_lon,double precision,Geographic extent.
 gis_data_element,purpose,text,"1.	Bespoke GIS Data: Project-specific (boundaries, analysis areas).
 2.	Analysis GIS Data: Data layers used for analysis (e.g., wetlands inventory).
 3.	Base Map Data: Foundational layers (streets, elevation).
-",NO
-gis_data_element,data_match,text,Whether this object references an identified GIS analysis in an official inventory.,NO
-gis_data_element,access_info,json,instructions for access to data,NO
-gis_data_element,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-gis_data_element,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-gis_data_element,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-gis_data_element,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-gis_data_element,data_record_version,text,This is the version of this data record.,NO
-gis_data_element,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-gis_data_element,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-legal_structure,id,bigint,database id,NO
-legal_structure,created_at,timestamp with time zone,"created ",NO
-legal_structure,title,text,Official name.,NO
-legal_structure,citation,text,Legal reference.,NO
-legal_structure,description,text,Summary and relevance.,NO
-legal_structure,context,text,Full text or excerpt.,NO
-legal_structure,issuing_authority,text,Government body.,NO
-legal_structure,effective_date,date,Implementation date.,NO
-legal_structure,compliance_data,json,"Procedural mandates, ideally structured as data using an ontology that includes facts (such as thresholds triggering processes), duties, and actors (e.g., FLINT frames). ",NO
-legal_structure,url,text,URL of legal reference (e.g. eCFR),NO
-legal_structure,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-legal_structure,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-legal_structure,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-legal_structure,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-legal_structure,data_record_version,text,This is the version of this data record.,NO
-legal_structure,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-legal_structure,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-process_decision_payload,id,bigint,database id,NO
-process_decision_payload,created_at,timestamp with time zone,created,NO
-process_decision_payload,process_decision_element,bigint,"Relationship with process decision element ",NO
-process_decision_payload,process,bigint,Identifier of related process (if applicable),NO
-process_decision_payload,project,bigint,"Identifier of project the data is associated with. ",NO
-process_decision_payload,data_description,text,Text of the data about the project in response to the evaluation condition,NO
-process_decision_payload,evaluation_data,jsonb,Text of the data about the project in response to the evaluation condition (json object),NO
-process_decision_payload,response,text,Text of the response of the evaluation (if applicable),NO
-process_decision_payload,result,text,Text of the response of the evaluation (if applicable),NO
-process_decision_payload,result_bool,boolean,Whether response is included in this payload,NO
-process_decision_payload,result_notes,text,Miscellaneous notes on response,NO
-process_decision_payload,result_data,jsonb,Text of the response of the evaluation (if applicable - json object),NO
-process_decision_payload,result_source,text,Origin of the response,NO
-process_decision_payload,parent_payload,bigint,"Parent payload ID (e.g. if this is a response to a submission, this would be the submission ID)",NO
-process_decision_payload,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-process_decision_payload,data_annotation,text,Additional field for annotation related to payload,NO
-process_decision_payload,evaluation_data_annotation,jsonb,"Jsonb field for additional data annotations (e.g. if the response is ""yes,"" may contain additional context or notes. ",NO
-process_decision_payload,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-process_decision_payload,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-process_decision_payload,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-process_decision_payload,data_record_version,text,This is the version of this data record.,NO
-process_decision_payload,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-process_decision_payload,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-process_instance,id,bigint,database id,NO
-process_instance,parent_project_id,bigint,"Reference to Project ID of parent project. ",NO
-process_instance,created_at,timestamp with time zone,created,NO
-process_instance,parent_process_id,bigint,"If applicable, reference to Process ID of parent process",NO
-process_instance,agency_id,text,"Process-specific ID assigned by agency, if assigned.",NO
-process_instance,federal_id,text,Unique identification number (*not* database ID),NO
-process_instance,type,text,Level of NEPA review or other permit or authorization (see Permitting Council Federal Environmental Review and Authorization Inventory).,NO
-process_instance,status,text,"Indicates status of process (planned, underway, paused, completed).",NO
-process_instance,stage,text,"Current state of process, may be derived from the last case event with this Process ID.",NO
-process_instance,start_date,date,Initiation date.,NO
-process_instance,complete_date,date,Conclusion date.,NO
-process_instance,outcome,text,"Result (e.g., Record of Decision, permit issuance).",NO
-process_instance,comment_start,date,Time frame for public input.,NO
-process_instance,comment_end,date,Time frame for public input.,NO
-process_instance,lead_agency,text,Federal agency that supervises preparation of the environmental documents for the project,NO
-process_instance,joint_lead_agency,text,If applicable.,NO
-process_instance,cooperating_agencies,text,"Cooperating agencies. ",NO
-process_instance,participating_agencies,text,Other involved agencies.,NO
-process_instance,notes,text,Miscellaneous notes.,NO
-process_instance,process_model,bigint,Relationship with process model data that describes the process (if available/applicable),NO
-process_instance,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-process_instance,purpose_need,text,null,NO
-process_instance,description,text,null,NO
-process_instance,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-process_instance,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-process_instance,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-process_instance,data_record_version,text,This is the version of this data record.,NO
-process_instance,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-process_instance,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-process_instance,process_code,text,"This is an optional field that can annotate the process instance with an agency's internal reference for coding, such as a CE code.  ",NO
-process_model,id,bigint,database id,NO
-process_model,created_at,timestamp with time zone,created,NO
-process_model,title,text,"Name of process model ",NO
-process_model,description,text,"Plain language description of the process model ",NO
-process_model,notes,text,Miscellaneous notes on process model,NO
-process_model,bpmn_model,json,Object containing the BPMN representation of the process,NO
-process_model,legal_structure_id,bigint,Reference to legal structure entity that defines the process,NO
-process_model,legal_structure_text,text,"Reference to legal structure that defines the process (text, cfr reference, etc)",NO
-process_model,screening_description,text,"Plain language description of the screening criteria that would lead to starting the process for an individual project. ",NO
-process_model,screening_desc_json,json,Plain language description of the screening criteria that would lead to starting the process for an individual project.  (json object option - this should not replace the decision element relationships),NO
-process_model,agency,text,Agency responsible for carrying out this process,NO
-process_model,parent_model,bigint,"Reference to parent model, if applicable (i.e. if this is a subprocess or flows from a previous process)",NO
-process_model,DMN_model,jsonb,"Decision model notation (in json wrapper) to structure logic for how to evaluate responses to decision elements. Optionally, each decision element may have individual DMN models.  ",NO
-process_model,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-process_model,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-process_model,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-process_model,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-process_model,data_record_version,text,This is the version of this data record.,NO
-process_model,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-process_model,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-project,id,bigint,database id,NO
-project,created_at,timestamp with time zone,created,NO
-project,title,text,Descriptive name of the project.,NO
-project,description,text,Summary of the project’s goals and scope.,NO
-project,sector,text,"High-level project category (e.g., energy, transportation, land management).",NO
-project,lead_agency,text,Federal agency that supervises preparation of the environmental documents for the project.,NO
-project,participating_agencies,text,Other involved agencies.,NO
-project,location_lat,double precision,Center/centroid of project (shortcut for plotting on a map - should attach GIS data object as well),NO
-project,location_lon,double precision,Center/centroid of project (shortcut for plotting on a map - should attach GIS data object as well),NO
-project,location_object,json,Container for more advanced location object if applicable or if this improves performance (should not replace gis data entity relationship),NO
-project,type,text,"Classification, a sub-type of sector (pipeline, highway, habitat restoration).",NO
-project,funding,text,"Link to federal, state, local or other funding by reference (e.g., grant program, loan guarantee, appropriated funds)",NO
-project,start_date,date,Environmental review initiation date (aggregated from process status),NO
-project,current_status,text,"Current phase (pre-application, underway, paused, completed) of the NEPA, permitting, or other authorization process (aggregated from process status).",NO
-project,sponsor,text,"Name of responsible entity, organization, or person.",NO
-project,sponsor_contact,json,"Name of responsible entity, organization, or person (contact information json object)",NO
-project,parent_project_id,bigint,"If nesting projects, reference to the parent project's ID. ",NO
-project,location_text,text,"Text field to specify location, eg. address. ",NO
-project,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-project,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-project,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-project,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-project,data_record_version,text,This is the version of this data record.,NO
-project,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-project,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
-user_role,id,bigint,database id,NO
-user_role,created_at,timestamp with time zone,created,NO
-user_role,name,text,"Title of the role (Agency Staff, Public Commenter).",NO
-user_role,description,text,Responsibilities and access rights.,NO
-user_role,access_policy,json,access policy json object,NO
-user_role,permission_descriptions,text,System access levels description,NO
-user_role,public,boolean,role is a member of the broader class of public users/stakeholders,NO
-user_role,other,jsonb,"This jsonb field should be used for additional data structures as needed. ",NO
-user_role,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source.",NO
-user_role,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner.",NO
-user_role,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.,NO
-user_role,data_record_version,text,This is the version of this data record.,NO
-user_role,last_updated,timestamp with time zone,This is the last update of the data record in the system.,NO
-user_role,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).,NO
+"
+gis_data_element,data_match,text,Whether this object references an identified GIS analysis in an official inventory.
+gis_data_element,access_info,json,instructions for access to data
+gis_data_element,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+gis_data_element,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+gis_data_element,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+gis_data_element,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+gis_data_element,data_record_version,text,This is the version of this data record.
+gis_data_element,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+gis_data_element,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+gis_data_element,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+legal_structure,id,bigint,database id
+legal_structure,created_at,timestamp with time zone,created 
+legal_structure,title,text,Official name.
+legal_structure,citation,text,Legal reference.
+legal_structure,description,text,Summary and relevance.
+legal_structure,context,text,Full text or excerpt.
+legal_structure,issuing_authority,text,Government body.
+legal_structure,effective_date,date,Implementation date.
+legal_structure,compliance_data,json,"Procedural mandates, ideally structured as data using an ontology that includes facts (such as thresholds triggering processes), duties, and actors (e.g., FLINT frames). "
+legal_structure,url,text,URL of legal reference (e.g. eCFR)
+legal_structure,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+legal_structure,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+legal_structure,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+legal_structure,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+legal_structure,data_record_version,text,This is the version of this data record.
+legal_structure,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+legal_structure,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+legal_structure,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+process_decision_payload,id,bigint,database id
+process_decision_payload,created_at,timestamp with time zone,created
+process_decision_payload,process_decision_element,bigint,Relationship with process decision element 
+process_decision_payload,process,bigint,Identifier of related process (if applicable)
+process_decision_payload,project,bigint,Identifier of project the data is associated with. 
+process_decision_payload,data_description,text,Plain-text description of the data provided about the project for this element.
+process_decision_payload,evaluation_data,jsonb,"The data provided about the project for this element, as a JSON object matching the element's form_data schema."
+process_decision_payload,response,text,"Text response to the element's question or request, when it is not structured data."
+process_decision_payload,result,text,"Result of evaluating the response against the element's criteria (e.g. pass, fail, needs review). Record a reviewer's decision as a case_event with related_decision_element_id."
+process_decision_payload,result_bool,boolean,"Result as true or false: true if the response meets the element's criteria (passes), false if it does not."
+process_decision_payload,result_notes,text,Miscellaneous notes on response
+process_decision_payload,result_data,jsonb,Text of the response of the evaluation (if applicable - json object)
+process_decision_payload,result_source,text,"Where the result came from: the system, rule or person that evaluated it."
+process_decision_payload,parent_payload,bigint,"Parent payload ID (e.g. if this is a response to a submission, this would be the submission ID). For a revised version of the same response, use supersedes_payload_id."
+process_decision_payload,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+process_decision_payload,data_annotation,text,Additional field for annotation related to payload
+process_decision_payload,evaluation_data_annotation,jsonb,"Jsonb field for additional data annotations (e.g. if the response is ""yes,"" may contain additional context or notes. "
+process_decision_payload,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+process_decision_payload,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+process_decision_payload,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+process_decision_payload,data_record_version,text,This is the version of this data record.
+process_decision_payload,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+process_decision_payload,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+process_decision_payload,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+process_decision_payload,status,text,"Status of this response. Recommended values: draft, submitted, complete, returned, accepted."
+process_decision_payload,completed_at,timestamp with time zone,When the response was completed or submitted.
+process_decision_payload,respondent,text,"Who provided the response: a person, system or agency, as the source system identifies it."
+process_decision_payload,response_basis,text,"How the response was made, e.g. attestation (a person stated it), system (derived by a system such as a GIS screening), ai_suggested, reviewer."
+process_decision_payload,related_document_id,bigint,Reference to a Document that is evidence for this response. Optional.
+process_decision_payload,supersedes_payload_id,bigint,"The earlier payload this one replaces, when a response is revised. Keep the earlier payload with is_current = false."
+process_decision_payload,is_current,boolean,False for a payload that a later payload has replaced.
+process_instance,id,bigint,database id
+process_instance,parent_project_id,bigint,Reference to Project ID of parent project. 
+process_instance,created_at,timestamp with time zone,created
+process_instance,parent_process_id,bigint,"If applicable, reference to Process ID of parent process"
+process_instance,agency_id,text,"Process-specific ID assigned by agency, if assigned."
+process_instance,federal_id,text,Unique identification number (*not* database ID)
+process_instance,type,text,Level of NEPA review or other permit or authorization (see Permitting Council Federal Environmental Review and Authorization Inventory).
+process_instance,status,text,"Indicates status of process (planned, underway, paused, completed)."
+process_instance,stage,text,"Current state of process, may be derived from the last case event with this Process ID."
+process_instance,start_date,date,Initiation date.
+process_instance,complete_date,date,Conclusion date.
+process_instance,outcome,text,"Result (e.g., Record of Decision, permit issuance)."
+process_instance,comment_start,date,Time frame for public input.
+process_instance,comment_end,date,Time frame for public input.
+process_instance,lead_agency,text,Federal agency that supervises preparation of the environmental documents for the project
+process_instance,joint_lead_agency,text,If applicable.
+process_instance,cooperating_agencies,text,Cooperating agencies. 
+process_instance,participating_agencies,text,Other involved agencies.
+process_instance,notes,text,Miscellaneous notes.
+process_instance,process_model,bigint,Relationship with process model data that describes the process (if available/applicable)
+process_instance,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+process_instance,purpose_need,text,
+process_instance,description,text,
+process_instance,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+process_instance,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+process_instance,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+process_instance,data_record_version,text,This is the version of this data record.
+process_instance,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+process_instance,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+process_instance,process_code,text,"This is an optional field that can annotate the process instance with an agency's internal reference for coding, such as a CE code.  "
+process_instance,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+process_instance,title,text,"Descriptive name of the process, such as ""Big Sky Solar Right-of-Way EA""."
+process_model,id,bigint,database id
+process_model,created_at,timestamp with time zone,created
+process_model,title,text,Name of process model 
+process_model,description,text,Plain language description of the process model 
+process_model,notes,text,Miscellaneous notes on process model
+process_model,bpmn_model,json,Object containing the BPMN representation of the process
+process_model,legal_structure_id,bigint,Reference to legal structure entity that defines the process
+process_model,legal_structure_text,text,"Reference to legal structure that defines the process (text, cfr reference, etc)"
+process_model,screening_description,text,Plain language description of the screening criteria that would lead to starting the process for an individual project. 
+process_model,screening_desc_json,json,Plain language description of the screening criteria that would lead to starting the process for an individual project.  (json object option - this should not replace the decision element relationships)
+process_model,agency,text,Agency responsible for carrying out this process
+process_model,parent_model,bigint,"Reference to parent model, if applicable (i.e. if this is a subprocess or flows from a previous process)"
+process_model,DMN_model,jsonb,"Decision model notation (in json wrapper) to structure logic for how to evaluate responses to decision elements. Optionally, each decision element may have individual DMN models.  "
+process_model,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+process_model,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+process_model,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+process_model,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+process_model,data_record_version,text,This is the version of this data record.
+process_model,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+process_model,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+process_model,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+process_model,model_code,text,"Stable code for the model that does not change between databases, e.g. ""sf299"" or ""ce-screening"". Use it, not id, to refer to a model from another system."
+process_model,model_kind,text,"What kind of process the model describes and who drives it, e.g. screening, application, agency_review, manual, mirror (a process run in another system)."
+process_model,model_version,text,"Version of the model, as its publisher numbers it. Not the same as data_record_version, which is the version of this record."
+process_model,effective_date,date,Date this version of the model takes effect.
+project,id,bigint,database id
+project,created_at,timestamp with time zone,created
+project,title,text,Descriptive name of the project.
+project,description,text,Summary of the project’s goals and scope.
+project,sector,text,"High-level project category (e.g., energy, transportation, land management)."
+project,lead_agency,text,Federal agency that supervises preparation of the environmental documents for the project.
+project,participating_agencies,text,Other involved agencies.
+project,location_lat,double precision,Center/centroid of project (shortcut for plotting on a map - should attach GIS data object as well)
+project,location_lon,double precision,Center/centroid of project (shortcut for plotting on a map - should attach GIS data object as well)
+project,location_object,json,Container for more advanced location object if applicable or if this improves performance (should not replace gis data entity relationship)
+project,type,text,"Classification, a sub-type of sector (pipeline, highway, habitat restoration)."
+project,funding,text,"Link to federal, state, local or other funding by reference (e.g., grant program, loan guarantee, appropriated funds)"
+project,start_date,date,Environmental review initiation date (aggregated from process status)
+project,current_status,text,"Current phase (pre-application, underway, paused, completed) of the NEPA, permitting, or other authorization process (aggregated from process status)."
+project,sponsor,text,"Name of responsible entity, organization, or person."
+project,sponsor_contact,json,"Name of responsible entity, organization, or person (contact information json object)"
+project,parent_project_id,bigint,"If nesting projects, reference to the parent project's ID. "
+project,location_text,text,"Text field to specify location, eg. address. "
+project,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+project,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+project,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+project,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+project,data_record_version,text,This is the version of this data record.
+project,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+project,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+project,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."
+user_role,id,bigint,database id
+user_role,created_at,timestamp with time zone,created
+user_role,name,text,"Title of the role (Agency Staff, Public Commenter)."
+user_role,description,text,Responsibilities and access rights.
+user_role,access_policy,json,access policy json object
+user_role,permission_descriptions,text,System access levels description
+user_role,public,boolean,role is a member of the broader class of public users/stakeholders
+user_role,other,jsonb,This jsonb field should be used for additional data structures as needed. 
+user_role,record_owner_agency,text,"This is the owner of the original data, generally the authoritative data source."
+user_role,data_source_agency,text,"This is the agency from which this data record was sent or retrieved or in which it is stored, which may be different than the record owner."
+user_role,data_source_system,text,This is the system from which this data record was sent or retrieved or in which it is stored.
+user_role,data_record_version,text,This is the version of this data record.
+user_role,last_updated,timestamp with time zone,This is the last update of the data record in the system.
+user_role,retrieved_timestamp,timestamp with time zone,This is the timestamp of a retrieval or transmission (e.g. responding to an API call).
+user_role,identifiers,jsonb,"Other identifiers for this record, each issued by a named system: a list of {system, value} objects with optional type, label, entity, assigner, url, status and assigned_at. (system, value) is unique within the record."

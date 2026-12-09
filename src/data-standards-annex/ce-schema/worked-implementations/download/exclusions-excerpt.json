@@ -1,0 +1,423 @@
+{
+  "categorical_exclusions": {
+    "adoption_relationships": [
+      {
+        "adopted_from_agency": "U.S. Department of Homeland Security, U.S. Coast Guard",
+        "adopted_from_agency_abbreviation": "DHS-USCG",
+        "adopted_from_citation": "U.S. Department of Homeland Security Instruction Manual 023-01-001-01, Revision 01, Appendix A, Table 1",
+        "adopted_from_source_exclusion_id": "89bb7f2a-53de-5ad7-8cba-cd48c1df84c2",
+        "adopted_notes": "DOE announced adoption of this categorical exclusion on July 13, 2026 (https://www.energy.gov/nepa/articles/doe-adoption-us-coast-guard-cx-l14-july-13- 2026).\nOriginating CE citation: U.S. Department of Homeland Security Instruction Manual 023-01-001-01, Revision 01, Appendix A, Table 1.",
+        "adopted_text": "Coast Guard [N]ew construction upon, or improvement of, land where all of the following conditions are met: (a) The structure and proposed use are substantially in compliance with prevailing local planning and zoning standards. (b) The site is on heavily developed property and/or located on a previously disturbed site in a developed area. (c) The proposed use will not substantially increase the number of motor vehicles at the facility. (d) The site and scale of construction are consistent with those of existing, adjacent, or nearby buildings.",
+        "adopted_text_annotations": [
+          {
+            "end": 11,
+            "start": 0,
+            "text": "Coast Guard",
+            "type": "deletion"
+          }
+        ],
+        "adoption_notice_date": "2026-07-13",
+        "adoption_notice_url": "https://www.energy.gov/nepa/articles/doe-adoption-us-coast-guard-cx-l14-july-13-2026",
+        "agency_abbreviation": "DOE",
+        "resolved_source_exclusion_id": "89bb7f2a-53de-5ad7-8cba-cd48c1df84c2",
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae"
+      }
+    ],
+    "classifications": [
+      {
+        "agency_abbreviation": "DOE",
+        "category": "Facilities & Infrastructure",
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae",
+        "tags": [
+          "security",
+          "vehicles",
+          "planning",
+          "construction"
+        ]
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "category": "Administrative & Management",
+        "source_exclusion_id": "23f8d936-e7d9-5e27-8888-67da5c2cfd3d",
+        "tags": [
+          "administrative-and-routine-actions",
+          "marine",
+          "personnel"
+        ]
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "category": "Energy & Electric Power",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4",
+        "tags": [
+          "conservation-fossil-and-renewable-energy-activities",
+          "research"
+        ]
+      }
+    ],
+    "core_exclusions": [
+      {
+        "adopted": true,
+        "agency_abbreviation": "DOE",
+        "authoritative": true,
+        "ce_core": "Coast Guard [N]ew construction upon, or improvement of, land where all of the following conditions are met: (a) The structure and proposed use are substantially in compliance with prevailing local planning and zoning standards. (b) The site is on heavily developed property and/or located on a previously disturbed site in a developed area. (c) The proposed use will not substantially increase the number of motor vehicles at the facility. (d) The site and scale of construction are consistent with those of existing, adjacent, or nearby buildings.",
+        "ce_core_annotations": [
+          {
+            "end": 11,
+            "start": 0,
+            "text": "Coast Guard",
+            "type": "deletion"
+          }
+        ],
+        "citation": "DOE NEPA Procedures, App. C, L14",
+        "identity": {
+          "status": "provisional"
+        },
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "DOE NEPA Procedures, App. C, L14",
+            "role": "basis",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae",
+        "status": "active"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "authoritative": true,
+        "ce_core": "Routine actions necessary to support the normal conduct of DOE business limited to administrative, financial, and personnel actions.",
+        "citation": "DOE NEPA Procedures, App. A, A1",
+        "identity": {
+          "status": "provisional"
+        },
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "DOE NEPA Procedures, App. A, A1",
+            "role": "basis",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "source_exclusion_id": "23f8d936-e7d9-5e27-8888-67da5c2cfd3d",
+        "status": "deprecated",
+        "status_note": "These actions were formerly identified as categorical exclusions in appendix A of subpart D in DOE's regulations. They now represent actions that are excepted from NEPA based on the definition of “major Federal action” in Section 110(10) of NEPA. They have been retained as appendix A of the DOE NEPA Implementing Procedures for ease of reference and to avoid confusion."
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "authoritative": true,
+        "ce_core": "Small-scale renewable energy research and development projects and small-scale pilot projects, provided that the projects are located within a previously disturbed or developed area. Covered actions would be in accordance with applicable requirements (such as local land use and zoning requirements) in the proposed project area and would incorporate appropriate control technologies and best management practices.",
+        "citation": "DOE NEPA Procedures, App. B, B5.15",
+        "identity": {
+          "legacy_ids": [
+            "DOE-1--5-86"
+          ],
+          "status": "bootstrap"
+        },
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "DOE NEPA Procedures, App. B, B5.15",
+            "role": "basis",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4",
+        "status": "active"
+      }
+    ],
+    "exclusion_conditions": [
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-d73272c98b84a1a5b7e8bd2a",
+        "condition_text": "(a) Proposed recurring activities to be undertaken during a specified time period, such as routine maintenance activities for a year, may be addressed in a single categorical exclusion determination after considering the potential aggregated impacts.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(a)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "application_procedure",
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-050ff0d1a1ed7c24138eece1",
+        "condition_text": "(c) To find that a proposal is categorically excluded, DOE shall affirmatively determine the factors listed below. When applying more than one categorical exclusion to a proposal, DOE shall consider these factors for the full scope of the proposal and the collective scope of the categorical exclusions.\n(1) The proposal fits within one or more classes of actions listed in appendices B–C of these procedures;\n(2) The proposal has not been segmented to meet the definition of a categorical exclusion. Segmentation can occur when a proposal is broken down into small parts in order to avoid the appearance of significance of the total action. However, segmentation does not include proposals that are developed and potentially implemented over multiple phases where each phase results in a decision whether to proceed to the subsequent phase.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(c), (c)(1), and (c)(2)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "application_procedure",
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-5c4942454edc2d1678dd422d",
+        "condition_text": "(d) DOE will document its determination that one or more categorical exclusions applies to a proposed agency action for any application of a categorical exclusion included in appendices B or C of these procedures.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(d)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "documentation_requirement",
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-doe-review-202610-uscg-documentation-requirement",
+        "condition_text": "DOE will document its determination that one or more categorical exclusions applies to a proposed agency action. DOE NEPA Implementing Procedures Section 5.4(d). DOE will also post online the categorical exclusion determinations that rely on the adopted categorical exclusions using the process found in DOE NEPA Implementing Procedures Section 5.4(e).",
+        "references": [
+          {
+            "citation": "DOE Adoption of U.S. Coast Guard Categorical Exclusion L14, July 13, 2026",
+            "role": "condition",
+            "source_kind": "adoption_notice",
+            "url": "https://www.energy.gov/nepa/articles/doe-adoption-us-coast-guard-cx-l14-july-13-2026"
+          }
+        ],
+        "requirement_type": "documentation_requirement",
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-doe-review-202610-uscg-application-condition",
+        "condition_text": "In deciding whether to use the adopted Coast Guard categorical exclusion, DOE will refer to the list of integral elements at the start of appendix B to the DOE NEPA Implementing Procedures. DOE also will refer to the definition of extraordinary circumstances in its NEPA Implementing Procedures Section 5.4(c)(3).",
+        "references": [
+          {
+            "citation": "DOE Adoption of U.S. Coast Guard Categorical Exclusion L14, July 13, 2026",
+            "role": "condition",
+            "source_kind": "adoption_notice",
+            "url": "https://www.energy.gov/nepa/articles/doe-adoption-us-coast-guard-cx-l14-july-13-2026"
+          }
+        ],
+        "requirement_type": "application_condition",
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-1662f85dd6c651ba82503e85",
+        "condition_text": "(1) “Previously disturbed or developed” refers to land that has been changed such that its functioning ecological processes have been and remain altered by human activity. The phrase encompasses areas that have been transformed from natural cover to non- native species or a managed state, including, but not limited to, utility and electric power transmission corridors and rights-of-way, and other areas where active utilities and currently used roads are readily available.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(b)(1)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "interpretive_guidance",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-8ce7c0f97d44f61112117f8f",
+        "condition_text": "(2) DOE considers terms such as “small” and “small-scale” in the context of the particular proposal, including its proposed location. In assessing whether a proposed action is small, in addition to the actual magnitude of the proposal, DOE considers factors such as industry norms, the relationship of the proposed action to similar types of development in the vicinity of the proposed action, and expected outputs of emissions or waste. When considering the physical size of a proposed facility, for example, DOE would review the surrounding land uses, the scale of the proposed facility relative to existing development, and the capacity of existing roads and other infrastructure to support the proposed action.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(b)(2)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "interpretive_guidance",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-d73272c98b84a1a5b7e8bd2a",
+        "condition_text": "(a) Proposed recurring activities to be undertaken during a specified time period, such as routine maintenance activities for a year, may be addressed in a single categorical exclusion determination after considering the potential aggregated impacts.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(a)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "application_procedure",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-050ff0d1a1ed7c24138eece1",
+        "condition_text": "(c) To find that a proposal is categorically excluded, DOE shall affirmatively determine the factors listed below. When applying more than one categorical exclusion to a proposal, DOE shall consider these factors for the full scope of the proposal and the collective scope of the categorical exclusions.\n(1) The proposal fits within one or more classes of actions listed in appendices B–C of these procedures;\n(2) The proposal has not been segmented to meet the definition of a categorical exclusion. Segmentation can occur when a proposal is broken down into small parts in order to avoid the appearance of significance of the total action. However, segmentation does not include proposals that are developed and potentially implemented over multiple phases where each phase results in a decision whether to proceed to the subsequent phase.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(c), (c)(1), and (c)(2)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "application_procedure",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-5c4942454edc2d1678dd422d",
+        "condition_text": "(d) DOE will document its determination that one or more categorical exclusions applies to a proposed agency action for any application of a categorical exclusion included in appendices B or C of these procedures.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(d)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "documentation_requirement",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-c80e856ae92d61400a9f2d5b",
+        "condition_text": "(e) Categorical exclusion determinations for actions listed in appendix B shall be documented and made available to the public by posting online, generally within two weeks of the determination, unless additional time is needed in order to review and protect classified information, “confidential business information,” or other information that DOE would not disclose pursuant to the Freedom of Information Act (FOIA) (5 U.S.C. 552). Posted categorical exclusion determinations shall not disclose classified information, “confidential business information,” or other information that DOE would not disclose pursuant to FOIA. (See also section 4.1)",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(e)",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "documentation_requirement",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "condition_id": "condition-f75d48ad163234c92497190d",
+        "condition_text": "The classes of actions listed below include the following conditions as integral elements of the classes of actions. To fit within the classes of actions listed below, a proposal must be one that would not:\n(1) Threaten a violation of applicable statutory, regulatory, or permit requirements for environment, safety, and health, or similar requirements of DOE or Executive Orders;\n(2) Require siting and construction or major expansion of waste storage, disposal, recovery, or treatment facilities (including incinerators), but the proposal may include categorically excluded waste storage, disposal, recovery, or treatment actions or facilities;\n(3) Disturb hazardous substances, pollutants, contaminants, or CERCLA-excluded petroleum and natural gas products that preexist in the environment such that there would be uncontrolled or unpermitted releases;\n(4) Have the potential to cause significant impacts on environmentally sensitive resources. An environmentally sensitive resource is typically a resource that has been identified as needing protection through Executive Order, statute, or regulation by Federal, state, or local government, or a Federally recognized Indian tribe. An action may be categorically excluded if, although sensitive resources are present, the action would not have the potential to cause significant impacts on those resources (such as construction of a building with its foundation well above a sole-source aquifer or upland surface soil removal on a site that has wetlands). Environmentally sensitive resources include, but are not limited to: (i) Property (such as sites, buildings, structures, and objects) of historic, archeological, or architectural significance designated by a Federal, state, or local government, Federally recognized Indian tribe, or Native Hawaiian organization, or property determined to be eligible for listing on the National Register of Historic Places; (ii) Federally-listed threatened or endangered species or their habitat (including critical habitat) or Federally-proposed or candidate species or their habitat (Endangered Species Act); state-listed or state-proposed endangered or threatened species or their habitat; Federally-protected marine mammals and Essential Fish Habitat (Marine Mammal Protection Act; Magnuson-Stevens Fishery Conservation and Management Act); and otherwise Federally-protected species (such as the Bald and Golden Eagle Protection Act or the Migratory Bird Treaty Act); (iii) Floodplains and wetlands (as defined in 10 CFR 1022.4, “Compliance with Floodplain and Wetland Environmental Review Requirements: Definitions,” or its successor); (iv) Areas having a special designation such as Federally- and state-designated wilderness areas, national parks, national monuments, national natural landmarks, wild and scenic rivers, state and Federal wildlife refuges, scenic areas (such as National Scenic and Historic Trails or National Scenic Areas), and marine sanctuaries; (v) Prime or unique farmland, or other farmland of statewide or local importance, as defined at 7 CFR 658.2(a), “Farmland Protection Policy Act: Definitions,” or its successor; (vi) Special sources of water (such as sole-source aquifers, wellhead protection areas, and other water sources that are vital in a region); and (vii) Tundra, coral reefs, or rain forests; or\n(5) Involve genetically engineered organisms, synthetic biology, governmentally designated noxious weeds, or invasive species, unless the proposed activity would be contained or confined in a manner designed and operated to prevent unauthorized release into the environment and conducted in accordance with applicable requirements, such as those of the Department of Agriculture, the Environmental Protection Agency, and the National Institutes of Health.",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Appendix B, Conditions That Are Integral Elements",
+            "role": "condition",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "requirement_type": "application_condition",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4"
+      }
+    ],
+    "exclusion_details": [
+      {
+        "agency_abbreviation": "DOE",
+        "display_title": "L14 — Adopted from U.S. Department of Homeland Security, U.S. Coast Guard",
+        "header": "L14 — Adopted from U.S. Department of Homeland Security, U.S. Coast Guard",
+        "intro_text": "DOE has adopted the categorical exclusions listed below from other Federal agencies pursuant to section 109 of NEPA (42 U.S.C. 4336(c)). These categorical exclusions are available for use by all DOE offices pursuant to procedures contained in section 5.2. DOE’s notices of adoption, cited below, may contain additional information relevant to the adoption and use of particular categorical exclusions. DOE maintains a webpage for adoptions of categorical exclusions pursuant to section 109 of NEPA, as amended (https://www.energy.gov/nepa/section-109-adopting-categorical-exclusions).\nStrikeouts indicate an administrative change to the categorical exclusion text, as adopted, in alignment with Council on Environmental Quality (CEQ) guidance on categorical exclusions. CEQ’s April 2026 guidance on \"Establishing, Revising, Adopting, and Applying Categorical Exclusions Under the National Environmental Policy Act” provides for non- substantive changes when adopting another agency’s categorical exclusion. Specifically, CEQ guidance states: “[i]f an agency needs to clarify that an adopted categorical exclusion applies to its proposed action despite non-substantive language in the categorical exclusion referencing the establishing agency, it may explain this in the public notice adopting the categorical exclusion.”",
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae",
+        "source_url": "https://ce-explorer.example.org/data/doe/doe-nepa-implementing-procedures-2026-07-13.pdf"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "display_title": "A1 — Routine DOE business actions",
+        "header": "A1 — Routine DOE business actions",
+        "intro_text": "These actions were formerly identified as categorical exclusions in appendix A of subpart D in DOE's regulations. They now represent actions that are excepted from NEPA based on the definition of “major Federal action” in Section 110(10) of NEPA. They have been retained as appendix A of the DOE NEPA Implementing Procedures for ease of reference and to avoid confusion.",
+        "section_header": "Administrative and routine actions",
+        "section_header_id": "header-5ac5c7c54753d76ab1beccf3",
+        "source_exclusion_id": "23f8d936-e7d9-5e27-8888-67da5c2cfd3d",
+        "source_url": "https://ce-explorer.example.org/data/doe/doe-nepa-implementing-procedures-2026-07-13.pdf"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "display_title": "B5.15 — Small-scale renewable energy research and development and pilot projects",
+        "header": "B5.15 — Small-scale renewable energy research and development and pilot projects",
+        "intro_text": "Category B5: Conservation, Fossil, and Renewable Energy Activities.",
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4",
+        "source_url": "https://ce-explorer.example.org/data/doe/doe-nepa-implementing-procedures-2026-07-13.pdf"
+      }
+    ],
+    "exclusion_extraordinary_circumstances": [
+      {
+        "agency_abbreviation": "DOE",
+        "circumstance_text": "(3) There are no extraordinary circumstances related to the proposal that indicate a normally excluded agency action is likely to have a reasonably foreseeable significant adverse effect. It is not the presence of an extraordinary circumstance that precludes application of a categorical exclusion, but rather application of a categorical exclusion is not possible only when DOE concludes that the extraordinary circumstance is likely to cause a reasonably foreseeable significant adverse effect or that DOE does not know the environmental effect of the extraordinary circumstance. DOE or an applicant may modify the proposal to avoid reasonably foreseeable adverse significant effects such that the categorical exclusion would apply. Extraordinary circumstances are unique situations presented by specific proposals, including, but not limited to, uncertain effects or effects involving unique or unknown risks.",
+        "extraordinary_circumstance_id": "circumstance-d267db36a68a9b0b9e366019",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(c)(3)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "source_exclusion_id": "0e5fff43-4d41-5cbe-bd05-85a977ced8ae"
+      },
+      {
+        "agency_abbreviation": "DOE",
+        "circumstance_text": "(3) There are no extraordinary circumstances related to the proposal that indicate a normally excluded agency action is likely to have a reasonably foreseeable significant adverse effect. It is not the presence of an extraordinary circumstance that precludes application of a categorical exclusion, but rather application of a categorical exclusion is not possible only when DOE concludes that the extraordinary circumstance is likely to cause a reasonably foreseeable significant adverse effect or that DOE does not know the environmental effect of the extraordinary circumstance. DOE or an applicant may modify the proposal to avoid reasonably foreseeable adverse significant effects such that the categorical exclusion would apply. Extraordinary circumstances are unique situations presented by specific proposals, including, but not limited to, uncertain effects or effects involving unique or unknown risks.",
+        "extraordinary_circumstance_id": "circumstance-d267db36a68a9b0b9e366019",
+        "references": [
+          {
+            "citation": "DOE NEPA Implementing Procedures",
+            "locator": "Section 5.4(c)(3)",
+            "role": "extraordinary_circumstance",
+            "source_kind": "implementing_procedures",
+            "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+          }
+        ],
+        "source_exclusion_id": "d1e65bd7-da43-5347-9332-1cd262e8b5f4"
+      }
+    ]
+  },
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "schema_version": "1.2",
+  "sources": [
+    {
+      "abbreviation": "DOE",
+      "authoritative": true,
+      "catalog": {
+        "is_complete_catalog": true,
+        "name": "DOE NEPA Implementing Procedures",
+        "scope": "agency"
+      },
+      "current_as_of": "2026-08-12",
+      "fetched_at": "1970-01-01T00:00:00+00:00",
+      "legal_reference": {
+        "citation": "DOE NEPA Implementing Procedures",
+        "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+      },
+      "name": "U.S. Department of Energy",
+      "published": {
+        "current_as_of": "2026-08-12",
+        "last_updated": "2026-07-13",
+        "version": "2026-07"
+      },
+      "references": [
+        {
+          "citation": "DOE NEPA Implementing Procedures",
+          "role": "basis",
+          "source_kind": "implementing_procedures",
+          "url": "https://www.energy.gov/nepa/doe-nepa-implementing-procedures"
+        }
+      ],
+      "schema_version": "1.2",
+      "snapshot_sha256": "32e5850c3fbf999152b67440a2e4e595ab068cc8dd678eb0a186924e642ad67b",
+      "source_type": "agency_hosted",
+      "source_url": "https://www.energy.gov/media/366780"
+    }
+  ]
+}

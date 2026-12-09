@@ -1,0 +1,105 @@
+{
+  "project_id": "example-project",
+  "run_id": "example-run-001",
+  "run_at": "2026-08-12T16:00:00Z",
+  "catalog_version": "catalogue-registry-v0.2-example",
+  "catalogue_versions": {
+    "example-environmental-screening": "geospatial-catalog-v0.2-example",
+    "example-planning-inventory": "example-planning-inventory-v1"
+  },
+  "footprint": {
+    "type": "Feature",
+    "crs": "EPSG:4326",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [-77.05, 38.88],
+          [-77.04, 38.88],
+          [-77.04, 38.89],
+          [-77.05, 38.89],
+          [-77.05, 38.88]
+        ]
+      ]
+    },
+    "properties": null
+  },
+  "layers": [
+    {
+      "catalogue_entry_id": "usfws-nwi",
+      "data_layer_id": "usfws-nwi",
+      "catalogue_ids": [
+        "example-environmental-screening",
+        "example-planning-inventory"
+      ],
+      "screening_readiness": "ready",
+      "status": "ok",
+      "message": "No mapped intersection detected.",
+      "metrics": {
+        "intersects": false,
+        "feature_count": 0,
+        "intersect_area_m2": null,
+        "intersect_length_m": null,
+        "min_distance_m": null,
+        "attributes_sample": null,
+        "raster_sample": null
+      }
+    },
+    {
+      "catalogue_entry_id": "need-agricultural-capability",
+      "data_layer_id": null,
+      "catalogue_ids": ["example-planning-inventory"],
+      "screening_readiness": "not_screenable",
+      "status": "skipped",
+      "message": "No source layer or queryable endpoint has been identified.",
+      "metrics": null
+    }
+  ],
+  "policy_evaluations": [
+    {
+      "policy_id": "wetlands-example-screening",
+      "catalog_id": "example-environmental-screening",
+      "data_layer_id": "usfws-nwi",
+      "evaluation_state": "completed",
+      "condition_matched": false,
+      "outcomes": [
+        {
+          "outcome_code": "no_mapped_findings",
+          "applies_when": "condition_not_matched",
+          "label": "No mapped findings",
+          "classification": "informational",
+          "basis_type": "screening_practice",
+          "basis_description": "This outcome is explicitly defined by the example catalogue and is not inferred by the screening engine.",
+          "narrative": "The evaluated dataset returned no mapped intersection. This result is clear only within the catalogue's stated scope and limitations.",
+          "actions": [],
+          "document_text": [
+            { "document": "ce_record", "field": "wetlands_present", "text": "No", "combine": "set", "priority": 0 },
+            {
+              "document": "ce_record",
+              "field": "resource_findings",
+              "text": "{{layer.data_name}}: no mapped features intersect the project footprint."
+            }
+          ]
+        }
+      ],
+      "message": "The condition did not match and the catalogue explicitly defines the listed non-match outcome.",
+      "references": [
+        "Example citation; verify against the applicable authority and guidance"
+      ]
+    }
+  ],
+  "document_fields": [
+    {
+      "document": "ce_record",
+      "field": "wetlands_present",
+      "value": "No",
+      "sources": [{ "policy_id": "wetlands-example-screening", "outcome_code": "no_mapped_findings" }]
+    },
+    {
+      "document": "ce_record",
+      "field": "resource_findings",
+      "value": "National Wetlands Inventory: no mapped features intersect the project footprint.",
+      "sources": [{ "policy_id": "wetlands-example-screening", "outcome_code": "no_mapped_findings" }]
+    }
+  ]
+}

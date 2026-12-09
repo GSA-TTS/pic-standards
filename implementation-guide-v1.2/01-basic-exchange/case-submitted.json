@@ -1,0 +1,238 @@
+{
+  "project": [
+    {
+      "id": 2001,
+      "created_at": "2026-02-02T15:00:00Z",
+      "title": "Mesa Valley water pipeline",
+      "description": "A 12-inch buried water pipeline connecting the Mesa Valley wells to the town storage tank.",
+      "sector": "water",
+      "lead_agency": "Example Land Agency",
+      "location_lat": 38.584,
+      "location_lon": -112.072,
+      "type": "pipeline",
+      "start_date": "2026-09-01",
+      "current_status": "underway",
+      "sponsor": "Mesa Valley Water Cooperative",
+      "location_text": "Mesa Valley, 6 miles east of Junction",
+      "data_source_system": "applicant-portal",
+      "other": {
+        "portal_reference": "APP-2026-0042"
+      }
+    }
+  ],
+  "process_instance": [
+    {
+      "id": 3001,
+      "parent_project_id": 2001,
+      "created_at": "2026-02-02T15:00:01Z",
+      "type": "Right-of-way grant",
+      "status": "underway",
+      "stage": "submitted",
+      "lead_agency": "Example Land Agency",
+      "process_model": 101,
+      "data_source_system": "applicant-portal",
+      "start_date": "2026-02-04"
+    }
+  ],
+  "gis_data": [
+    {
+      "id": 4001,
+      "created_at": "2026-02-03T16:10:00Z",
+      "parent_project_id": 2001,
+      "description": "Proposed pipeline route",
+      "centroid_lat": 38.584,
+      "centroid_lon": -112.072,
+      "creator": "Mesa Valley Water Cooperative",
+      "data_container": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Proposed pipeline route"
+            },
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -112.101,
+                  38.571
+                ],
+                [
+                  -112.083,
+                  38.579
+                ],
+                [
+                  -112.061,
+                  38.588
+                ],
+                [
+                  -112.043,
+                  38.597
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "other": {
+        "role": "project_location",
+        "crs": "EPSG:4326"
+      },
+      "data_source_system": "applicant-portal"
+    }
+  ],
+  "document": [
+    {
+      "id": 5001,
+      "created_at": "2026-02-03T16:20:00Z",
+      "parent_process_id": 3001,
+      "title": "Biological survey of the proposed route",
+      "publish_date": "2026-01-28",
+      "prepared_by": "High Desert Ecological Consulting",
+      "status": "final",
+      "public_access": false,
+      "document_type": "Supporting document",
+      "document_files": [
+        {
+          "file_name": "mesa-valley-biological-survey.pdf",
+          "media_type": "application/pdf",
+          "size_bytes": 482113,
+          "sha256": "ec4f35e402eef0e872683ef2c7e75e36053977feaf13d89e3f7b670cfff18615",
+          "url": "https://files.applicant-portal.example/projects/2001/mesa-valley-biological-survey.pdf"
+        }
+      ],
+      "data_source_system": "applicant-portal"
+    }
+  ],
+  "process_decision_payload": [
+    {
+      "id": 6001,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1011,
+      "process": 3001,
+      "project": 2001,
+      "evaluation_data": {
+        "title": "Mesa Valley water pipeline",
+        "description": "A 12-inch buried water pipeline connecting the Mesa Valley wells to the town storage tank.",
+        "sector": "water",
+        "type": "pipeline",
+        "sponsor": "Mesa Valley Water Cooperative",
+        "location_text": "Mesa Valley, 6 miles east of Junction",
+        "start_date": "2026-09-01"
+      },
+      "result": null,
+      "result_bool": null,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1"
+    },
+    {
+      "id": 6002,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1012,
+      "process": 3001,
+      "project": 2001,
+      "evaluation_data": {
+        "applicant_name": "Mesa Valley Water Cooperative",
+        "mailing_address": "100 Main Street, Junction, UT 84740",
+        "phone": "435-555-0142",
+        "email": "permits@mesavalleywater.example",
+        "applicant_type": "corporation"
+      },
+      "result": null,
+      "result_bool": null,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1"
+    },
+    {
+      "id": 6003,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1013,
+      "process": 3001,
+      "project": 2001,
+      "evaluation_data": {
+        "facility_description": "Buried 12-inch PVC water line with two access manholes.",
+        "length_miles": 3.4,
+        "width_feet": 50,
+        "term_years": 30,
+        "legal_description": "T. 28 S., R. 4 W., sections 12 and 13, Salt Lake Meridian",
+        "location_gis_data_id": 4001
+      },
+      "result": null,
+      "result_bool": null,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1"
+    },
+    {
+      "id": 6004,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1014,
+      "process": 3001,
+      "project": 2001,
+      "evaluation_data": {
+        "affected_resources": "Temporary ground disturbance in the trench corridor; the route avoids the two known archaeological sites.",
+        "wildlife_effects": "No listed species found during the January survey; work avoids the spring nesting season.",
+        "hazardous_materials": false,
+        "attachment_document_ids": [
+          5001
+        ]
+      },
+      "result": null,
+      "result_bool": null,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1"
+    },
+    {
+      "id": 6005,
+      "created_at": "2026-02-02T15:00:02Z",
+      "process_decision_element": 1015,
+      "process": 3001,
+      "project": 2001,
+      "evaluation_data": {
+        "certified": true,
+        "signer_name": "Dana Ortiz, General Manager",
+        "signed_date": "2026-02-04"
+      },
+      "result": null,
+      "result_bool": null,
+      "result_notes": null,
+      "data_source_system": "applicant-portal",
+      "data_record_version": "1"
+    }
+  ],
+  "case_event": [
+    {
+      "id": 7001,
+      "created_at": "2026-02-02T15:00:03Z",
+      "parent_process_id": 3001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-02T15:00:03Z",
+      "type": "application_started",
+      "name": "Application started",
+      "description": "The applicant started a Right-of-Way Application (SF-299).",
+      "source": "applicant-portal",
+      "tier": 1,
+      "assigned_entity": "applicant"
+    },
+    {
+      "id": 7002,
+      "created_at": "2026-02-04T18:30:00Z",
+      "parent_process_id": 3001,
+      "public_access": false,
+      "status": "completed",
+      "datetime": "2026-02-04T18:30:00Z",
+      "type": "application_submitted",
+      "name": "Application submitted",
+      "description": "All five sections were completed and submitted for agency review.",
+      "source": "applicant-portal",
+      "tier": 1,
+      "assigned_entity": "agency",
+      "following_segment_name": "Agency review"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             id="sf299_row_decisions"
+             name="Right-of-Way Application decisions"
+             namespace="https://example.gov/process-models/sf299-row">
+  <decision id="application_outcome" name="Application outcome">
+    <decisionTable id="application_outcome_table" hitPolicy="FIRST">
+      <input id="input_rejected" label="Sections rejected">
+        <inputExpression id="input_rejected_expression" typeRef="number">
+          <text>sections_rejected</text>
+        </inputExpression>
+      </input>
+      <input id="input_unreviewed" label="Sections not yet reviewed">
+        <inputExpression id="input_unreviewed_expression" typeRef="number">
+          <text>sections_unreviewed</text>
+        </inputExpression>
+      </input>
+      <output id="output_outcome" name="outcome" typeRef="string">
+        <outputValues id="output_outcome_values">
+          <text>"returned","in_review","approved"</text>
+        </outputValues>
+      </output>
+      <rule id="rule_returned">
+        <description>Any rejected section returns the application to the applicant.</description>
+        <inputEntry id="rule_returned_rejected"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="rule_returned_unreviewed"><text>-</text></inputEntry>
+        <outputEntry id="rule_returned_outcome"><text>"returned"</text></outputEntry>
+      </rule>
+      <rule id="rule_in_review">
+        <description>Review continues while any section is unreviewed.</description>
+        <inputEntry id="rule_in_review_rejected"><text>0</text></inputEntry>
+        <inputEntry id="rule_in_review_unreviewed"><text>&gt; 0</text></inputEntry>
+        <outputEntry id="rule_in_review_outcome"><text>"in_review"</text></outputEntry>
+      </rule>
+      <rule id="rule_approved">
+        <description>Every section approved.</description>
+        <inputEntry id="rule_approved_rejected"><text>0</text></inputEntry>
+        <inputEntry id="rule_approved_unreviewed"><text>0</text></inputEntry>
+        <outputEntry id="rule_approved_outcome"><text>"approved"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

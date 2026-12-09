@@ -1,0 +1,264 @@
+{
+  "project_id": "juniper-wash-culvert",
+  "run_id": "nepassist-2026-04-02",
+  "run_at": "2026-04-02T16:20:00Z",
+  "catalogue_versions": {
+    "example-ce-screening": "example-ce-screening-v1"
+  },
+  "footprint": {
+    "type": "Feature",
+    "crs": "EPSG:4326",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -112.105,
+            38.571
+          ],
+          [
+            -112.101,
+            38.571
+          ],
+          [
+            -112.101,
+            38.574
+          ],
+          [
+            -112.105,
+            38.574
+          ],
+          [
+            -112.105,
+            38.571
+          ]
+        ]
+      ]
+    },
+    "properties": {
+      "source": "nepassist-response.json"
+    }
+  },
+  "layers": [
+    {
+      "catalogue_entry_id": "nepassist-nrhp",
+      "data_layer_id": "nepassist-nrhp",
+      "catalogue_ids": [
+        "example-ce-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "warning",
+      "message": "NEPAssist answered yes: Within 0.1 miles of a historic property on the National Register of Historic Places?",
+      "metrics": {
+        "answer": {
+          "value": "yes",
+          "question": "Within 0.1 miles of a historic property on the National Register of Historic Places?",
+          "distance_m": 160.9,
+          "source": "nepassist:NRHP"
+        }
+      }
+    },
+    {
+      "catalogue_entry_id": "nepassist-critical-habitat",
+      "data_layer_id": "nepassist-critical-habitat",
+      "catalogue_ids": [
+        "example-ce-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "ok",
+      "message": "NEPAssist answered no: Within 0.1 miles of an ESA-designated Critical Habitat Area per U.S. Fish & Wildlife Service?",
+      "metrics": {
+        "answer": {
+          "value": "no",
+          "question": "Within 0.1 miles of an ESA-designated Critical Habitat Area per U.S. Fish & Wildlife Service?",
+          "distance_m": 160.9,
+          "source": "nepassist:ESADesignatedCriticalHabitatAreasPOLY"
+        }
+      }
+    },
+    {
+      "catalogue_entry_id": "nepassist-wetlands",
+      "data_layer_id": "nepassist-wetlands",
+      "catalogue_ids": [
+        "example-ce-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "skipped",
+      "message": "NEPAssist computes this layer only on demand; no answer was returned",
+      "metrics": null
+    }
+  ],
+  "policy_evaluations": [
+    {
+      "policy_id": "ce-historic-properties",
+      "catalog_id": "example-ce-screening",
+      "data_layer_id": "nepassist-nrhp",
+      "evaluation_state": "completed",
+      "condition_matched": true,
+      "outcomes": [
+        {
+          "outcome_code": "historic_property_nearby",
+          "applies_when": "condition_matched",
+          "label": "Historic property nearby",
+          "classification": "consultation",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "A National Register property is within 0.1 miles of the project area.",
+          "actions": [
+            {
+              "action_type": "consultation",
+              "label": "Section 106 review",
+              "description": null,
+              "disposition": "required",
+              "organization": "State Historic Preservation Office",
+              "role": null,
+              "parameters": null
+            }
+          ],
+          "document_text": [
+            {
+              "document": "ce_record",
+              "field": "ec_historic_properties_present",
+              "text": "Yes",
+              "combine": "set",
+              "priority": 2
+            },
+            {
+              "document": "ce_record",
+              "field": "ec_historic_properties_statement",
+              "text": "NEPAssist reports a property listed on the National Register of Historic Places within 0.1 miles of the project area. The agency will complete review under Section 106 before relying on the categorical exclusion."
+            }
+          ]
+        }
+      ],
+      "message": "Condition matched.",
+      "references": [
+        "43 CFR 46.215(g); 54 U.S.C. 306108"
+      ]
+    },
+    {
+      "policy_id": "ce-critical-habitat",
+      "catalog_id": "example-ce-screening",
+      "data_layer_id": "nepassist-critical-habitat",
+      "evaluation_state": "completed",
+      "condition_matched": false,
+      "outcomes": [
+        {
+          "outcome_code": "resource_not_nearby",
+          "applies_when": "condition_not_matched",
+          "label": "Resource not nearby",
+          "classification": "informational",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "NEPAssist reports no critical habitat designated under the Endangered Species Act within 0.1 miles.",
+          "actions": [],
+          "document_text": [
+            {
+              "document": "ce_record",
+              "field": "ec_natural_resources_present",
+              "text": "No",
+              "combine": "set",
+              "priority": 0
+            },
+            {
+              "document": "ce_record",
+              "field": "ec_natural_resources_statement",
+              "text": "NEPAssist reports no critical habitat designated under the Endangered Species Act within 0.1 miles of the project area."
+            }
+          ]
+        }
+      ],
+      "message": "Condition not matched.",
+      "references": [
+        "43 CFR 46.215(h); 16 U.S.C. 1536"
+      ]
+    },
+    {
+      "policy_id": "ce-wetlands",
+      "catalog_id": "example-ce-screening",
+      "data_layer_id": "nepassist-wetlands",
+      "evaluation_state": "indeterminate",
+      "condition_matched": null,
+      "outcomes": [
+        {
+          "outcome_code": "resource_not_determined",
+          "applies_when": "evaluation_indeterminate",
+          "label": "Not determined",
+          "classification": "screening_flag",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "NEPAssist did not answer this question.",
+          "actions": [],
+          "document_text": [
+            {
+              "document": "ce_record",
+              "field": "ec_natural_resources_present",
+              "text": "Not determined",
+              "combine": "set",
+              "priority": 1
+            },
+            {
+              "document": "ce_record",
+              "field": "ec_natural_resources_statement",
+              "text": "NEPAssist did not report whether a wetland mapped in the National Wetlands Inventory is within 0.1 miles of the project area ({{result.message}})."
+            }
+          ]
+        }
+      ],
+      "message": "NEPAssist did not answer; the catalogue defines an indeterminate outcome.",
+      "references": [
+        "43 CFR 46.215(b); Executive Order 11990"
+      ]
+    }
+  ],
+  "document_fields": [
+    {
+      "document": "ce_record",
+      "field": "ec_historic_properties_present",
+      "value": "Yes",
+      "sources": [
+        {
+          "policy_id": "ce-historic-properties",
+          "outcome_code": "historic_property_nearby"
+        }
+      ]
+    },
+    {
+      "document": "ce_record",
+      "field": "ec_historic_properties_statement",
+      "value": "NEPAssist reports a property listed on the National Register of Historic Places within 0.1 miles of the project area. The agency will complete review under Section 106 before relying on the categorical exclusion.",
+      "sources": [
+        {
+          "policy_id": "ce-historic-properties",
+          "outcome_code": "historic_property_nearby"
+        }
+      ]
+    },
+    {
+      "document": "ce_record",
+      "field": "ec_natural_resources_present",
+      "value": "Not determined",
+      "sources": [
+        {
+          "policy_id": "ce-wetlands",
+          "outcome_code": "resource_not_determined"
+        }
+      ]
+    },
+    {
+      "document": "ce_record",
+      "field": "ec_natural_resources_statement",
+      "value": "NEPAssist reports no critical habitat designated under the Endangered Species Act within 0.1 miles of the project area.\nNEPAssist did not report whether a wetland mapped in the National Wetlands Inventory is within 0.1 miles of the project area (NEPAssist computes this layer only on demand; no answer was returned).",
+      "sources": [
+        {
+          "policy_id": "ce-critical-habitat",
+          "outcome_code": "resource_not_nearby"
+        },
+        {
+          "policy_id": "ce-wetlands",
+          "outcome_code": "resource_not_determined"
+        }
+      ]
+    }
+  ]
+}

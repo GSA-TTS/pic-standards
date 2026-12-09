@@ -1,0 +1,87 @@
+{
+  "in_reply_to": "0d6c1b7e-4f3a-4c2b-8e9d-000000000011",
+  "status": "accepted",
+  "process": {
+    "model_code": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 4
+  },
+  "bundle": {
+    "project": [
+      {
+        "id": 8001,
+        "created_at": "2026-02-02T15:00:00Z",
+        "title": "Mesa Valley water pipeline",
+        "description": "A 12-inch buried water pipeline connecting the Mesa Valley wells to the town storage tank.",
+        "sector": "water",
+        "lead_agency": "Example Land Agency",
+        "location_lat": 38.584,
+        "location_lon": -112.072,
+        "type": "pipeline",
+        "start_date": "2026-09-01",
+        "current_status": "completed",
+        "sponsor": "Mesa Valley Water Cooperative",
+        "location_text": "Mesa Valley, 6 miles east of Junction",
+        "data_source_system": "agency-permitting-system.example",
+        "other": {}
+      }
+    ],
+    "process_instance": [
+      {
+        "id": 9001,
+        "parent_project_id": 8001,
+        "created_at": "2026-03-02T15:10:01Z",
+        "type": "Right-of-way grant",
+        "status": "completed",
+        "stage": "approved",
+        "lead_agency": "Example Land Agency",
+        "process_model": 101,
+        "data_source_system": "agency-permitting-system.example",
+        "start_date": "2026-02-04",
+        "complete_date": "2026-02-12",
+        "outcome": "Approved",
+        "agency_id": "ROW-2026-0117",
+        "data_record_version": "4"
+      }
+    ],
+    "document": [
+      {
+        "id": 8502,
+        "created_at": "2026-03-12T17:04:00Z",
+        "parent_process_id": 9001,
+        "title": "Right-of-way grant, Mesa Valley water pipeline",
+        "publish_date": "2026-02-12",
+        "prepared_by": "Example Land Agency",
+        "status": "issued",
+        "public_access": true,
+        "document_type": "Decision",
+        "data_source_system": "agency-permitting-system",
+        "url": "https://permits.example.gov/decisions/ROW-2026-0117.pdf"
+      }
+    ],
+    "case_event": [
+      {
+        "id": 9214,
+        "created_at": "2026-03-12T17:05:00Z",
+        "parent_process_id": 9001,
+        "parent_project_id": 8001,
+        "public_access": false,
+        "status": "completed",
+        "datetime": "2026-03-12T17:05:00Z",
+        "type": "authorization_decision",
+        "name": "Application approved",
+        "tier": 1,
+        "outcome": "approved",
+        "assigned_entity": "applicant",
+        "actor": "Example Land Agency",
+        "actor_type": "agency",
+        "description": "All sections approved. The right-of-way grant is attached.",
+        "related_document_id": 8502,
+        "data_source_system": "agency-permitting-system.example"
+      }
+    ]
+  }
+}

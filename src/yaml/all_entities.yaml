@@ -5,7 +5,7 @@ comment:
     content_json: null
     content_text: I love this!
     last_updated: null
-    public_acess: false
+    public_access: false
     public_source: true
     response_json: null
     response_text: 'Thanks for your input.   '
@@ -18,13 +18,14 @@ comment:
     data_record_version: null
     record_owner_agency: null
     retrieved_timestamp: null
+    identifiers: []
   - id: 2
     other: null
     created_at: "2025-02-19T14:45:38.29017+00:00"
     content_json: null
     content_text: 'I am worried. '
     last_updated: null
-    public_acess: false
+    public_access: false
     public_source: true
     response_json: null
     response_text: 'Thanks for your input.   '
@@ -37,6 +38,7 @@ comment:
     data_record_version: null
     record_owner_agency: null
     retrieved_timestamp: null
+    identifiers: []
 project:
   - id: 1
     type: Infrastructure, Buildings
@@ -63,6 +65,11 @@ project:
     record_owner_agency: null
     retrieved_timestamp: null
     participating_agencies: 'Agency B  '
+    identifiers:
+      - system: https://permits.example.gov/projects
+        value: PRJ-2025-0001
+        type: project_number
+        label: Agency A project number
 document:
   - id: 1
     url: null
@@ -90,6 +97,7 @@ document:
     record_owner_agency: null
     related_document_id: null
     retrieved_timestamp: null
+    identifiers: []
   - id: 3
     url: null
     notes: null
@@ -116,6 +124,11 @@ document:
     record_owner_agency: null
     related_document_id: 2
     retrieved_timestamp: null
+    identifiers:
+      - system: https://www.epa.gov/nepa/eis-database
+        value: '20250123'
+        type: eis_number
+        label: EPA EIS number
 gis_data:
   - id: 1
     notes: null
@@ -144,15 +157,16 @@ gis_data:
     retrieved_timestamp: null
     parent_case_event_id: null
     parent_engagement_id: null
+    identifiers: []
 user_role: []
 case_event:
   - id: 1
     name: NOI published
     tier: 1
-    type: NOI
+    type: eis_noi_published
     other: null
     source: null
-    status: Completed
+    status: completed
     outcome: null
     datetime: "2025-03-01T17:00:00+00:00"
     created_at: "2025-02-19T14:35:08.738838+00:00"
@@ -170,13 +184,23 @@ case_event:
     retrieved_timestamp: null
     related_engagement_id: null
     following_segment_name: Scoping
+    identifiers: []
+    parent_project_id: 1
+    actor: FAA
+    actor_type: agency
+    related_decision_element_id: null
+    response_required: null
+    from_party: null
+    to_party: null
+    baseline_date: "2025-03-01"
+    target_date: "2025-03-01"
   - id: 2
     name: Scoping complete
     tier: 2
-    type: ""
+    type: scoping_complete
     other: null
     source: null
-    status: Complete
+    status: completed
     outcome: null
     datetime: "2025-03-12T16:00:00+00:00"
     created_at: "2025-02-19T14:36:39.960579+00:00"
@@ -184,7 +208,7 @@ case_event:
     last_updated: null
     public_access: true
     assigned_entity: FAA
-    parent_event_id: null
+    parent_event_id: 1
     parent_process_id: 1
     data_source_agency: null
     data_source_system: null
@@ -194,17 +218,27 @@ case_event:
     retrieved_timestamp: null
     related_engagement_id: null
     following_segment_name: Drafting
+    identifiers: []
+    parent_project_id: 1
+    actor: FAA
+    actor_type: agency
+    related_decision_element_id: null
+    response_required: null
+    from_party: null
+    to_party: null
+    baseline_date: null
+    target_date: null
   - id: 5
     name: NOA of FEIS
     tier: 1
-    type: FEIS
+    type: eis_final_noa_published
     other: null
     source: null
-    status: Completed
-    outcome: Approved
+    status: completed
+    outcome: null
     datetime: "2025-05-01T16:00:00+00:00"
     created_at: "2025-02-19T14:41:43.002079+00:00"
-    description: Notice of Availability of FEIS
+    description: Notice of Availability of FEIS. Planned for April 15; the target moved to May 1 after the comment period, and it was published on that date.
     last_updated: null
     public_access: true
     assigned_entity: null
@@ -218,17 +252,27 @@ case_event:
     retrieved_timestamp: null
     related_engagement_id: null
     following_segment_name: ROD prep
+    identifiers: []
+    parent_project_id: 1
+    actor: FAA
+    actor_type: agency
+    related_decision_element_id: null
+    response_required: null
+    from_party: null
+    to_party: null
+    baseline_date: "2025-04-15"
+    target_date: "2025-05-01"
   - id: 6
     name: ROD published
     tier: 1
-    type: ROD
+    type: rod_issued
     other: null
     source: null
-    status: Complete
-    outcome: null
+    status: completed
+    outcome: approved
     datetime: "2025-05-07T16:00:00+00:00"
     created_at: "2025-02-19T14:42:36.52262+00:00"
-    description: Record of Decision Published
+    description: Record of Decision Published, ahead of its May 15 target
     last_updated: null
     public_access: true
     assigned_entity: null
@@ -242,13 +286,23 @@ case_event:
     retrieved_timestamp: null
     related_engagement_id: null
     following_segment_name: null
+    identifiers: []
+    parent_project_id: 1
+    actor: FAA
+    actor_type: agency
+    related_decision_element_id: null
+    response_required: null
+    from_party: null
+    to_party: null
+    baseline_date: "2025-05-15"
+    target_date: "2025-05-15"
   - id: 4
     name: Comment Period Close
     tier: 2
-    type: null
+    type: comment_period_close
     other: null
     source: null
-    status: Complete
+    status: completed
     outcome: null
     datetime: "2025-04-10T16:00:00+00:00"
     created_at: "2025-02-19T14:40:01.424102+00:00"
@@ -266,6 +320,84 @@ case_event:
     retrieved_timestamp: null
     related_engagement_id: 1
     following_segment_name: Complete FEIS
+    identifiers: []
+    parent_project_id: 1
+    actor: Agency A
+    actor_type: agency
+    related_decision_element_id: null
+    response_required: null
+    from_party: null
+    to_party: null
+    baseline_date: null
+    target_date: null
+  - id: 7
+    name: NEPA deadline
+    tier: 1
+    type: deadline_set
+    other: null
+    source: null
+    status: completed
+    outcome: null
+    datetime: "2025-03-01T17:00:00+00:00"
+    created_at: "2025-03-01T18:00:00+00:00"
+    description: The deadline for completing the EIS. Target date is the deadline.
+    last_updated: null
+    public_access: true
+    assigned_entity: FAA
+    parent_event_id: null
+    parent_process_id: 1
+    data_source_agency: null
+    data_source_system: null
+    data_record_version: null
+    record_owner_agency: null
+    related_document_id: null
+    retrieved_timestamp: null
+    related_engagement_id: null
+    following_segment_name: null
+    identifiers: []
+    parent_project_id: 1
+    actor: FAA
+    actor_type: agency
+    related_decision_element_id: null
+    response_required: null
+    from_party: null
+    to_party: null
+    baseline_date: "2027-03-01"
+    target_date: "2027-03-01"
+  - id: 8
+    name: Notice to proceed
+    tier: 1
+    type: notice_to_proceed_issued
+    other: null
+    source: null
+    status: planned
+    outcome: null
+    datetime: "2025-07-15T16:00:00+00:00"
+    created_at: "2025-05-07T17:00:00+00:00"
+    description: Planned for June 2; the target moved to July 15 while the applicant completes its final design.
+    last_updated: null
+    public_access: false
+    assigned_entity: FAA
+    parent_event_id: null
+    parent_process_id: 1
+    data_source_agency: null
+    data_source_system: null
+    data_record_version: null
+    record_owner_agency: null
+    related_document_id: null
+    retrieved_timestamp: null
+    related_engagement_id: null
+    following_segment_name: null
+    identifiers: []
+    parent_project_id: 1
+    actor: FAA
+    actor_type: agency
+    related_decision_element_id: null
+    response_required: null
+    from_party: null
+    to_party: null
+    baseline_date: "2025-06-02"
+    target_date: "2025-07-15"
 engagement:
   - id: 1
     type: Public Comment Period
@@ -285,6 +417,7 @@ engagement:
     record_owner_agency: null
     related_document_id: 1
     retrieved_timestamp: null
+    identifiers: []
 process_model:
   - id: 1
     notes: null
@@ -306,6 +439,11 @@ process_model:
     screening_desc_json: null
     legal_structure_text: CFR Reference
     screening_description: 'There shouldn''t be any extraordinary circumstances and there are conditions that are integral to the thing.  '
+    identifiers: []
+    model_code: doe-training-ce-screening
+    model_kind: screening
+    model_version: '1.0'
+    effective_date: "2025-03-13"
 legal_structure:
   - id: 1
     url: https://www.ecfr.gov/current/title-24/section-58.35
@@ -324,6 +462,7 @@ legal_structure:
     data_record_version: null
     record_owner_agency: null
     retrieved_timestamp: null
+    identifiers: []
 decision_element:
   - id: 1
     other: null
@@ -353,6 +492,10 @@ decision_element:
     expected_evaluation_data: null
     parent_decision_element_id: null
     process_model_internal_reference_id: null
+    identifiers: []
+    sort_order: 1
+    required: true
+    element_type: screening
 gis_data_element:
   - id: 1
     other: null
@@ -375,6 +518,7 @@ gis_data_element:
     data_record_version: null
     record_owner_agency: null
     retrieved_timestamp: null
+    identifiers: []
 process_instance:
   - id: 1
     type: EIS
@@ -406,6 +550,12 @@ process_instance:
     retrieved_timestamp: null
     cooperating_agencies: Agency C
     participating_agencies: null
+    identifiers:
+      - system: https://permits.example.gov/cases
+        value: AAA-123
+        type: case_number
+        assigner: Agency A
+    title: Generic Infrastructure Project EIS
 process_decision_payload:
   - id: 1
     other: null
@@ -449,6 +599,14 @@ process_decision_payload:
     retrieved_timestamp: null
     process_decision_element: 1
     evaluation_data_annotation: null
+    identifiers: []
+    status: complete
+    completed_at: null
+    respondent: null
+    response_basis: system
+    related_document_id: null
+    supersedes_payload_id: null
+    is_current: true
   - id: 2
     other: null
     result: Success
@@ -491,3 +649,11 @@ process_decision_payload:
     retrieved_timestamp: null
     process_decision_element: 1
     evaluation_data_annotation: null
+    identifiers: []
+    status: accepted
+    completed_at: "2025-05-06T17:14:42+00:00"
+    respondent: Process model business rules
+    response_basis: system
+    related_document_id: null
+    supersedes_payload_id: null
+    is_current: true

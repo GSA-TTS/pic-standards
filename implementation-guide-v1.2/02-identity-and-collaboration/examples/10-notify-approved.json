@@ -1,0 +1,59 @@
+{
+  "contract_version": "1.0",
+  "message_id": "0d6c1b7e-4f3a-4c2b-8e9d-000000000010",
+  "sent_at": "2026-03-12T17:05:05Z",
+  "sender": {
+    "system": "agency-permitting-system.example"
+  },
+  "grant_id": "5b0f6f0a-2d7c-4c8e-9a51-0e7e3c1d9b42",
+  "process": {
+    "model_key": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 4
+  },
+  "payload": {
+    "type": "notify",
+    "bundle": {
+      "process_instance": [
+        {
+          "id": 9001,
+          "stage": "approved",
+          "status": "completed",
+          "outcome": "Approved",
+          "complete_date": "2026-03-12",
+          "data_record_version": "4"
+        }
+      ],
+      "process_decision_payload": [
+        {
+          "id": 9103,
+          "process_decision_element": 1013,
+          "result": "Approved",
+          "result_bool": true,
+          "result_notes": "Revised width accepted."
+        }
+      ],
+      "case_event": [
+        {
+          "id": 9214,
+          "created_at": "2026-03-12T17:05:00Z",
+          "parent_process_id": 9001,
+          "public_access": false,
+          "status": "completed",
+          "datetime": "2026-03-12T17:05:00Z",
+          "source": "agency-permitting-system.example",
+          "type": "application_approved",
+          "name": "Application approved",
+          "tier": 1,
+          "outcome": "Approved",
+          "assigned_entity": "applicant",
+          "description": "All sections approved. The right-of-way grant is attached.",
+          "related_document_id": 8502
+        }
+      ]
+    }
+  }
+}

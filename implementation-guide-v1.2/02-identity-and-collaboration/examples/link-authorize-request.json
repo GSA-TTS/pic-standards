@@ -1,0 +1,13 @@
+{
+  "description": "The portal sends Dana's browser to this URL. Shown as its query parameters.",
+  "url": "https://permits.example.gov/connect/authorize",
+  "query": {
+    "response_type": "code",
+    "client_id": "applicant-portal.example",
+    "redirect_uri": "https://portal.example/connect/callback",
+    "scope": "delegated",
+    "state": "c2f1e0a9-5b6d-4e3f-8a7b-1c0d9e8f7a6b",
+    "code_challenge": "DsXGZk3HsmAwXJZfIrYcUhjLRf9ijR1TpQgHGOwTznI",
+    "code_challenge_method": "S256"
+  }
+}

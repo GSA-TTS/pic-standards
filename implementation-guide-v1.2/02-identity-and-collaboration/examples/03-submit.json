@@ -1,0 +1,41 @@
+{
+  "contract_version": "1.0",
+  "message_id": "0d6c1b7e-4f3a-4c2b-8e9d-000000000003",
+  "sent_at": "2026-03-04T18:30:00Z",
+  "sender": {
+    "system": "applicant-portal.example"
+  },
+  "grant_id": "5b0f6f0a-2d7c-4c8e-9a51-0e7e3c1d9b42",
+  "process": {
+    "model_key": "sf299-row",
+    "model_version": "1.0.0",
+    "source_project_id": 2001,
+    "target_project_id": 8001,
+    "target_process_id": 9001,
+    "revision": 0
+  },
+  "payload": {
+    "type": "write",
+    "bundle": {
+      "process_instance": [
+        {
+          "id": 9001,
+          "stage": "submitted"
+        }
+      ],
+      "case_event": [
+        {
+          "parent_process_id": 9001,
+          "type": "application_submitted",
+          "name": "Application submitted",
+          "status": "completed",
+          "tier": 1,
+          "assigned_entity": "agency",
+          "source": "applicant-portal.example",
+          "public_access": false,
+          "datetime": "2026-03-04T18:30:00Z"
+        }
+      ]
+    }
+  }
+}

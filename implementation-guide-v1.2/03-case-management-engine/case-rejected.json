@@ -1,0 +1,824 @@
+{
+  "project": [
+    {
+      "id": 3102,
+      "created_at": "2026-04-01T15:00:00+00:00",
+      "title": "Mesa Rim road widening",
+      "description": "Widen 2.5 miles of the Mesa Rim road from one lane to two, with new cut slopes.",
+      "sector": "transportation",
+      "lead_agency": "Example Land Agency",
+      "current_status": "underway",
+      "location_text": "Mesa Rim road, miles 1 to 3.5"
+    }
+  ],
+  "process_instance": [
+    {
+      "id": 3203,
+      "parent_project_id": 3102,
+      "created_at": "2026-04-01T15:05:00+00:00",
+      "type": "Project Initiation",
+      "status": "completed",
+      "stage": "closed",
+      "start_date": "2026-04-01",
+      "complete_date": "2026-04-09",
+      "outcome": "Routed to a review not modeled in this example",
+      "process_model": 301,
+      "other": {},
+      "owner": "ana"
+    },
+    {
+      "id": 3204,
+      "parent_project_id": 3102,
+      "created_at": "2026-04-01T15:35:00+00:00",
+      "parent_process_id": 3203,
+      "type": "Categorical Exclusion Review",
+      "status": "completed",
+      "stage": "closed",
+      "start_date": "2026-04-01",
+      "complete_date": "2026-04-08",
+      "outcome": "Not categorically excluded",
+      "process_model": 302,
+      "other": {
+        "route_gate": 3013,
+        "routed_from_step": 3012
+      },
+      "owner": "ana"
+    }
+  ],
+  "process_decision_payload": [
+    {
+      "id": 3313,
+      "created_at": "2026-04-01T15:05:00+00:00",
+      "process_decision_element": 3011,
+      "process": 3203,
+      "project": 3102,
+      "evaluation_data": {
+        "purpose": "Safety: the single lane has blind curves.",
+        "summary": "Widen 2.5 miles of road from one lane to two.",
+        "location_text": "Mesa Rim road, miles 1 to 3.5"
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "ana",
+      "version": 1
+    },
+    {
+      "id": 3314,
+      "created_at": "2026-04-01T15:30:00+00:00",
+      "process_decision_element": 3012,
+      "process": 3203,
+      "project": 3102,
+      "evaluation_data": {
+        "rationale": "New disturbance outside the road prism needs an environmental assessment.",
+        "nepa_review_level": "environmental_assessment"
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "ana",
+      "version": 2
+    },
+    {
+      "id": 3315,
+      "created_at": "2026-04-01T15:35:00+00:00",
+      "process_decision_element": 3021,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "fit": "The road already exists; widening improves safety.",
+        "exclusion": "ELA-CE-1 Maintenance of existing roads and structures"
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "ana",
+      "version": 1
+    },
+    {
+      "id": 3316,
+      "created_at": "2026-04-02T18:00:00+00:00",
+      "process_decision_element": 3022,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "plan": "Mesa District Resource Management Plan",
+        "conforms": true
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "ana",
+      "version": 1
+    },
+    {
+      "id": 3317,
+      "created_at": "2026-04-02T18:10:00+00:00",
+      "process_decision_element": 3023,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "a": "no",
+        "b": "no",
+        "c": "no",
+        "d": "no",
+        "e": "no",
+        "f": "no",
+        "g": "no",
+        "h": "no",
+        "i": "no",
+        "j": "no",
+        "k": "no",
+        "l": "no"
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "ana",
+      "version": 1
+    },
+    {
+      "id": 3318,
+      "created_at": "2026-04-02T18:30:00+00:00",
+      "process_decision_element": 3024,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "endangered_species_consultation": "not_needed",
+        "historic_preservation_consultation": "not_needed"
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "ana",
+      "version": 1
+    },
+    {
+      "id": 3319,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "process_decision_element": 3025,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "cultural": {
+          "result": "submitted",
+          "concurs": true
+        },
+        "wildlife": {
+          "result": "submitted",
+          "concurs": true
+        },
+        "hydrology": {
+          "result": "submitted",
+          "concurs": true
+        }
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "case-management-engine",
+      "version": 1
+    },
+    {
+      "id": 3320,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "process_decision_element": 3025,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "concurs": true
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "wren",
+      "other": {
+        "item": "wildlife"
+      },
+      "version": 1
+    },
+    {
+      "id": 3321,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "process_decision_element": 3025,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "concurs": true
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "cruz",
+      "other": {
+        "item": "cultural"
+      },
+      "version": 1
+    },
+    {
+      "id": 3322,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "process_decision_element": 3025,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "concurs": true
+      },
+      "result": "submitted",
+      "result_bool": true,
+      "result_source": "hale",
+      "other": {
+        "item": "hydrology"
+      },
+      "version": 1
+    },
+    {
+      "id": 3323,
+      "created_at": "2026-04-03T17:20:00+00:00",
+      "process_decision_element": 3026,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "decision": "approved"
+      },
+      "result": "approved",
+      "result_bool": true,
+      "result_source": "kim",
+      "version": 1
+    },
+    {
+      "id": 3324,
+      "created_at": "2026-04-07T16:00:00+00:00",
+      "process_decision_element": 3027,
+      "process": 3204,
+      "project": 3102,
+      "evaluation_data": {
+        "comments": "New cut slopes disturb ground outside the existing road prism.",
+        "decision": "rejected",
+        "official_name": "Morgan Reyes",
+        "official_title": "Field Manager"
+      },
+      "result": "rejected",
+      "result_bool": false,
+      "result_source": "morgan",
+      "version": 1
+    }
+  ],
+  "case_event": [
+    {
+      "id": 3433,
+      "created_at": "2026-04-01T15:05:00+00:00",
+      "parent_process_id": 3203,
+      "name": "Case started",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "started",
+      "datetime": "2026-04-01T15:05:00+00:00",
+      "other": {
+        "actor": "ana",
+        "process_model": 301
+      }
+    },
+    {
+      "id": 3434,
+      "created_at": "2026-04-01T15:05:00+00:00",
+      "parent_process_id": 3203,
+      "name": "Proposed action",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "analyst",
+      "datetime": "2026-04-01T15:05:00+00:00",
+      "other": {
+        "step_id": 3011,
+        "completed_at": "2026-04-01T15:30:00+00:00",
+        "completed_by": "ana",
+        "required_role": "analyst"
+      }
+    },
+    {
+      "id": 3435,
+      "created_at": "2026-04-01T15:30:00+00:00",
+      "parent_process_id": 3203,
+      "name": "Proposed action",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-01T15:30:00+00:00",
+      "other": {
+        "actor": "ana",
+        "step_id": 3011,
+        "task_id": 3434,
+        "payload_id": 3313
+      }
+    },
+    {
+      "id": 3436,
+      "created_at": "2026-04-01T15:30:00+00:00",
+      "parent_process_id": 3203,
+      "name": "NEPA review level",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "analyst",
+      "datetime": "2026-04-01T15:30:00+00:00",
+      "other": {
+        "step_id": 3012,
+        "completed_at": "2026-04-01T15:35:00+00:00",
+        "completed_by": "ana",
+        "required_role": "analyst"
+      }
+    },
+    {
+      "id": 3437,
+      "created_at": "2026-04-01T15:35:00+00:00",
+      "parent_process_id": 3203,
+      "name": "NEPA review level",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-01T15:35:00+00:00",
+      "other": {
+        "actor": "ana",
+        "step_id": 3012,
+        "task_id": 3436,
+        "payload_id": 3314
+      }
+    },
+    {
+      "id": 3438,
+      "created_at": "2026-04-01T15:35:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Case started",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "started",
+      "datetime": "2026-04-01T15:35:00+00:00",
+      "other": {
+        "actor": "ana",
+        "process_model": 302
+      }
+    },
+    {
+      "id": 3439,
+      "created_at": "2026-04-01T15:35:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Categorical exclusion",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "analyst",
+      "datetime": "2026-04-01T15:35:00+00:00",
+      "other": {
+        "step_id": 3021,
+        "completed_at": "2026-04-02T18:00:00+00:00",
+        "completed_by": "ana",
+        "required_role": "analyst"
+      }
+    },
+    {
+      "id": 3440,
+      "created_at": "2026-04-01T15:35:00+00:00",
+      "parent_process_id": 3203,
+      "name": "Routed to Categorical Exclusion Review",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "routed",
+      "datetime": "2026-04-01T15:35:00+00:00",
+      "other": {
+        "actor": "ana",
+        "child_process": 3204
+      }
+    },
+    {
+      "id": 3441,
+      "created_at": "2026-04-02T18:00:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Categorical exclusion",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-02T18:00:00+00:00",
+      "other": {
+        "actor": "ana",
+        "step_id": 3021,
+        "task_id": 3439,
+        "payload_id": 3315
+      }
+    },
+    {
+      "id": 3442,
+      "created_at": "2026-04-02T18:00:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Land use plan conformance",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "analyst",
+      "datetime": "2026-04-02T18:00:00+00:00",
+      "other": {
+        "step_id": 3022,
+        "completed_at": "2026-04-02T18:10:00+00:00",
+        "completed_by": "ana",
+        "required_role": "analyst"
+      }
+    },
+    {
+      "id": 3443,
+      "created_at": "2026-04-02T18:10:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Land use plan conformance",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-02T18:10:00+00:00",
+      "other": {
+        "actor": "ana",
+        "step_id": 3022,
+        "task_id": 3442,
+        "payload_id": 3316
+      }
+    },
+    {
+      "id": 3444,
+      "created_at": "2026-04-02T18:10:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Extraordinary circumstances",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "analyst",
+      "datetime": "2026-04-02T18:10:00+00:00",
+      "other": {
+        "step_id": 3023,
+        "completed_at": "2026-04-02T18:30:00+00:00",
+        "completed_by": "ana",
+        "required_role": "analyst"
+      }
+    },
+    {
+      "id": 3445,
+      "created_at": "2026-04-02T18:30:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Extraordinary circumstances",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-02T18:30:00+00:00",
+      "other": {
+        "actor": "ana",
+        "step_id": 3023,
+        "task_id": 3444,
+        "payload_id": 3317
+      }
+    },
+    {
+      "id": 3446,
+      "created_at": "2026-04-02T18:30:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Other obligations",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "analyst",
+      "datetime": "2026-04-02T18:30:00+00:00",
+      "other": {
+        "step_id": 3024,
+        "completed_at": "2026-04-02T18:40:00+00:00",
+        "completed_by": "ana",
+        "required_role": "analyst"
+      }
+    },
+    {
+      "id": 3447,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Other obligations",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-02T18:40:00+00:00",
+      "other": {
+        "actor": "ana",
+        "step_id": 3024,
+        "task_id": 3446,
+        "payload_id": 3318
+      }
+    },
+    {
+      "id": 3448,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Interdisciplinary team review",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "analyst",
+      "datetime": "2026-04-02T18:40:00+00:00",
+      "other": {
+        "step_id": 3025,
+        "completed_at": "2026-04-03T17:20:00+00:00",
+        "required_role": "analyst"
+      }
+    },
+    {
+      "id": 3449,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "parent_process_id": 3204,
+      "parent_event_id": 3448,
+      "name": "Interdisciplinary team review: Wildlife",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "specialist",
+      "datetime": "2026-04-02T18:40:00+00:00",
+      "other": {
+        "item": "wildlife",
+        "step_id": 3025,
+        "completed_at": "2026-04-03T17:00:00+00:00",
+        "completed_by": "wren",
+        "required_role": "specialist"
+      }
+    },
+    {
+      "id": 3450,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "parent_process_id": 3204,
+      "parent_event_id": 3448,
+      "name": "Interdisciplinary team review: Cultural resources",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "specialist",
+      "datetime": "2026-04-02T18:40:00+00:00",
+      "other": {
+        "item": "cultural",
+        "step_id": 3025,
+        "completed_at": "2026-04-03T17:10:00+00:00",
+        "completed_by": "cruz",
+        "required_role": "specialist"
+      }
+    },
+    {
+      "id": 3451,
+      "created_at": "2026-04-02T18:40:00+00:00",
+      "parent_process_id": 3204,
+      "parent_event_id": 3448,
+      "name": "Interdisciplinary team review: Hydrology",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "specialist",
+      "datetime": "2026-04-02T18:40:00+00:00",
+      "other": {
+        "item": "hydrology",
+        "step_id": 3025,
+        "completed_at": "2026-04-03T17:20:00+00:00",
+        "completed_by": "hale",
+        "required_role": "specialist"
+      }
+    },
+    {
+      "id": 3452,
+      "created_at": "2026-04-03T17:00:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Interdisciplinary team review: wildlife",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-03T17:00:00+00:00",
+      "other": {
+        "actor": "wren",
+        "step_id": 3025,
+        "task_id": 3449,
+        "payload_id": 3320
+      }
+    },
+    {
+      "id": 3453,
+      "created_at": "2026-04-03T17:10:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Interdisciplinary team review: cultural",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-03T17:10:00+00:00",
+      "other": {
+        "actor": "cruz",
+        "step_id": 3025,
+        "task_id": 3450,
+        "payload_id": 3321
+      }
+    },
+    {
+      "id": 3454,
+      "created_at": "2026-04-03T17:20:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Interdisciplinary team review: hydrology",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-03T17:20:00+00:00",
+      "other": {
+        "actor": "hale",
+        "step_id": 3025,
+        "task_id": 3451,
+        "payload_id": 3322
+      }
+    },
+    {
+      "id": 3455,
+      "created_at": "2026-04-03T17:20:00+00:00",
+      "parent_process_id": 3204,
+      "name": "NEPA coordinator review",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "approved",
+      "assigned_entity": "coordinator",
+      "datetime": "2026-04-03T17:20:00+00:00",
+      "other": {
+        "step_id": 3026,
+        "completed_at": "2026-04-07T16:00:00+00:00",
+        "completed_by": "kim",
+        "required_role": "coordinator"
+      }
+    },
+    {
+      "id": 3456,
+      "created_at": "2026-04-07T16:00:00+00:00",
+      "parent_process_id": 3204,
+      "name": "NEPA coordinator review",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "approved",
+      "datetime": "2026-04-07T16:00:00+00:00",
+      "other": {
+        "actor": "kim",
+        "step_id": 3026,
+        "task_id": 3455,
+        "payload_id": 3323
+      }
+    },
+    {
+      "id": 3457,
+      "created_at": "2026-04-07T16:00:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Authorizing official decision",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "rejected",
+      "assigned_entity": "approver",
+      "datetime": "2026-04-07T16:00:00+00:00",
+      "other": {
+        "step_id": 3027,
+        "completed_at": "2026-04-08T16:00:00+00:00",
+        "completed_by": "morgan",
+        "required_role": "approver"
+      }
+    },
+    {
+      "id": 3458,
+      "created_at": "2026-04-08T16:00:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Authorizing official decision",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "rejected",
+      "datetime": "2026-04-08T16:00:00+00:00",
+      "other": {
+        "actor": "morgan",
+        "step_id": 3027,
+        "task_id": 3457,
+        "payload_id": 3324
+      }
+    },
+    {
+      "id": 3459,
+      "created_at": "2026-04-08T16:00:00+00:00",
+      "parent_process_id": 3204,
+      "name": "Case closed: Not categorically excluded",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "rejected",
+      "datetime": "2026-04-08T16:00:00+00:00",
+      "other": {
+        "actor": "morgan"
+      }
+    },
+    {
+      "id": 3460,
+      "created_at": "2026-04-08T16:00:00+00:00",
+      "parent_process_id": 3203,
+      "name": "Case reopened",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "reopened",
+      "datetime": "2026-04-08T16:00:00+00:00",
+      "other": {
+        "actor": "morgan",
+        "child_outcome": "Not categorically excluded",
+        "child_process": 3204
+      }
+    },
+    {
+      "id": 3461,
+      "created_at": "2026-04-08T16:00:00+00:00",
+      "parent_process_id": 3203,
+      "name": "NEPA review level",
+      "source": "case-management-engine",
+      "type": "task",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "assigned_entity": "analyst",
+      "datetime": "2026-04-08T16:00:00+00:00",
+      "other": {
+        "step_id": 3012,
+        "completed_at": "2026-04-09T15:00:00+00:00",
+        "completed_by": "ana",
+        "required_role": "analyst",
+        "reopened_after_child": 3204
+      }
+    },
+    {
+      "id": 3462,
+      "created_at": "2026-04-09T15:00:00+00:00",
+      "parent_process_id": 3203,
+      "name": "NEPA review level",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "submitted",
+      "datetime": "2026-04-09T15:00:00+00:00",
+      "other": {
+        "actor": "ana",
+        "step_id": 3012,
+        "task_id": 3461,
+        "payload_id": 3314
+      }
+    },
+    {
+      "id": 3463,
+      "created_at": "2026-04-09T15:00:00+00:00",
+      "parent_process_id": 3203,
+      "name": "Case closed: Routed to a review not modeled in this example",
+      "source": "case-management-engine",
+      "type": "transition",
+      "public_access": false,
+      "status": "completed",
+      "outcome": "approved",
+      "datetime": "2026-04-09T15:00:00+00:00",
+      "other": {
+        "actor": "ana"
+      }
+    }
+  ]
+}

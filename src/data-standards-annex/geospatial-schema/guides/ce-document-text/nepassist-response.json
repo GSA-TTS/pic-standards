@@ -1,0 +1,35 @@
+{
+  "serviceName": "NEPAssist/NEPAVELayersPublic_fgdb",
+  "geomInputType": "polygon",
+  "geomInfoValue": "0.04 sq mi",
+  "CategoryFolder": {
+    "Category": [
+      {
+        "name": "Public Data",
+        "Question": [
+          {
+            "answer": "yes",
+            "layerName": "NRHP",
+            "distVal": "0.1",
+            "distUnits": "miles",
+            "questionText": "Within 0.1 miles of a historic property on the National Register of Historic Places?"
+          },
+          {
+            "answer": "no",
+            "layerName": "ESADesignatedCriticalHabitatAreasPOLY",
+            "distVal": "0.1",
+            "distUnits": "miles",
+            "questionText": "Within 0.1 miles of an ESA-designated Critical Habitat Area per U.S. Fish & Wildlife Service?"
+          },
+          {
+            "answer": "ondemand",
+            "layerName": "NWIWetlands",
+            "distVal": "0.1",
+            "distUnits": "miles",
+            "questionText": "Within 0.1 miles of an NWI wetland?"
+          }
+        ]
+      }
+    ]
+  }
+}

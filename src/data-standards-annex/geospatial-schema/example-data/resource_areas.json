@@ -1,0 +1,8 @@
+[
+  { "resource_area_id": "water-resources", "name": "Water Resources", "description": "Surface and groundwater resources." },
+  { "resource_area_id": "wetlands", "name": "Wetlands", "description": "Wetlands and aquatic habitats.", "parent_id": "water-resources" },
+  { "resource_area_id": "biological-resources", "name": "Biological Resources", "description": "Species, habitats, and biodiversity." },
+  { "resource_area_id": "critical-habitat", "name": "Critical Habitat", "description": "ESA designated critical habitat.", "parent_id": "biological-resources" },
+  { "resource_area_id": "cultural-resources", "name": "Cultural Resources", "description": "Historic properties, archaeology, traditional cultural properties." },
+  { "resource_area_id": "historic-properties", "name": "Historic Properties", "description": "NRHP listed or eligible properties.", "parent_id": "cultural-resources" }
+]

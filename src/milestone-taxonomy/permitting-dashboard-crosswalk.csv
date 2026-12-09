@@ -1,0 +1,71 @@
+dashboard_milestone_group,dashboard_milestone_type,dashboard_name,milestone_type,notes
+bridge_permit_milestones,milestone_bridge_app_comp,Application Deemed Complete,application_complete,
+bridge_permit_milestones,milestone_bridge_app_rec,Initial Application Submitted,application_received,
+bridge_permit_milestones,milestone_bridge_nav_rec,Navigation Data Submitted,information_received,Navigation data.
+bridge_permit_milestones,milestone_bridge_pd_rend,Permit Decision Rendered,authorization_decision,
+bridge_permit_milestones,milestone_bridge_pre_nav,Issued Preliminary Navigation Clearance Determination,preliminary_decision_issued,Preliminary navigation clearance determination.
+bridge_permit_milestones,milestone_bridge_pub_not,Publication of Public Notice,public_notice_published,
+clean_402_epa_milestones,milestone_402_comp_app,Completed application received,application_complete,
+clean_402_epa_milestones,milestone_402_epa_auth,Issuance of final decision/ permit approval,authorization_decision,
+clean_402_epa_milestones,milestone_402_initial_app,Initial application received,application_received,
+dod_part211_milestones,milestone_dod_sub_req,Submit request to the Department of War’s Military Aviation and Installation Assurance Siting Clearinghouse for a mission compatibility review of proposed project,application_received,Request for a mission compatibility review.
+dod_part211_milestones,milestone_iss_resp_deter,Issuance of response letter with preliminary determination,preliminary_decision_issued,
+efh_milestones,milestone_efh_init_consul,EFH Consultation Request Submitted – EFH Assessment,consultation_requested,
+efh_milestones,milestone_efh_iss_resp,NOAA Issues any EFH Conservation Recommendations,consultation_concluded,Conservation recommendations issued.
+efh_milestones,milestone_efh_rec_comp,NOAA determines EFH Assessment is Complete,consultation_package_complete,
+end_spec_milestones,milestone_conc_esa,ESA Consultation Concludes,consultation_concluded,
+end_spec_milestones,milestone_consul_comp,FWS determines ESA Consultation Package is Complete - Formal,consultation_package_complete,Formal consultation.
+end_spec_milestones,milestone_consul_infor,FWS determines ESA Consultation Package is Complete - Informal,consultation_package_complete,Informal consultation.
+end_spec_milestones,milestone_end_esa_rec,ESA Consultation Request Package Submitted,consultation_requested,
+env_assess_milestones,milestone_env_ass_concl,EA Process Concluded,process_concluded,
+env_assess_milestones,milestone_env_ass_deter,Determination to prepare an Environmental Assessment (EA),review_level_determined,Outcome: environmental_assessment.
+env_assess_milestones,milestone_env_ass_draft_pub,Issuance of a Draft EA / Release for Public Review,ea_draft_issued,
+env_assess_milestones,milestone_env_ass_draftea,Draft EA or other means of coordinating the development of an EA,ea_draft_issued,
+env_assess_milestones,milestone_env_ass_finalea,Issuance of a Final EA,ea_final_issued,
+env_assess_milestones,milestone_env_ass_fonsi,Draft proposed Finding of No Significant Impact (FONSI),ea_draft_issued,Draft FONSI released for review. Mapped as a draft EA document; no separate type for a draft FONSI.
+env_assess_milestones,milestone_env_ass_iss_fons,Issuance of Final EA and Finding of No Significant Impact (FONSI),fonsi_issued,Final EA and FONSI issued together; also record ea_final_issued.
+env_assess_milestones,milestone_env_ass_issfon,Issuance of Supplemental FONSI,fonsi_issued,In a supplemental process (Parent Process ID is the original process).
+env_assess_milestones,milestone_env_ass_isssup,Issuance of a Supplemental EA,ea_final_issued,In a supplemental process (Parent Process ID is the original process).
+env_assess_milestones,milestone_env_ass_prep,Decision to prepare an Environmental Impact Statement,review_level_determined,Outcome: environmental_impact_statement.
+env_assess_milestones,milestone_env_ass_release,Release for Public Review,ea_draft_issued,
+env_impact_milestones,milestone_env_imp_iss_ar,Issuance of an Amended Record of Decision,decision_amended,Amended record of decision.
+env_impact_milestones,milestone_env_imp_iss_not,Issuance of Notice of Intent to prepare an Environmental Impact Statement (EIS),eis_noi_published,
+env_impact_milestones,milestone_env_imp_iss_rec,Issuance of Lead Agency Record of Decision,rod_issued,
+env_impact_milestones,milestone_env_imp_on_deis,Official Notice of Availability of a Draft EIS published in the Federal Register (FR) beginning both the public comment period and concurrent CAA Section 309 Review,eis_draft_noa_published,Also record comment_period_opened.
+env_impact_milestones,milestone_env_imp_on_fdeis,Official Notice of Availability of a Supplemental Final EIS published in the FR,eis_final_noa_published,In a supplemental process (Parent Process ID is the original process).
+env_impact_milestones,milestone_env_imp_on_feis,Official Notice of Availability of a Final EIS published in the FR beginning both the public review period and concurrent CAA Section 309 Review,eis_final_noa_published,
+env_impact_milestones,milestone_env_imp_on_sdeis,Official Notice of Availability of a Supplemental Draft EIS published in the FR,eis_draft_noa_published,In a supplemental process (Parent Process ID is the original process).
+env_impact_milestones,milestone_env_imp_scoping,Scoping,scoping_completed,
+lease_power_milestones,milestone_lease_act_term,Action Terminated,process_terminated,
+lease_power_milestones,milestone_lease_comp_ap,Completed application received,application_complete,
+lease_power_milestones,milestone_lease_iss_contract,Issuance of the Lease of Power Privilege Contract,authorization_decision,Lease of power privilege contract.
+lease_power_milestones,milestone_lease_iss_prelim,Issuance of Preliminary Lease,preliminary_decision_issued,Preliminary lease.
+lease_power_milestones,milestone_lease_notice_const,Notice to Construct,notice_to_proceed_issued,Notice to construct.
+mmpa_milestones,milestone_mmpa_comp_rec,NOAA Determines ITA Application is Complete,application_complete,
+mmpa_milestones,milestone_mmpa_iss_auth,ITA decision rendered,authorization_decision,
+mmpa_milestones,milestone_mmpa_pub_fin_fr,Publish Final ITA Regulations in Federal Register (LOA Only),public_notice_published,Final regulations published in the Federal Register. Mapped as a public notice; no separate type for final rules.
+mmpa_milestones,milestone_mmpa_pub_prop_fr,Publish Proposed ITA in Federal Register,preliminary_decision_issued,Proposed authorization published in the Federal Register.
+mmpa_milestones,milestone_mmpa_pub_rec_fr,Publish Notice of Receipt in Federal Register (LOA Only),public_notice_published,Notice of receipt.
+optional_milestone,optional_milestone,(varies),,"Agency-defined milestones with no fixed type. Map each by its description to the nearest standard type, or use an agency type (x-<agency>:<code>)."
+rec_of_ease,milestone_det_compl,Determination of complete application for Easement Administrative Action,application_complete,
+rec_of_ease,milestone_fin_determ,Final determination on Easement Administrative Action,authorization_decision,
+rec_of_ease,milestone_rec_easm,Receipt of Easement Administrative Action application,application_received,
+section106_milestones,milestone_sec_106_consul_conc,Section 106 consultation concluded,consultation_concluded,
+section106_milestones,milestone_sec_106_nepa_sub,Notification agency will use NEPA substitution approach [36 CFR 800.8(c)],consultation_approach_determined,NEPA substitution (36 CFR 800.8(c)).
+section106_milestones,milestone_sec_106_shpo_thpo,Consultation initiated with SHPO/THPO,consultation_requested,
+standard_milestones,milestone_std_completed_ap,Application deemed complete,application_complete,
+standard_milestones,milestone_std_initial_app,Initial application submitted,application_received,
+standard_milestones,milestone_std_issuance,Final decision/agency action,authorization_decision,
+standard_milestones,milestone_std_notice_pro,Notice to proceed,notice_to_proceed_issued,
+standard_milestones,milestone_std_review_term,Review Terminated with no decision,process_terminated,
+suppl_eis_grp,milestone_noa_supl,Official Notice of Availability of a Draft Supplemental EIS published in the FR,eis_draft_noa_published,In a supplemental process (Parent Process ID is the original process).
+suppl_eis_grp,milestone_supl_conc,Supplemental EIS process concluded,process_concluded,In a supplemental process (Parent Process ID is the original process).
+suppl_eis_grp,milestone_supl_feis,Official Notice of Availability of a Final Supplemental EIS published in the FR,eis_final_noa_published,In a supplemental process (Parent Process ID is the original process).
+suppl_eis_grp,milestone_supl_noi,Issuance of Notice of Intent (NOI) or Notice to prepare a Supplemental EIS,eis_noi_published,In a supplemental process (Parent Process ID is the original process).
+usace_milestones,usace_deemed_comp,Complete Pre-Construction Notification (PCN)/Application Received,application_complete,
+usace_milestones,usace_final_ver,Final Verification/Permit Decision Rendered,authorization_decision,
+usace_milestones,usace_pcn_recieved,Pre-construction Notification (PCN)/Form ENG 4345/Joint Application Form Received,application_received,
+usace_milestones,usace_publicat_pub,Publication of Public Notice,public_notice_published,
+uscg_let_recom_milestones,milestone_uscg_let_recom_ferc,USCG Letter of Recommendation to FERC,consultation_concluded,Letter of recommendation to FERC. Mapped as the end of a consultation, since the Coast Guard advises FERC.
+uscg_let_recom_milestones,milestone_uscg_rec_ass,Receipt of Letter of Intent/Preliminary Waterway Suitability Assessment,application_received,Letter of intent and preliminary waterway suitability assessment.
+uscg_let_recom_milestones,milestone_uscg_rec_water_ass,Receipt of Waterway Suitability Assessment,information_received,Waterway suitability assessment.

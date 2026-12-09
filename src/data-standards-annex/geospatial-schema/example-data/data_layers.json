@@ -1,0 +1,98 @@
+[
+  {
+    "data_layer_id": "usfws-nwi",
+    "resource_area_id": "wetlands",
+    "data_name": "National Wetlands Inventory",
+    "data_layer_name": "NWI_Wetlands",
+    "primary": true,
+    "primary_id": "usfws-nwi",
+    "source": "USFWS",
+    "description": "Mapped wetlands and deepwater habitats used for early screening. Not a jurisdictional determination.",
+    "last_updated": "2025-11-15T00:00:00Z",
+    "quality_description": "Screening-level map; verify in field and coordinate with agencies.",
+    "layer_owner_org": "USFWS",
+    "layer_system": "ArcGIS Online",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "update_cadence": "ad_hoc",
+    "access_endpoints": [
+      {
+        "type": "ArcGISFeatureService",
+        "url": "https://example.gov/arcgis/rest/services/NWI/FeatureServer/0",
+        "auth": "public",
+        "layer_identifier": "0",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "view_legend",
+          "get_extent",
+          "identify",
+          "query_features",
+          "spatial_filter",
+          "attribute_filter",
+          "describe_fields",
+          "statistics",
+          "download_features"
+        ],
+        "notes": "Paginate for large queries."
+      }
+    ],
+    "screening_endpoints": [
+      {
+        "type": "intersect",
+        "url": "https://screening.example.gov/intersect",
+        "notes": "GeoJSON polygon footprint in EPSG:4326."
+      }
+    ],
+    "keywords": ["wetlands", "water", "screening"],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "usfws-critical-habitat",
+    "resource_area_id": "critical-habitat",
+    "data_name": "USFWS Critical Habitat",
+    "data_layer_name": "USFWS_CriticalHabitat",
+    "primary": true,
+    "primary_id": "usfws-critical-habitat",
+    "source": "USFWS",
+    "description": "ESA designated critical habitat polygons for screening and consultation planning.",
+    "last_updated": "2025-12-20T00:00:00Z",
+    "quality_description": "Authoritative for designated areas; confirm species and current listings.",
+    "layer_owner_org": "USFWS",
+    "layer_system": "ArcGIS Online",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "update_cadence": "monthly",
+    "access_endpoints": [
+      {
+        "type": "ArcGISFeatureService",
+        "url": "https://example.gov/arcgis/rest/services/CriticalHabitat/FeatureServer/0",
+        "auth": "public",
+        "layer_identifier": "0",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "view_legend",
+          "get_extent",
+          "identify",
+          "query_features",
+          "spatial_filter",
+          "attribute_filter",
+          "describe_fields",
+          "statistics",
+          "download_features"
+        ],
+        "notes": null
+      }
+    ],
+    "screening_endpoints": [
+      {
+        "type": "intersect",
+        "url": "https://screening.example.gov/intersect",
+        "notes": null
+      }
+    ],
+    "keywords": ["esa", "critical habitat", "species"],
+    "visibility": "public"
+  }
+]

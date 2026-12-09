@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GSA-TTS/pic-standards/src/milestone-taxonomy/milestone-types.schema.json",
+  "title": "PIC milestone types",
+  "description": "Shape of milestone-types.json, the list of standard Event Type values for Tier 1 case events (milestones).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["taxonomy", "version", "status", "standard_version", "description", "extension_pattern", "categories", "milestone_types"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "taxonomy": { "type": "string" },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Version of the taxonomy (semantic versioning). Adding a type is a minor change; deprecating one is a minor change; changing a definition's meaning is not allowed."
+    },
+    "status": { "type": "string", "enum": ["draft", "release candidate", "published"] },
+    "standard_version": { "type": "string", "description": "Earliest version of the data standard this taxonomy is for." },
+    "description": { "type": "string" },
+    "extension_pattern": { "type": "string", "format": "regex", "description": "Pattern for agency-specific Event Type values." },
+    "extension_description": { "type": "string" },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "definition"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "definition": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "milestone_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "category", "definition", "typical_actor", "status", "added_in"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Stable identifier. Used as the case event's Event Type." },
+          "name": { "type": "string", "minLength": 1 },
+          "category": { "type": "string", "description": "id of one of the categories." },
+          "definition": { "type": "string", "minLength": 1 },
+          "typical_actor": { "type": "string", "enum": ["agency", "applicant"], "description": "Who usually performs the action. Matches Actor Type." },
+          "outcome_values": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Values to use in Outcome for a completed milestone of this type."
+          },
+          "status": { "type": "string", "enum": ["active", "deprecated"] },
+          "added_in": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "deprecated_in": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "replaced_by": { "type": "string", "description": "For a deprecated type, the id to use instead." }
+        }
+      }
+    }
+  }
+}

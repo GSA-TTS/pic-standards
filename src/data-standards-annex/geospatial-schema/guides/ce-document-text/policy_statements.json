@@ -1,0 +1,309 @@
+[
+  {
+    "policy_id": "ce-historic-properties",
+    "catalog_id": "example-ce-screening",
+    "data_layer_id": "nepassist-nrhp",
+    "policy_name": "Historic properties near the project (CE extraordinary circumstance g)",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "43 CFR 46.215(g); 54 U.S.C. 306108",
+    "narrative": "A listed historic property near the project calls for review under Section 106 before a categorical exclusion is used.",
+    "outcomes": [
+      {
+        "outcome_code": "historic_property_nearby",
+        "applies_when": "condition_matched",
+        "label": "Historic property nearby",
+        "classification": "consultation",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "A National Register property is within 0.1 miles of the project area.",
+        "actions": [
+          {
+            "action_type": "consultation",
+            "label": "Section 106 review",
+            "description": null,
+            "disposition": "required",
+            "organization": "State Historic Preservation Office",
+            "role": null,
+            "parameters": null
+          }
+        ],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_historic_properties_present",
+            "text": "Yes",
+            "combine": "set",
+            "priority": 2
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_historic_properties_statement",
+            "text": "NEPAssist reports a property listed on the National Register of Historic Places within 0.1 miles of the project area. The agency will complete review under Section 106 before relying on the categorical exclusion."
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_historic_property_nearby",
+        "applies_when": "condition_not_matched",
+        "label": "No historic property nearby",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "NEPAssist reports no National Register property within 0.1 miles.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_historic_properties_present",
+            "text": "No",
+            "combine": "set",
+            "priority": 0
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_historic_properties_statement",
+            "text": "NEPAssist reports no property listed on the National Register of Historic Places within 0.1 miles of the project area."
+          }
+        ]
+      },
+      {
+        "outcome_code": "historic_property_not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "NEPAssist did not answer this question.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_historic_properties_present",
+            "text": "Not determined",
+            "combine": "set",
+            "priority": 1
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_historic_properties_statement",
+            "text": "NEPAssist did not report whether a National Register property is within 0.1 miles of the project area. Check the National Register directly."
+          }
+        ]
+      }
+    ],
+    "process_model": "categorical-exclusion-review",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "==": [
+          {
+            "var": "metrics.answer.value"
+          },
+          "yes"
+        ]
+      }
+    }
+  },
+  {
+    "policy_id": "ce-critical-habitat",
+    "catalog_id": "example-ce-screening",
+    "data_layer_id": "nepassist-critical-habitat",
+    "policy_name": "Critical habitat designated under the Endangered Species Act near the project",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "43 CFR 46.215(h); 16 U.S.C. 1536",
+    "narrative": "Nearby critical habitat designated under the Endangered Species Act is a natural resource to consider under the extraordinary circumstances.",
+    "outcomes": [
+      {
+        "outcome_code": "resource_nearby",
+        "applies_when": "condition_matched",
+        "label": "Resource nearby",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "NEPAssist reports critical habitat designated under the Endangered Species Act within 0.1 miles.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_present",
+            "text": "Yes",
+            "combine": "set",
+            "priority": 2
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_statement",
+            "text": "NEPAssist reports critical habitat designated under the Endangered Species Act within 0.1 miles of the project area ({{layer.data_name}}). A specialist will evaluate effects before the categorical exclusion is used."
+          }
+        ]
+      },
+      {
+        "outcome_code": "resource_not_nearby",
+        "applies_when": "condition_not_matched",
+        "label": "Resource not nearby",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "NEPAssist reports no critical habitat designated under the Endangered Species Act within 0.1 miles.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_present",
+            "text": "No",
+            "combine": "set",
+            "priority": 0
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_statement",
+            "text": "NEPAssist reports no critical habitat designated under the Endangered Species Act within 0.1 miles of the project area."
+          }
+        ]
+      },
+      {
+        "outcome_code": "resource_not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "NEPAssist did not answer this question.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_present",
+            "text": "Not determined",
+            "combine": "set",
+            "priority": 1
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_statement",
+            "text": "NEPAssist did not report whether critical habitat designated under the Endangered Species Act is within 0.1 miles of the project area ({{result.message}})."
+          }
+        ]
+      }
+    ],
+    "process_model": "categorical-exclusion-review",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "==": [
+          {
+            "var": "metrics.answer.value"
+          },
+          "yes"
+        ]
+      }
+    }
+  },
+  {
+    "policy_id": "ce-wetlands",
+    "catalog_id": "example-ce-screening",
+    "data_layer_id": "nepassist-wetlands",
+    "policy_name": "A wetland mapped in the National Wetlands Inventory near the project",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "43 CFR 46.215(b); Executive Order 11990",
+    "narrative": "Nearby wetland mapped in the National Wetlands Inventory is a natural resource to consider under the extraordinary circumstances.",
+    "outcomes": [
+      {
+        "outcome_code": "resource_nearby",
+        "applies_when": "condition_matched",
+        "label": "Resource nearby",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "NEPAssist reports a wetland mapped in the National Wetlands Inventory within 0.1 miles.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_present",
+            "text": "Yes",
+            "combine": "set",
+            "priority": 2
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_statement",
+            "text": "NEPAssist reports a wetland mapped in the National Wetlands Inventory within 0.1 miles of the project area ({{layer.data_name}}). A specialist will evaluate effects before the categorical exclusion is used."
+          }
+        ]
+      },
+      {
+        "outcome_code": "resource_not_nearby",
+        "applies_when": "condition_not_matched",
+        "label": "Resource not nearby",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "NEPAssist reports no wetland mapped in the National Wetlands Inventory within 0.1 miles.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_present",
+            "text": "No",
+            "combine": "set",
+            "priority": 0
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_statement",
+            "text": "NEPAssist reports no wetland mapped in the National Wetlands Inventory within 0.1 miles of the project area."
+          }
+        ]
+      },
+      {
+        "outcome_code": "resource_not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "NEPAssist did not answer this question.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_present",
+            "text": "Not determined",
+            "combine": "set",
+            "priority": 1
+          },
+          {
+            "document": "ce_record",
+            "field": "ec_natural_resources_statement",
+            "text": "NEPAssist did not report whether a wetland mapped in the National Wetlands Inventory is within 0.1 miles of the project area ({{result.message}})."
+          }
+        ]
+      }
+    ],
+    "process_model": "categorical-exclusion-review",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "==": [
+          {
+            "var": "metrics.answer.value"
+          },
+          "yes"
+        ]
+      }
+    }
+  }
+]

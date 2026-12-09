@@ -1,0 +1,39 @@
+{
+  "system": "agency-permitting-system.example",
+  "name": "Example Land Agency permitting system",
+  "contract_versions": [
+    "1.0"
+  ],
+  "endpoints": {
+    "authorize": "https://permits.example.gov/connect/authorize",
+    "token": "https://permits.example.gov/connect/token",
+    "exchange": "https://permits.example.gov/exchange",
+    "jwks": "https://permits.example.gov/.well-known/jwks.json"
+  },
+  "process_models": [
+    {
+      "model_key": "sf299-row",
+      "model_version": "1.0.0"
+    }
+  ],
+  "scopes": [
+    "transfer",
+    "delegated"
+  ],
+  "status_map": {
+    "draft": "planned",
+    "submitted": "underway",
+    "in_review": "underway",
+    "returned": "underway",
+    "approved": "completed"
+  },
+  "extensions": {
+    "collaboration": {
+      "version": "1.0",
+      "operations": [
+        "patch",
+        "notify"
+      ]
+    }
+  }
+}

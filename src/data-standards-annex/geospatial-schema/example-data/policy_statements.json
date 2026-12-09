@@ -1,0 +1,124 @@
+[
+  {
+    "policy_id": "wetlands-cwa-screening",
+    "catalog_id": "example-environmental-screening",
+    "data_layer_id": "usfws-nwi",
+    "policy_name": "Wetlands screening indicates potential Clean Water Act considerations",
+    "jurisdiction": "Federal",
+    "organization": "USACE",
+    "description": "Intersection with mapped wetlands suggests coordination may be needed.",
+    "reference": "33 CFR Parts 320-332; district guidance as applicable",
+    "narrative": "If the project footprint intersects mapped wetlands, flag for early coordination. Screening is not a jurisdictional determination.",
+    "outcomes": [
+      {
+        "outcome_code": "additional_review_indicated",
+        "applies_when": "condition_matched",
+        "label": "Additional review indicated",
+        "classification": "screening_flag",
+        "basis_type": "interim_interpretation",
+        "basis_description": "Conservative screening shortcut used because the catalog does not yet encode definitive project- and jurisdiction-specific policy guidance.",
+        "narrative": "The project footprint intersects mapped wetlands. The catalog does not contain enough project- or jurisdiction-specific policy logic to determine the applicable requirements.",
+        "actions": [
+          {
+            "action_type": "human_review",
+            "label": "Review with an appropriate water resources specialist",
+            "description": "Interim screening shortcut pending more definitive policy guidance.",
+            "disposition": "recommended",
+            "organization": null,
+            "role": "water_resources_specialist",
+            "parameters": null
+          }
+        ],
+        "document_text": [
+          { "document": "ce_record", "field": "wetlands_present", "text": "Yes", "combine": "set", "priority": 1 },
+          {
+            "document": "ce_record",
+            "field": "resource_findings",
+            "text": "{{layer.data_name}}: the project footprint intersects {{metrics.feature_count}} mapped feature(s). Review with a water resources specialist."
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_mapped_findings",
+        "applies_when": "condition_not_matched",
+        "label": "No mapped findings",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "This outcome is explicitly defined by the example catalogue and is not inferred by the schema.",
+        "narrative": "The evaluated dataset returned no mapped intersection. Apply the catalogue's stated scope and limitations.",
+        "actions": [],
+        "document_text": [
+          { "document": "ce_record", "field": "wetlands_present", "text": "No", "combine": "set", "priority": 0 },
+          {
+            "document": "ce_record",
+            "field": "resource_findings",
+            "text": "{{layer.data_name}}: no mapped features intersect the project footprint."
+          }
+        ]
+      }
+    ],
+    "process_model": "NEPA-SCREENING-GENERIC",
+    "condition": {
+      "trigger_type": "intersect",
+      "intersect_required": true,
+      "buffer_distance_m": null,
+      "predicate_required": false,
+      "predicate": null
+    }
+  },
+  {
+    "policy_id": "critical-habitat-esa-screening",
+    "catalog_id": "example-environmental-screening",
+    "data_layer_id": "usfws-critical-habitat",
+    "policy_name": "Critical habitat intersection suggests ESA consultation planning",
+    "jurisdiction": "Federal",
+    "organization": "USFWS",
+    "description": "Intersection with critical habitat indicates potential effect determination pathway.",
+    "reference": "ESA Section 7; USFWS consultation guidance",
+    "narrative": "If the footprint intersects designated critical habitat, flag for ESA Section 7 coordination and effect analysis.",
+    "outcomes": [
+      {
+        "outcome_code": "effect_analysis_indicated",
+        "applies_when": "condition_matched",
+        "label": "Effect analysis indicated",
+        "classification": "consultation_planning",
+        "basis_type": "policy_interpretation",
+        "basis_description": "Catalog interpretation of the cited authority and guidance for early screening; the responsible agency retains the effect determination.",
+        "narrative": "The project footprint intersects designated critical habitat. Evaluate the affected species and the action's potential effects under the applicable agency process.",
+        "actions": [
+          {
+            "action_type": "evaluate_effects",
+            "label": "Evaluate potential effects on listed species and critical habitat",
+            "description": null,
+            "disposition": "recommended",
+            "organization": "USFWS",
+            "role": null,
+            "parameters": null
+          },
+          {
+            "action_type": "consultation",
+            "label": "Determine whether consultation is applicable",
+            "description": "Consultation depends on the action, responsible agency, and effect determination.",
+            "disposition": "conditional",
+            "organization": "USFWS",
+            "role": null,
+            "parameters": null
+          }
+        ]
+      }
+    ],
+    "process_model": "NEPA-SCREENING-GENERIC",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": true,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "and": [
+          { "==": [ { "var": "metrics.intersects" }, true ] },
+          { ">": [ { "var": "metrics.feature_count" }, 0 ] }
+        ]
+      }
+    }
+  }
+]
