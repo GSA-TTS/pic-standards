@@ -1,7 +1,7 @@
 # Implementation guide
 
-This guide shows how to build systems that exchange data using the NEPA and
-Permitting Data and Technology Standard. Each worked example is a complete,
+This guide shows how to build systems that exchange data using the Environmental
+Review and Authorization Data Standards. Each worked example is a complete,
 self-contained scenario with:
 
 - data documents that validate against the standard's JSON Schema;

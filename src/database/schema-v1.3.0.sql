@@ -1,4 +1,4 @@
--- NEPA Data Standard v1.3.0: PostgreSQL schema.
+-- Environmental Review and Authorization Data Standards v1.3.0: PostgreSQL schema.
 -- Creates the standard's tables in the public schema of an empty database.
 
 CREATE OR REPLACE FUNCTION "public"."identifiers_are_valid"("p_identifiers" jsonb) RETURNS boolean

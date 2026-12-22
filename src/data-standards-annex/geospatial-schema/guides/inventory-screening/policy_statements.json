@@ -1,0 +1,559 @@
+[
+  {
+    "policy_id": "listed-species-present",
+    "catalog_id": "example-inventory-screening",
+    "data_layer_id": "species-inventory",
+    "policy_name": "Listed species present",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "ESA section 7; 50 CFR part 402",
+    "narrative": "Any endangered or threatened species in the list indicates consultation planning. One policy covers every listed species, including newly listed ones.",
+    "outcomes": [
+      {
+        "outcome_code": "listed_species_present",
+        "applies_when": "condition_matched",
+        "label": "Listed species present",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory lists one or more endangered or threatened species.",
+        "actions": [
+          {
+            "action_type": "consultation",
+            "label": "Plan for section 7 consultation",
+            "description": null,
+            "disposition": "recommended",
+            "organization": "Example Wildlife Agency",
+            "role": null,
+            "parameters": null
+          }
+        ],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: endangered or threatened species are listed for the project area."
+          },
+          {
+            "document": "screening_report",
+            "field": "species",
+            "text": "{{item.name}} ({{item.scientific_name}}): {{item.status}}. Consultation planning indicated.",
+            "for_each": "metrics.findings",
+            "where": {
+              "resource_type": "listed_species",
+              "status": [
+                "endangered",
+                "threatened"
+              ]
+            }
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Plan for consultation on the listed species ({{policy.reference}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_listed_species",
+        "applies_when": "condition_not_matched",
+        "label": "No listed species",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory is complete for listed species and lists none.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: no endangered or threatened species are present in the project area."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "listed_species_not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory lists no listed species but does not say its list is complete, or the service did not respond.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: no endangered or threatened species were reported. The inventory does not confirm that none are present."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Not determined",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "inventory-screening",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "some": [
+          {
+            "var": "metrics.findings"
+          },
+          {
+            "and": [
+              {
+                "==": [
+                  {
+                    "var": "resource_type"
+                  },
+                  "listed_species"
+                ]
+              },
+              {
+                "in": [
+                  {
+                    "var": "status"
+                  },
+                  [
+                    "endangered",
+                    "threatened"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "finding_resource_types": [
+        "listed_species"
+      ]
+    }
+  },
+  {
+    "policy_id": "critical-habitat-present",
+    "catalog_id": "example-inventory-screening",
+    "data_layer_id": "species-inventory",
+    "policy_name": "Critical habitat present",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "ESA section 7; 50 CFR 402.02",
+    "narrative": "Designated critical habitat in the list indicates an effects analysis.",
+    "outcomes": [
+      {
+        "outcome_code": "critical_habitat_present",
+        "applies_when": "condition_matched",
+        "label": "Critical habitat present",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory lists designated critical habitat.",
+        "actions": [
+          {
+            "action_type": "effect_analysis",
+            "label": "Analyze effects on critical habitat",
+            "description": null,
+            "disposition": "recommended",
+            "organization": "Example Wildlife Agency",
+            "role": null,
+            "parameters": null
+          }
+        ],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: designated critical habitat is listed for the project area."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_critical_habitat",
+        "applies_when": "condition_not_matched",
+        "label": "No critical habitat",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory is complete for critical habitat and lists none.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: no designated critical habitat is present in the project area."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "critical_habitat_not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory lists no critical habitat but does not say its list is complete, or the service did not respond.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: no designated critical habitat was reported. The inventory does not confirm that none is present."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Not determined",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "inventory-screening",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "some": [
+          {
+            "var": "metrics.findings"
+          },
+          {
+            "==": [
+              {
+                "var": "resource_type"
+              },
+              "critical_habitat"
+            ]
+          }
+        ]
+      },
+      "finding_resource_types": [
+        "critical_habitat"
+      ]
+    }
+  },
+  {
+    "policy_id": "migratory-birds-present",
+    "catalog_id": "example-inventory-screening",
+    "data_layer_id": "species-inventory",
+    "policy_name": "Migratory birds of concern present",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "Migratory Bird Treaty Act, 16 U.S.C. 703-712",
+    "narrative": "Migratory birds of concern in the list indicate seasonal measures.",
+    "outcomes": [
+      {
+        "outcome_code": "migratory_birds_present",
+        "applies_when": "condition_matched",
+        "label": "Migratory birds present",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory lists migratory birds of concern.",
+        "actions": [
+          {
+            "action_type": "human_review",
+            "label": "Review timing of vegetation clearing",
+            "description": null,
+            "disposition": "recommended",
+            "organization": "Example Land Agency",
+            "role": null,
+            "parameters": null
+          }
+        ],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: migratory birds of concern are listed for the project area."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_migratory_birds",
+        "applies_when": "condition_not_matched",
+        "label": "No migratory birds of concern",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory is complete for migratory birds and lists none.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: no migratory birds of concern are present in the project area."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "migratory_birds_not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "None reported",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory lists no migratory birds of concern but does not say its list is complete, or the service did not respond.",
+        "actions": [
+          {
+            "action_type": "human_review",
+            "label": "Check for migratory birds with a biologist",
+            "description": null,
+            "disposition": "recommended",
+            "organization": "Example Land Agency",
+            "role": null,
+            "parameters": null
+          }
+        ],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: no migratory birds of concern were reported. The inventory does not confirm that none are present."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Check for migratory birds of concern with a biologist ({{policy.reference}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Not determined",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "inventory-screening",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "some": [
+          {
+            "var": "metrics.findings"
+          },
+          {
+            "==": [
+              {
+                "var": "resource_type"
+              },
+              "migratory_bird"
+            ]
+          }
+        ]
+      },
+      "finding_resource_types": [
+        "migratory_bird"
+      ]
+    }
+  },
+  {
+    "policy_id": "at-risk-species-recorded",
+    "catalog_id": "example-inventory-screening",
+    "data_layer_id": "heritage-inventory",
+    "policy_name": "At-risk species recorded",
+    "jurisdiction": "Federal",
+    "organization": "Example Land Agency",
+    "reference": "Example Land Agency sensitive species policy (illustrative)",
+    "narrative": "A tracked species ranked critically imperiled or imperiled indicates a review by a biologist.",
+    "outcomes": [
+      {
+        "outcome_code": "at_risk_species_recorded",
+        "applies_when": "condition_matched",
+        "label": "At-risk species recorded",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory lists a tracked species ranked G1 or G2.",
+        "actions": [
+          {
+            "action_type": "human_review",
+            "label": "Review with a biologist",
+            "description": null,
+            "disposition": "recommended",
+            "organization": "Example Land Agency",
+            "role": null,
+            "parameters": null
+          }
+        ],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: a species ranked G1 or G2 is recorded in or near the project area."
+          },
+          {
+            "document": "screening_report",
+            "field": "species",
+            "text": "{{item.name}} ({{item.scientific_name}}): ranked {{item.status}}, recorded {{item.distance_m}} m from the footprint.",
+            "for_each": "metrics.findings",
+            "where": {
+              "resource_type": "tracked_species",
+              "status": [
+                "G1",
+                "G2"
+              ]
+            }
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Review the recorded species with a biologist."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_at_risk_species",
+        "applies_when": "condition_not_matched",
+        "label": "No at-risk species",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory is complete for tracked species and lists none ranked G1 or G2.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: no species ranked G1 or G2 is present in the project area."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "at_risk_species_not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "None reported",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The inventory lists no species ranked G1 or G2 but does not say its list is complete, or the service did not respond.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: no species ranked G1 or G2 was reported. The inventory does not confirm that none is present."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Not determined",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "inventory-screening",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "some": [
+          {
+            "var": "metrics.findings"
+          },
+          {
+            "and": [
+              {
+                "==": [
+                  {
+                    "var": "resource_type"
+                  },
+                  "tracked_species"
+                ]
+              },
+              {
+                "in": [
+                  {
+                    "var": "status"
+                  },
+                  [
+                    "G1",
+                    "G2"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "finding_resource_types": [
+        "tracked_species"
+      ]
+    }
+  }
+]

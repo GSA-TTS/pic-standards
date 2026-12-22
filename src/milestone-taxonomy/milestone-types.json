@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "status": "release candidate",
   "standard_version": "1.3",
-  "description": "Standard Event Type values for Tier 1 case events (milestones) in the NEPA and Permitting Data and Technology Standard. Versioned separately from the standard. Identifiers are stable: they are never reused or renamed, and a retired type stays in the list with status deprecated.",
+  "description": "Standard Event Type values for Tier 1 case events (milestones) in the Environmental Review and Authorization Data Standards. Versioned separately from the standard. Identifiers are stable: they are never reused or renamed, and a retired type stays in the list with status deprecated.",
   "extension_pattern": "^x-[a-z0-9]+(-[a-z0-9]+)*:[a-z0-9_]+$",
   "extension_description": "Where no standard type fits, an agency may use its own Event Type of the form x-<agency>:<code>, for example x-usace:pcn_verification. Agency types are still Tier 1 milestones.",
   "categories": [

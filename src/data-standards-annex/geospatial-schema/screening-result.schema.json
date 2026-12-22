@@ -31,7 +31,29 @@
         "type": { "type": "string", "enum": ["Feature"] },
         "crs": { "type": "string", "description": "EPSG code string, ex EPSG:4326" },
         "geometry": { "type": "object", "description": "GeoJSON geometry object (Polygon or MultiPolygon preferred)." },
+        "vertical_extent": {
+          "description": "Where the project sits vertically. Without it, vertical overlap with a layer cannot be determined.",
+          "anyOf": [{ "$ref": "https://example.org/schemas/vertical-extent.schema.json" }, { "type": "null" }]
+        },
         "properties": { "type": ["object", "null"], "additionalProperties": true }
+      }
+    },
+
+    "service_calls": {
+      "type": "array",
+      "default": [],
+      "description": "The calls made to shared screening services in this run. A layer result names the call that answered it, so a failed call accounts for every indeterminate result it caused.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["call_id", "service_id", "status"],
+        "properties": {
+          "call_id": { "type": "string", "minLength": 1, "description": "Identifier of the call, unique in this result." },
+          "service_id": { "type": "string", "minLength": 1 },
+          "called_at": { "type": ["string", "null"], "format": "date-time" },
+          "status": { "type": "string", "enum": ["ok", "error"] },
+          "message": { "type": ["string", "null"] }
+        }
       }
     },
 
@@ -70,16 +92,41 @@
           },
           "status": { "type": "string", "enum": ["ok", "warning", "error", "skipped"] },
           "message": { "type": ["string", "null"] },
+          "service_call_id": {
+            "type": ["string", "null"],
+            "description": "The entry in service_calls that produced this layer's result, when a shared screening service answered it."
+          },
 
           "metrics": {
             "type": ["object", "null"],
-            "description": "Spatial metrics. Null when status is error or skipped so unavailable analysis cannot be mistaken for a negative finding. A service that returns features records intersects and feature_count; a service that answers a question instead (such as \"within 0.1 miles of a wetland?\") records answer.",
+            "description": "Spatial metrics. Null when status is error or skipped so unavailable analysis cannot be mistaken for a negative finding. A service that returns features records intersects and feature_count; a service that answers a question instead (such as \"within 0.1 miles of a wetland?\") records answer; an inventory service that lists what is present records findings and completeness.",
             "additionalProperties": false,
             "anyOf": [
               { "required": ["intersects", "feature_count"] },
-              { "required": ["answer"] }
+              { "required": ["answer"] },
+              { "required": ["findings", "completeness"] }
             ],
             "properties": {
+              "findings": {
+                "type": "array",
+                "description": "What an inventory service reports as present. It is the full list for this layer, not a sample.",
+                "items": { "$ref": "https://example.org/schemas/inventory-response.schema.json#/$defs/finding" }
+              },
+              "completeness": {
+                "$ref": "https://example.org/schemas/inventory-response.schema.json#/$defs/completeness"
+              },
+              "findings_source": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "description": "Where the findings came from, copied from the inventory response for audit.",
+                "properties": {
+                  "service_id": { "type": ["string", "null"] },
+                  "service_version": { "type": ["string", "null"] },
+                  "source": { "type": ["string", "null"] },
+                  "data_current_as_of": { "type": ["string", "null"], "format": "date" },
+                  "search_distance_m": { "type": ["number", "null"], "minimum": 0 }
+                }
+              },
               "answer": {
                 "type": ["object", "null"],
                 "additionalProperties": false,
@@ -98,6 +145,10 @@
               },
               "intersects": { "type": "boolean" },
               "feature_count": { "type": "integer", "minimum": 0 },
+              "vertical_overlap": {
+                "type": ["boolean", "null"],
+                "description": "Whether the project's vertical extent overlaps the layer's. Null when either has none, or their ranges cannot be compared; a condition that reads a null value is indeterminate, never a non-match."
+              },
 
               "intersect_area_m2": { "type": ["number", "null"], "minimum": 0 },
               "intersect_length_m": { "type": ["number", "null"], "minimum": 0 },
@@ -128,7 +179,14 @@
               "raster_sample": {
                 "type": ["object", "null"],
                 "additionalProperties": true,
-                "description": "Optional raster sample results (value, stats, histogram, etc)."
+                "description": "Optional raster sample results (value, stats, histogram, etc). Use the named properties where they apply, so a policy can test them.",
+                "properties": {
+                  "value": { "type": ["number", "null"], "description": "The raster value at a point footprint." },
+                  "min": { "type": ["number", "null"], "description": "The lowest value within the footprint." },
+                  "max": { "type": ["number", "null"], "description": "The highest value within the footprint." },
+                  "mean": { "type": ["number", "null"] },
+                  "units": { "type": ["string", "null"], "description": "The units of the values, such as m." }
+                }
               }
             }
           }

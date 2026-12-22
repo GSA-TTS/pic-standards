@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/vertical-extent.schema.json",
+  "title": "VerticalExtent",
+  "description": "Where something sits vertically: the zones it occupies and, optionally, a range of depths or elevations. Used on a project footprint and on a data layer, so screening can tell a seafloor cable from a surface vessel route.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["zones"],
+  "properties": {
+    "zones": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["surface", "water_column", "seafloor", "subseafloor"] },
+      "description": "Every zone the project or the layer's resource occupies."
+    },
+    "min": { "type": "number", "description": "The lower number of the range, in units." },
+    "max": { "type": "number", "description": "The higher number of the range, in units." },
+    "vertical_datum": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The datum the range is measured from, such as MLLW, MSL or NAVD88."
+    },
+    "units": { "type": "string", "enum": ["m", "ft", "fathom"] },
+    "positive": {
+      "type": "string",
+      "enum": ["down", "up"],
+      "description": "The direction in which numbers increase: down for depths, up for elevations."
+    },
+    "notes": { "type": ["string", "null"] }
+  },
+  "dependentRequired": {
+    "min": ["max", "vertical_datum", "units", "positive"],
+    "max": ["min", "vertical_datum", "units", "positive"]
+  }
+}

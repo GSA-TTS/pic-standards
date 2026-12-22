@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/inventory-response.schema.json",
+  "title": "InventoryScreeningResponse",
+  "description": "The response from an inventory screening service: what is present in the project area, and whether an item missing from the list means no or unknown. Part of the inventory screening specification, version 1.3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["service_id", "service_version", "source", "data_current_as_of", "findings", "completeness"],
+  "properties": {
+    "service_id": { "type": "string", "minLength": 1 },
+    "service_version": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "minLength": 1, "description": "The name of the source the findings come from." },
+    "data_current_as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "The date the source data is current to."
+    },
+    "search_distance_m": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "The search distance the service used, in meters."
+    },
+    "findings": {
+      "type": "array",
+      "description": "Each item present in the project area. An empty list is a no only as far as completeness says so.",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "completeness": { "$ref": "#/$defs/completeness" },
+    "errors": {
+      "type": "array",
+      "default": [],
+      "description": "Sources that could not be read for this response. Each resource type an error affects must have absence_means unknown.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["message"],
+        "properties": {
+          "source": { "type": ["string", "null"] },
+          "resource_types": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "message": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_id", "name", "resource_type"],
+      "properties": {
+        "finding_id": { "type": "string", "minLength": 1, "description": "The source's identifier for the item." },
+        "name": { "type": "string", "minLength": 1 },
+        "scientific_name": { "type": ["string", "null"] },
+        "resource_type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The kind of item, such as listed_species, critical_habitat or migratory_bird. The service defines its types."
+        },
+        "status": {
+          "type": ["string", "null"],
+          "description": "The item's status in the source, such as a listing status or a conservation rank."
+        },
+        "source": { "type": ["string", "null"], "description": "The source of this finding, when a service reads several." },
+        "distance_m": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Distance from the footprint in meters, where the source gives one. Zero is inside the footprint."
+        },
+        "url": { "type": ["string", "null"], "description": "Where to read more about the item." },
+        "attributes": { "type": ["object", "null"], "additionalProperties": true }
+      }
+    },
+
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["absence_means"],
+      "description": "Whether an item missing from findings means no or unknown. A response without it is treated as unknown.",
+      "properties": {
+        "absence_means": {
+          "type": "string",
+          "enum": ["no", "unknown"],
+          "description": "For the whole response. no: the list is complete for the project area, so an item not listed is absent. unknown: an item not listed may still be present."
+        },
+        "statement": { "type": ["string", "null"], "description": "The basis for the indication, in the service's words." },
+        "by_resource_type": {
+          "type": "array",
+          "default": [],
+          "description": "Resource types whose indication differs from, or confirms, the whole response's. An entry here governs for its resource type.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["resource_type", "absence_means"],
+            "properties": {
+              "resource_type": { "type": "string", "minLength": 1 },
+              "absence_means": { "type": "string", "enum": ["no", "unknown"] },
+              "statement": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

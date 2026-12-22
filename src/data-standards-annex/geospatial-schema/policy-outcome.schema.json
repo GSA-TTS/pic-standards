@@ -80,7 +80,23 @@
         },
         "text": {
           "type": "string",
-          "description": "Text to place in the field. {{path}} placeholders are replaced with values from the evaluation: policy.* (the policy statement), layer.* (the data layer), metrics.* (the layer metrics) and result.* (the layer result status and message). A missing value renders as an empty string."
+          "description": "Text to place in the field. {{path}} placeholders are replaced with values from the evaluation: policy.* (the policy statement), layer.* (the data layer), metrics.* (the layer metrics) and result.* (the layer result status and message). A missing value renders as an empty string. With for_each, item.* is the list item the text is repeated for."
+        },
+        "for_each": {
+          "type": "string",
+          "pattern": "^metrics\\.[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$",
+          "description": "A list in the layer metrics, such as metrics.findings. The text is rendered once for each item, one per line, with item.* placeholders for the item's values. An empty or missing list contributes no text. Only for combine append."
+        },
+        "where": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "For for_each: repeat the text only for items that match. Each key is a property of the item, and its value is the value the item must have, or a list of allowed values. An item must match every key.",
+          "additionalProperties": {
+            "anyOf": [
+              { "type": ["string", "number", "boolean"] },
+              { "type": "array", "minItems": 1, "items": { "type": ["string", "number", "boolean"] } }
+            ]
+          }
         },
         "combine": {
           "type": "string",
@@ -93,7 +109,10 @@
           "default": 0,
           "description": "For combine set: the entry with the highest priority supplies the value; ties go to the first in policy evaluation order. For a yes/no field, give the matched outcome a higher priority than the not-matched one, so any matched layer wins."
         }
-      }
+      },
+      "dependentRequired": { "where": ["for_each"] },
+      "if": { "required": ["for_each"] },
+      "then": { "properties": { "combine": { "const": "append" } } }
     },
     "action": {
       "type": "object",

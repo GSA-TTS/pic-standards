@@ -8,7 +8,7 @@ date: "December 2026 · Data standard 1.3 · CE file format 1.3"
 
 Each agency's categorical exclusions (CEs) live in one **data file**, a JSON file
 that follows the categorical exclusion data standard, part of version 1.3 of the
-NEPA and Permitting Data and Technology Standard. The file's format version
+Environmental Review and Authorization Data Standards. The file's format version
 (`schema_version`) is 1.3. Files in versions 1.0 to 1.2 are still accepted as they
 are. CE Explorer reads agency files in this format. This guide explains how to change a file by hand:
 

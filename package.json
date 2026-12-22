@@ -1,7 +1,7 @@
 {
   "name": "pic-standards",
   "version": "0.1.0",
-  "description": "NEPA and Permitting Data and Technology Standard - Schemas and Artifacts",
+  "description": "Environmental Review and Authorization Data Standards - Schemas and Artifacts",
   "main": "index.js",
   "scripts": {
     "test": "jest",
@@ -43,7 +43,7 @@
     "eslint": "10.4.0",
     "fast-xml-parser": "5.12.1",
     "jest": "30.4.2",
-    "js-yaml": "^4.3.2",
+    "js-yaml": "4.3.2",
     "jsonc-eslint-parser": "3.1.0",
     "pg": "8.13.1",
     "swagger2openapi": "7.0.8"

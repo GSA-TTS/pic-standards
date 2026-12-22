@@ -1,0 +1,24 @@
+[
+  {
+    "service_id": "nepassist",
+    "name": "NEPAssist",
+    "description": "EPA's NEPAssist answers a set of yes/no questions about a project area in one call.",
+    "url": "https://nepassisttool.epa.gov/nepassist/nepaRESTbroker.aspx",
+    "auth": "public",
+    "request_schema_ref": null,
+    "response_schema_ref": null,
+    "answer_values": {
+      "yes": [
+        "yes"
+      ],
+      "no": [
+        "no"
+      ],
+      "not_computed": [
+        "ondemand"
+      ]
+    },
+    "distance_m": 160.9,
+    "notes": "Each question in the response has a layerName, which is the response_key of the layer for that question."
+  }
+]

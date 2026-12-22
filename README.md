@@ -1,6 +1,6 @@
-# NEPA and Permitting Data and Technology Standard
+# Environmental Review and Authorization Data Standards
 
-This repository includes a toolkit for implementation of the [NEPA and Permitting Data and Technology Standard](https://permitting.innovation.gov/resources/data-standard/), including the API definition, schemas, sample data, and database artifacts. Current version: **1.3, release candidate**: see the [standard document](docs/data-standard-v1.3.md), which is in review. Version 1.2 remains the published version until 1.3 is released.
+This repository includes a toolkit for implementation of the [Environmental Review and Authorization Data Standards](https://permitting.innovation.gov/resources/data-standard/) (before version 1.3, the NEPA and Permitting Data and Technology Standard), including the API definition, schemas, sample data, and database artifacts. Current version: **1.3, release candidate**: see the [standard document](docs/data-standard-v1.3.md), which is in review. Version 1.2 remains the published version until 1.3 is released.
 
 Sample data is entirely notional to illustrate data structure and does not reflect any actual projects, environmental review or permitting, or other formal position of the US government. No endorsement is implied.
 
@@ -14,7 +14,7 @@ Sample data is entirely notional to illustrate data structure and does not refle
 | `src/crosswalk/database_crosswalk.csv`                     | Every column with its database type and description                                                                                                     |
 | `src/json/all_entities.json`, `src/yaml/all_entities.yaml` | A sample data document in JSON and YAML                                                                                                                 |
 | `src/database/`                                            | PostgreSQL schema and sample data for each version, and upgrade scripts. See [Versions and upgrades](#versions-and-upgrades)                            |
-| `docs/data-standard-v1.3.md`                               | The standard document, version 1.3 (release candidate, in review), including the Data Standards Annex                                                   |
+| `docs/data-standard-v1.3.md`                               | The standard document, version 1.3 (release candidate, in review), including the Data Standards for Supporting Data                                     |
 | `docs/identifiers.md`                                      | The `identifiers` property added in 1.3: its shape, rules and lookups                                                                                   |
 | `implementation-guide/`                                    | Worked examples of systems exchanging data with the standard, version 1.3. See its [README](implementation-guide/README.md)                             |
 | `implementation-guide-v1.2/`                               | The same guide for version 1.2, archived. See its [README](implementation-guide-v1.2/README.md)                                                         |
@@ -70,7 +70,7 @@ An upgraded database (1.0 to 1.2 to 1.3, or 1.2 to 1.3) has the same tables, col
 - Clearer descriptions for several case_event, decision_element and process_decision_payload columns
 - All new columns are optional, so 1.2 data stays valid, except Tier 1 events whose type or status is not from the milestone lists
 - New implementation guide for 1.3; the 1.2 guide is archived
-- The standard document adds a Data Standards Annex for categorical exclusions and GIS screening catalogs
+- The standard document adds Data Standards for Supporting Data for categorical exclusions and GIS screening catalogs
 
 **1.2 corrections (2026-11):**
 

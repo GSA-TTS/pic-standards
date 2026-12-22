@@ -64,9 +64,9 @@ function normalizeSwagger(live) {
     if (!refs.has(`#/parameters/${name}`)) delete swagger.parameters[name];
   }
   swagger.info = {
-    title: `NEPA Data Standard v${STANDARD_VERSION}`,
+    title: `Environmental Review and Authorization Data Standards v${STANDARD_VERSION}`,
     description:
-      'Supabase REST API (PostgREST) for the NEPA and Permitting Data and Technology Standard. ' +
+      'Supabase REST API (PostgREST) for the Environmental Review and Authorization Data Standards. ' +
       'Generated from the reference Supabase project; see pic-standards/scripts/sync-supabase.js.',
     version: STANDARD_VERSION,
     'x-postgrest-version': live.info.version
@@ -168,7 +168,7 @@ function toJsonSchema(swagger, refinements, identifiersSchema) {
   return {
     $schema: 'http://json-schema.org/draft-07/schema#',
     $id: `https://permitting.innovation.gov/schemas/v${STANDARD_VERSION}/nepa.schema.json`,
-    title: 'NEPA Data Standard',
+    title: 'Environmental Review and Authorization Data Standards',
     description:
       'Data standards for the environmental review process conducted under the National Environmental ' +
       'Policy Act (NEPA). A document holds rows keyed by table name, the shape exported by the reference ' +

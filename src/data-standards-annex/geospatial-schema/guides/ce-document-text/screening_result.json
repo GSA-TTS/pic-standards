@@ -39,6 +39,15 @@
       "source": "nepassist-response.json"
     }
   },
+  "service_calls": [
+    {
+      "call_id": "nepassist-1",
+      "service_id": "nepassist",
+      "called_at": "2026-04-02T16:20:00Z",
+      "status": "ok",
+      "message": null
+    }
+  ],
   "layers": [
     {
       "catalogue_entry_id": "nepassist-nrhp",
@@ -49,6 +58,7 @@
       "screening_readiness": "ready",
       "status": "warning",
       "message": "NEPAssist answered yes: Within 0.1 miles of a historic property on the National Register of Historic Places?",
+      "service_call_id": "nepassist-1",
       "metrics": {
         "answer": {
           "value": "yes",
@@ -67,6 +77,7 @@
       "screening_readiness": "ready",
       "status": "ok",
       "message": "NEPAssist answered no: Within 0.1 miles of an ESA-designated Critical Habitat Area per U.S. Fish & Wildlife Service?",
+      "service_call_id": "nepassist-1",
       "metrics": {
         "answer": {
           "value": "no",
@@ -85,6 +96,7 @@
       "screening_readiness": "ready",
       "status": "skipped",
       "message": "NEPAssist computes this layer only on demand; no answer was returned",
+      "service_call_id": "nepassist-1",
       "metrics": null
     }
   ],

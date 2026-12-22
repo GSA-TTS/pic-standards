@@ -13,6 +13,7 @@
     "geometry_type": "polygon",
     "spatial_reference": "EPSG:4326",
     "screening_notes": "Counted with an ArcGIS REST query: intersect, then once per buffer distance a policy uses.",
+    "screening_mode": "features",
     "access_endpoints": [
       {
         "type": "ArcGISFeatureService",
@@ -63,6 +64,7 @@
     "geometry_type": "polygon",
     "spatial_reference": "EPSG:4326",
     "screening_notes": "Counted with an ArcGIS REST query: intersect, then once per buffer distance a policy uses.",
+    "screening_mode": "features",
     "access_endpoints": [
       {
         "type": "ArcGISFeatureService",
@@ -113,6 +115,7 @@
     "geometry_type": "polygon",
     "spatial_reference": "EPSG:4326",
     "screening_notes": "Counted with an ArcGIS REST query: intersect, then once per buffer distance a policy uses.",
+    "screening_mode": "features",
     "access_endpoints": [
       {
         "type": "ArcGISFeatureService",

@@ -1,0 +1,37 @@
+{
+  "footprint": {
+    "type": "Feature",
+    "crs": "EPSG:4326",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -112.105,
+            38.571
+          ],
+          [
+            -112.101,
+            38.571
+          ],
+          [
+            -112.101,
+            38.574
+          ],
+          [
+            -112.105,
+            38.574
+          ],
+          [
+            -112.105,
+            38.571
+          ]
+        ]
+      ]
+    },
+    "properties": {
+      "name": "Juniper Wash culvert replacement"
+    }
+  },
+  "search_distance_m": null
+}

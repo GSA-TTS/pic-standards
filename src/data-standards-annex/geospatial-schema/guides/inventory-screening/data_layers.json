@@ -1,0 +1,60 @@
+[
+  {
+    "data_layer_id": "species-inventory",
+    "resource_area_id": "biological-resources",
+    "data_name": "Example Species Inventory",
+    "data_layer_name": "example-species-inventory",
+    "primary": true,
+    "source": "Example Wildlife Agency",
+    "description": "Listed species, critical habitat and migratory birds that may be present in the project area.",
+    "last_updated": "2026-10-01T00:00:00Z",
+    "quality_description": "Whether an item missing from the list means no or unknown is stated in each response, not here.",
+    "layer_owner_org": "Example Wildlife Agency",
+    "layer_system": "Inventory screening service",
+    "geometry_type": "mixed",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "One call returns every finding for the project area. The service sets the search distance.",
+    "screening_mode": "findings",
+    "access_endpoints": [],
+    "screening_endpoints": [
+      {
+        "type": "custom",
+        "service_id": "example-species-inventory"
+      }
+    ],
+    "keywords": [
+      "inventory",
+      "species"
+    ],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "heritage-inventory",
+    "resource_area_id": "biological-resources",
+    "data_name": "Example Heritage Inventory",
+    "data_layer_name": "example-heritage-inventory",
+    "primary": true,
+    "source": "Example Heritage Network",
+    "description": "Tracked species and natural communities recorded in or near the project area, with conservation ranks.",
+    "last_updated": "2026-10-01T00:00:00Z",
+    "quality_description": "Whether an item missing from the list means no or unknown is stated in each response, not here.",
+    "layer_owner_org": "Example Heritage Network",
+    "layer_system": "Inventory screening service",
+    "geometry_type": "mixed",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "One call returns every finding for the project area. The service sets the search distance.",
+    "screening_mode": "findings",
+    "access_endpoints": [],
+    "screening_endpoints": [
+      {
+        "type": "custom",
+        "service_id": "example-heritage-inventory"
+      }
+    ],
+    "keywords": [
+      "inventory",
+      "species"
+    ],
+    "visibility": "public"
+  }
+]

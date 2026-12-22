@@ -1,0 +1,43 @@
+{
+  "service_id": "example-heritage-inventory",
+  "service_version": "2.3.0",
+  "source": "Example Heritage Network element occurrence records",
+  "data_current_as_of": "2026-02-15",
+  "search_distance_m": 500,
+  "findings": [
+    {
+      "finding_id": "element-88213",
+      "name": "Juniper Wash milkvetch",
+      "scientific_name": "Astragalus exempli",
+      "resource_type": "tracked_species",
+      "status": "G2",
+      "source": "Example Heritage Network element occurrence records",
+      "distance_m": 240,
+      "url": null,
+      "attributes": {
+        "state_rank": "S1",
+        "last_observed": "2019-06-12"
+      }
+    }
+  ],
+  "completeness": {
+    "absence_means": "unknown",
+    "statement": "Records reflect surveys to date. An area with no records has not necessarily been surveyed.",
+    "by_resource_type": [
+      {
+        "resource_type": "natural_community",
+        "absence_means": "unknown",
+        "statement": "The natural community source was unavailable for this response."
+      }
+    ]
+  },
+  "errors": [
+    {
+      "source": "Example state natural community records",
+      "resource_types": [
+        "natural_community"
+      ],
+      "message": "The source did not respond."
+    }
+  ]
+}

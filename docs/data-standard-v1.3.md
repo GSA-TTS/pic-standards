@@ -1,4 +1,4 @@
-# NEPA and Permitting Data and Technology Standard, Version 1.3 (release candidate)
+# Environmental Review and Authorization Data Standards, Version 1.3 (release candidate)
 
 > **Release candidate, in review.** This is the release candidate of version 1.3 of the standard. The current published version is 1.2, available on [permitting.innovation.gov](https://permitting.innovation.gov/resources/data-standard/). The 1.3 database schema is [`src/database/schema-v1.3.0.sql`](../src/database/schema-v1.3.0.sql), and [`src/database/schema-v1.2.0-to-1.3.0.sql`](../src/database/schema-v1.2.0-to-1.3.0.sql) upgrades a 1.2 database.
 
@@ -8,37 +8,53 @@
 
 08/18/2025 – **Version 1.2** (Added provenance properties to all entities and other minor additions)
 
-\[RELEASE CANDIDATE\] – **Version 1.3** (Added identifiers to all entities, new properties for process instances, process models, decision elements, decision payloads, and case events, milestones as Tier 1 case events with a milestone taxonomy, the Implementation Guide, and the Data Standards Annex with CE file format 1.3)
+\[RELEASE CANDIDATE\] – **Version 1.3** (Added identifiers to all entities, new properties for process instances, process models, decision elements, decision payloads, and case events, milestones as Tier 1 case events with a milestone taxonomy, the Technical Resources, the Data Standards for Supporting Data with CE file format 1.3, and references to Section 209 ENEPA Technologies of NEPA as amended by BAAJA)
 
 *See Changelog for full details.*
 
-## NEPA and Permitting Data and Technology Standard
+## Environmental Review and Authorization Data Standards
 
-A foundational step in modernizing National Environmental Policy Act (NEPA) and permitting systems is to establish a government-wide data and technology standard for NEPA that provides agencies with a common digital language to facilitate interoperability and automatic data exchange among systems.
+A foundational step in modernizing environmental review and authorization systems is to establish government-wide data standards and architecture that provide agencies with a common digital language to facilitate interoperability and automatic data exchange among systems.
 
-The Council on Environmental Quality (CEQ) is issuing this initial data and technology standard as part of the [Permitting Technology Action Plan](https://permitting.innovation.gov/resources/action-plan). CEQ will periodically update the data and technology standard and make it available on [permitting.innovation.gov](https://permitting.innovation.gov/). CEQ will notify agencies when updates are published.
+The Council on Environmental Quality (CEQ) is issuing these data standards as required by Section 209(b) of NEPA as amended by Section 1121 of the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA), Pub. L. No. 119-155 (Dec. 3, 2026), and consistent with the [Permitting Technology Action Plan](https://permitting.innovation.gov/resources/action-plan). CEQ will periodically update the data standards and make them available on [permitting.innovation.gov](https://permitting.innovation.gov/). CEQ will notify agencies when updates are published.
 
-### What is a data and technology standard?
+Section 209(b)(1)(A) of NEPA directs the Chairman of CEQ, in consultation with the Chief Information Officers Council, the Office of Management and Budget, the Federal Permitting Improvement Steering Council, and each key permitting agency, to “develop, publish, and iteratively update data standards for the collection and curation of authorization data by Federal agencies.” 42 U.S.C. § 4347(b)(1)(A). “Authorization data” means any data relevant for a Federal agency to determine the effect on the environment of an action that requires an authorization and to determine whether to issue the authorization, and “any community input or public comment on such determinations.” 42 U.S.C. § 4347(a)(1). These data standards therefore cover the range of data that agencies use in environmental reviews and authorizations, including community input and public comments, and not only environmental documents.
 
-A data and technology standard is a representation of knowledge within a particular domain (i.e., a field of knowledge such as environmental review) that defines concepts, categories, and relationships. In the context of NEPA and permitting, the data and technology standard organizes and standardizes various concepts, or “entities” (e.g., projects, processes, and documents) that go into or help define the NEPA or permit review, and how they relate to each other. By establishing a shared vocabulary and structure, a data and technology standard supports data interoperability and improves the ability of different systems and organizations to understand and use data.
+### What are data standards?
 
-### What is the purpose of this NEPA and Permitting Data and Technology Standard?
+A data standard is a representation of knowledge within a particular domain (i.e., a field of knowledge such as environmental review) that defines concepts, categories, and relationships. In the context of environmental review and authorizations, data standards are agreed-on specifications for data formats, structures, and definitions to ensure consistency and vendor-neutral interoperability. 42 U.S.C. § 4347(a)(3). These data standards organize and standardize various concepts, or “entities” (e.g., projects, processes, and environmental documents) that go into or help define the environmental review or authorization process, and how they relate to each other. By establishing a shared vocabulary and structure, the data standards support data interoperability and improve the ability of different systems and organizations to understand and use data. The statute separately defines “data architecture” as “the design and organization of data systems, including frameworks for data storage, processing, and exchange.” 42 U.S.C. § 4347(a)(2). These data standards set the shared specifications. Data architecture is how an agency organizes the systems that store, process, and exchange the data that follows them.
 
-This data and technology standard outlines a recommended approach for agencies to use to structure system architecture and data in their software systems for managing environmental review processes conducted under NEPA, as well as other related permits and reviews. This data and technology standard provides a set of consistent definitions, formats, and protocols for agencies to use for the most common entities (e.g., projects, processes, documents) related to NEPA reviews and other reviews or permit processes. The goal of this data and technology standard is to improve efficiency, transparency, and integrity in the NEPA and permitting processes by facilitating data interoperability and enhancing decision-making.
+### What is the purpose of these Environmental Review and Authorization Data Standards?
 
-### How should agencies implement this NEPA and Permitting Data and Technology Standard?
+These data standards outline the required approach for agencies to use to structure system architecture and data in their software systems for managing environmental review and authorization processes. The data standards provide a set of consistent definitions, formats, and protocols for agencies to use for the most common entities (e.g., projects, processes, environmental documents) related to environmental reviews and processes for authorizations. The goals of these data standards are to:
 
-CEQ encourages agencies to implement this common data structure in the architecture of existing or new software systems. Agencies should do this by cross-walking the entities and properties in this data and technology standard with their current system architecture and identifying which concepts are included and which are not. CEQ is not requiring agencies to initiate new data requests or reporting. Agencies should implement the portions of this data and technology standard that are relevant to the types of reviews, permits, or actions that the agency typically conducts and the level of detail they require. In implementing this data and technology standard, agencies should maintain consistency with the requirements of Title II of the Evidence Act and the open standards listed in Office of Management and Budget memorandum [M-25-05](https://www.whitehouse.gov/wp-content/uploads/2025/01/M-25-05-Phase-2-Implementation-of-the-Foundations-for-Evidence-Based-Policymaking-Act-of-2018-Open-Government-Data-Access-and-Management-Guidance.pdf).
+1)  Assist with environmental reviews and authorization;
 
-This data and technology standard may contain types of entities or specific details that are not directly applicable to certain agencies. This data and technology standard provides flexibility for agencies to use it for permits, authorizations, and reviews that typically occur in parallel with NEPA reviews, although the examples and descriptions provided primarily relate to NEPA processes. Subject to properly marked sensitive data received from applicants, agencies have discretion to determine which information about specific projects or processes to make available publicly, make available to artificial intelligence (AI), and which to make available to agencies they are collaborating with. Agencies should handle sensitive or otherwise protected data, such as Controlled Unclassified Information (CUI) and Personally Identifiable Information (PII), according to their policies and procedures.
+2)  Organize, define, and standardize various concepts, formats, and protocols that are included in environmental reviews and authorizations; and
 
-This document should be used in combination with the technical resources made available on [GitHub](https://github.com/GSA-TTS/pic-standards), including various implementations of this data standard in common formats such as json and csv. For guidance to Federal agencies on implementation steps and timing, refer to CEQ’s [Permitting Technology Action Plan](https://permitting.innovation.gov/resources/action-plan).
+3)  Reduce the need for redundant environmental reviews by creating a shared vocabulary and software system that will support vendor neutrality, data interoperability, workflow automation, and automatic data exchange between Federal agencies.
 
-### Implementation Guide
+42 U.S.C. § 4347(b)(1)(A)(i)-(iii).
 
-The Implementation Guide, published with the [technical resources on GitHub](../implementation-guide/), shows through worked examples how systems can exchange data using this data and technology standard. Each example is a complete scenario with data documents that validate against the standard’s JSON Schema, SQL that loads into a database built from the standard, and the application programming interface (API) calls between the systems. The systems in the examples are fictional. The examples are illustrations, not requirements; where an example goes beyond the standard, it says so.
+### How should agencies implement these Environmental Review and Authorization Data Standards?
 
-The guide contains:
+Agencies should implement this common data structure in APIs and, to the extent practicable, the architecture of existing or new software systems. Agencies should do this by cross-walking the entities and properties in these data standards with their current system architecture and identifying which concepts are included and which are not, then building appropriate API infrastructure to send and receive information. Agencies should implement the portions of these data standards that are relevant to the types of environmental reviews and authorizations that the agency typically conducts and the level of detail they require. In implementing these data standards, agencies should maintain consistency with the requirements of Title II of the Evidence Act and the open standards listed in Office of Management and Budget memorandum [M-25-05](https://www.whitehouse.gov/wp-content/uploads/2025/01/M-25-05-Phase-2-Implementation-of-the-Foundations-for-Evidence-Based-Policymaking-Act-of-2018-Open-Government-Data-Access-and-Management-Guidance.pdf).
+
+Section 209(c) of NEPA sets deadlines for key permitting agencies, as defined in Section 3(15) of NEPA. Not later than 90 days after the enactment of BAAJA (March 3, 2027), the head of each key permitting agency must compare the agency’s existing systems for environmental reviews and authorizations with the data standards and the minimum functional requirements and report the findings to the Chair of CEQ; assess whether the agency’s technological capabilities are consistent with the data standards and minimal functional requirements; estimate the completion dates for implementing them; and submit an implementation plan. 42 U.S.C. § 4347(c)(1)(A). Not later than 180 days after enactment (June 1, 2027), each key permitting agency must begin implementing the data standards and the minimum functional requirements. 42 U.S.C. § 4347(c)(1)(B). The Chief Information Officer of each key permitting agency must report to the Chair of CEQ on the agency’s progress at least twice each year. 42 U.S.C. § 4347(c)(2). The crosswalk described above supports the comparison that Section 209(c)(1)(A)(i) requires, but is not sufficient by itself to comply with the data standards. Full compliance includes developing APIs as described in the data standards technical resources. These deadlines apply to key permitting agencies. These data standards are also written for other Federal agencies that conduct environmental reviews or authorizations, which do not have the same reporting deadlines.
+
+Section 209(h)(1) of NEPA provides that nothing in Section 209 “authorizes the Chairman or a Federal agency to impose additional regulatory processes or requirements beyond those expressly stipulated under this Act or any other law.” 42 U.S.C. § 4347(h)(1). These data standards govern how agencies structure and, more importantly, *exchange* data. They do not add to or change the substantive requirements that apply to an environmental review, an authorization, or a project sponsor.
+
+These data standards may contain types of entities or specific details that are not directly applicable to certain agencies. The data standards provide flexibility for agencies to use them for permits, authorizations, and reviews that typically occur in parallel with environmental reviews, although the examples and descriptions provided primarily relate to NEPA review processes. Subject to properly marked sensitive data received from applicants and to applicable law, including the access provisions and information safeguards that Section 209(d)(2)(B) of NEPA sets for the authorization portal, agencies have discretion to determine which information about specific projects or processes to make available publicly, make available to artificial intelligence (AI), and which to make available to agencies they are collaborating with. Agencies should handle sensitive or otherwise protected data, such as Controlled Unclassified Information (CUI) and Personally Identifiable Information (PII), according to their policies and procedures. Making data machine-readable, or available to other systems, under these data standards does not by itself make the data public.
+
+This document should be used in combination with the technical resources made available on [GitHub](https://github.com/GSA-TTS/pic-standards), including various implementations of these data standards in common formats such as JavaScript Object Notation (JSON) and Comma-Separated Values (CSV) and in particular the API implementation described in the source code.
+
+### Technical Resources
+
+[Technical resources on GitHub](../implementation-guide) provide worked examples on how systems can exchange data using these data standards. Each example is a complete scenario with data documents that validate against the standards’ JSON Schema, Structured Query Language (SQL) that loads into a database built from the standards, and the application programming interface (API) calls between the systems. The systems in the examples are fictional. The examples are illustrations, not requirements; where an example goes beyond the standard, it says so.
+
+The technical resources supplement these data standards. They are not the guidance for implementing the data standards and the minimum functional requirements that Section 209(b)(2) of NEPA directs the Chair of CEQ to publish. 42 U.S.C. § 4347(b)(2). CEQ publishes that guidance separately.
+
+The technical resources contain:
 
 - **Core Concepts:** How the process model, decision elements, decision payloads, and case events fit together.
 
@@ -46,21 +62,38 @@ The guide contains:
 
 - **Example 2, Identity and Collaboration:** The same exchange between systems that trust each other through user consent, including account linking, exchange messages, and messaging between the applicant and the agency.
 
-- **Example 3, Case Management Engine:** An agency runs categorical exclusion reviews on the standard’s entities, extending them with roles, reviews, and end states.
+- **Example 3, Case Management Engine:** An agency runs categorical exclusion reviews on the standards’ entities, extending them with roles, reviews, and end states.
 
-The guide uses version 1.3 of this data and technology standard. The guide for version 1.2 remains available for systems that implement version 1.2. Guides for the standards for categorical exclusions and GIS screening catalogs are listed in the *Annex: Data Standards for NEPA-Supporting Data*.
+Guides for the standards for categorical exclusions and GIS screening catalogs are listed in [Data Standards for Supporting Data](#data-standards-for-supporting-data).
 
 ### Integration and Relationships Among Entities
 
-This data and technology standard outlines nine entities typically applicable to environmental review or permit processes and how they relate to one another – see below *Entity Relationship Diagram*. Additionally, the data and technology standard defines a set of properties associated with each entity.
+These data standards outline nine categories of data, referred throughout this document as “entities,” typically applicable to environmental review and authorization processes and how they relate to one another – see below *Entity Relationship Diagram*. Additionally, the data standards define a set of properties associated with each entity.
 
-Generally, a “Project” (e.g., construction of a bridge) involves one or more related “Process” (e.g., review under NEPA, construction permit, or interagency consultation). Each “Process” will involve multiple steps or “Case Events” that involve the creation or issuance of “Documents” (e.g., Notice of Intent (NOI)). A “Project” generally also has a relationship with one or more types of “GIS Data” that defines the project’s anticipated physical footprint and area(s) of analysis. In general, each entity supports nesting (e.g., an over-arching project that may have several sub-components) to accommodate the variety of ways agencies may track these concepts.
+Generally, a “Project” (e.g., construction of a bridge) involves one or more related “Process” (e.g., review under NEPA, construction permit, or interagency consultation). Each “Process” will involve multiple steps or “Case Events” that involve the creation or issuance of “Documents” (e.g., Notice of Intent (NOI), other environmental documents, datasets). A “Project” generally also has a relationship with one or more types of geospatial information - “Geographic Information System (GIS)Data” that defines the project’s anticipated physical footprint and area(s) of analysis. In general, each entity supports nesting (e.g., an overarching project that may have several sub-components) to accommodate the variety of ways agencies may track these concepts.
 
-This data and technology standard establishes the relationships between each of these entities by using identifiers (IDs) and cross-references. In implementing these data and technology standards, agencies should adapt the nesting and cross-reference structure to the way that they typically classify these entities.
+These data standards establish the relationships between each of these entities by using identifiers (IDs) and cross-references. In implementing these data standards, agencies should adapt the nesting and cross-reference structure to the way that they typically classify these entities.
+
+Section 209(b)(1)(B)(ii) of NEPA for ENEPA Technologies establishes a list of eight “comprehensive categories for data” required for inclusion within the data standards. 42 U.S.C. § 4347(b)(1)(B)(ii). The table below shows the eight statutory categories of data covered by seven of the nine entities. The statute does not require one entity for each category. Entity 8: User Role and Entity 9: Legal Structure are supporting entities that the statute does not list.
+
+Table 1: Statutory Categories of Data and the Entities That Cover Them
+
+| **Statutory category** | **NEPA § 209(b)(1)(B)(ii)** | **Where these data standards cover it** |
+|----|----|----|
+| Projects | \(I\) | Entity 1: Project |
+| Processes | \(II\) | Entity 2: Process, including process models, decision elements, and decision payloads |
+| Environmental documents | \(III\) | Entity 3: Documents |
+| Public comments | \(IV\) | Entity 4: Comments |
+| Geospatial information | \(V\) | Entity 7: Geographic Information System Data |
+| Public engagement events, as applicable by process or Federal agency | \(VI\) | Entity 5: Public Engagement Events |
+| Case events | \(VII\) | Entity 6: Case Events |
+| Milestones to ensure clarity and uniformity | \(VIII\) | Entity 6: Case Events. Milestones are Tier 1 case events that use the milestone taxonomy |
+
+Some entities are broader than the statutory category they cover: Documents includes environmental documents and other records, Comments includes public comments and other comments, and Geospatial Information System Data includes geospatial information in any form. The entity names are unchanged from earlier versions so that existing systems stay compatible. The description of each entity below explains how it relates to its statutory category.
 
 #### Entity Relationship Diagram
 
-This diagram illustrates how the entities defined in this data and technology standard relate to one another in the context of software system architecture.
+This diagram illustrates how the entities defined in these data standards relate to one another in the context of software system architecture. Milestones are not shown separately because they are Tier 1 case events.
 
 **Figure 1.** Entity Relationship Diagram
 
@@ -112,9 +145,21 @@ This diagram illustrates an example project-process-document structure. For more
 
 ## Description of Entities and Their Properties
 
-This data and technology standard contains 9 entities; beneath each entity is a list of properties. Agencies could generally determine which properties are required for a given entity - the asterisks (\*) below are suggestions for required properties. A property may also be “required” but only if applicable in a given situation or system. Note that all entities have a unique identification number property representing the record in a database as well as an identifier that can be shared across systems. All database IDs should be unique within the agency or component and entity; agencies should strongly consider using a universally unique ID ([UUID](https://pubs.opengroup.org/onlinepubs/9629399/apdxa.htm)). In some cases, it may be best practice to use an established standard-based ID, such as a [Document Object Identifier](https://www.doi.org/) for documents or datasets. CEQ’s recommended unique ID format for NEPA documents is represented as the “Federal Unique ID” listed under the “Process” entity. Other properties may vary in data type (e.g., paragraph text, alphanumeric, true or false) and length.
+These data standards contain 9 entities; beneath each entity is a list of properties. Agencies could generally determine which properties are required for a given entity - the asterisks (\*) below are suggestions for required properties. A property may also be “required” but only if applicable in a given situation or system. Note that all entities have a unique identification number property representing the record in a database as well as an identifier that can be shared across systems. All database IDs should be unique within the agency or component and entity; agencies should strongly consider using a universally unique ID ([UUID](https://pubs.opengroup.org/onlinepubs/9629399/apdxa.htm)). In some cases, it may be best practice to use an established standard-based ID, such as a [Document Object Identifier](https://www.doi.org/) for documents or datasets. CEQ’s recommended unique ID format for NEPA documents is represented as the “Federal Unique ID” listed under the “Process” entity. Other properties may vary in data type (e.g., paragraph text, alphanumeric, true or false) and length.
 
-The properties below represent the minimum expected data fields (whether those fields are null or contain content); agencies are also free to add additional fields to share more data, such as “Other” or “Notes”, as well as more specific agency data if it adds context or improves communication and data sharing among systems. In this version of the data and technology standard, the allowed *values* of properties are rarely specified to allow maximum flexibility for agencies implementing this standard. The exception is milestones: Tier 1 case events use the milestone types and statuses listed in the milestone taxonomy (see Case Events). Future versions of this data and technology standard may include partial or complete standardization of values, depending on the entity and property.
+The properties below represent the minimum expected data fields (whether those fields are null or contain content); agencies are also free to add additional fields to share more data, such as “Other” or “Notes”, as well as more specific agency data if it adds context or improves communication and data sharing among systems. In this version of the data standards, the allowed *values* of properties are rarely specified to allow maximum flexibility for agencies implementing these standards. The exception is milestones: Tier 1 case events use the milestone types and statuses listed in the milestone taxonomy (see Case Events). Future versions of these data standards may include partial or complete standardization of values, depending on the entity and property.
+
+Section 209(b)(1)(B)(i) of NEPA requires the data standards to include “a standardized taxonomy that allows Federal agencies to identify and track data types, relationships, and values.” 42 U.S.C. § 4347(b)(1)(B)(i). These data standards provide that taxonomy as follows:
+
+- **Data types:** The entities and their properties, each with a data type, published in the technical resources as a JSON Schema, a database schema, and an API description.
+
+- **Relationships:** The entity relationship model above, expressed through IDs and cross-references between records.
+
+- **Values:** Controlled lists of values where these data standards define them. In this version those are the milestone types, milestone statuses, and outcomes in the milestone taxonomy. Every other property has a standard name, meaning, and data type, and the agency supplies the value. An agency may add its own values where no standard value fits.
+
+- **Tracking:** The provenance properties and the Identifiers property below, which record each record’s version, source, owner, and retrieval time, and its identifiers in other systems.
+
+Standardizing how a value is represented is different from listing every value a property may take. Future versions may add shared values where agencies need them to exchange data, such as for process types, process statuses, document types, and agency identifiers.
 
 Common to every entity, but not repeated in the list of properties for each entity below, is provenance data, which is intended for use when data is exchanged between systems by application programming interface (API) or another method.
 
@@ -136,11 +181,11 @@ Beginning in version 1.3, every entity also has an Identifiers property:
 
 - **Identifiers:** Other identifiers for the record, each issued by a named system, so that the record can be found by any of them rather than only by its database ID (e.g., an agency case number, a tracking number on a permitting dashboard, a Federal Register or EIS number, or the record’s ID in the system it came from). Each identifier names the system that issued it and its value, and may also give its type (e.g., case number, source record, document number), a label, the organization that assigned it, a link to the record, its status (active, superseded, or retired), and when it was assigned. A record lists the same system and value at most once.
 
-The Identifiers property follows the approach of established standards such as HL7 FHIR. When a system copies a record from another system, it should list the record’s ID in the original system as an identifier, so that the copy can be traced to its source. Existing identifier properties, such as the Agency ID and Federal Unique ID of a process, remain; agencies should also list them as identifiers, so that records can be looked up the same way for every entity. See [Identifiers](identifiers.md) on GitHub for the full definition and examples.
+The Identifiers property follows the approach of established standards such as Health Level 7 Fast Healthcare Interoperability Resources (HL7 FHIR), a health data standard in which each record lists the identifiers that other systems use for it. It does not replace an entity’s own ID, such as the Project ID or Process ID, which remains the record’s primary identifier within a system. It lists the record’s identifiers in other systems, so that a record can be traced from one system to another. When a system copies a record from another system, it should list the record’s ID in the original system as an identifier, so that the copy can be traced to its source. Existing identifier properties, such as the Agency ID and Federal Unique ID of a process, remain; agencies should also list them as identifiers, so that records can be looked up the same way for every entity. See [Identifiers](../docs/identifiers.md) on GitHub for the full definition and examples.
 
 ### Entity 1: Project
 
-A **Project** represents the agency’s activity or decision requiring initiation of a review or permit process. A project may have a relationship to multiple processes (i.e., NEPA review, permit application, or interagency consultation) which each contain information relevant to that specific NEPA or permit process (e.g., agency roles, milestones) – see *Entity 2: Process*.
+A **Project** represents the agency’s activity or decision requiring initiation of a review or authorization process. A project may have a relationship to multiple processes (i.e., NEPA review, permit application, or interagency consultation) which each contain information relevant to that specific environmental review or authorization process (e.g., agency roles, milestones) – see *Entity 2: Process*. Projects and processes are the first two statutory categories of data. 42 U.S.C. § 4347(b)(1)(B)(ii)(I)-(II). Standard project and process data support the case and project management tools described in Section 209(b)(2)(A)(ii)(IV) of NEPA.
 
 **Properties:**
 
@@ -168,13 +213,13 @@ A **Project** represents the agency’s activity or decision requiring initiatio
 
 - Properties aggregated from relationships (e.g., from processes):
 
-  - **Start Date:** Initiation date for the related review or permit process (as defined by the agency and automatically pulled from related process status).
+  - **Start Date:** Initiation date for the related review or authorization process (as defined by the agency and automatically pulled from related process status).
 
-  - **Current** **Status:** Current phase (e.g., pre-application, in progress, paused, completed, cancelled) of the NEPA, permitting, or other authorization process (may be aggregated from related process status and related milestones or events).
+  - **Current** **Status:** Current phase (e.g., pre-application, in progress, paused, completed, cancelled) of the environmental review or other authorization process (may be aggregated from related process status and related milestones or events).
 
 ### Entity 2: Process
 
-A **Process** refers to the environmental review, permit, or authorization that an agency is conducting, issuing, or otherwise completing as part of the decision-making process. A process is associated with, or nested beneath, a project – see *Entity 1: Project*. A process will also have documents associated with and nested beneath it – see *Entity 3: Documents*. A type of process may have a defined model associated with it that defines the workflow steps of the process and any relevant decision criteria for the process that is available in a machine-readable format. In implementation, agencies should distinguish a specific “Process Instance” from a generic “Process Model” – see *Process Model* below.
+A **Process** refers to the environmental review or authorization that an agency is conducting, issuing, or otherwise completing as part of the decision-making process. A process is associated with, or nested beneath, a project – see *Entity 1: Project*. A process will also have documents associated with and nested beneath it – see *Entity 3: Documents*. A type of process may have a defined model associated with it that defines the workflow steps of the process and any relevant decision criteria for the process that is available in a machine-readable format. In implementation, agencies should distinguish a specific “Process Instance” from a generic “Process Model” – see *Process Model* below.
 
 **Properties of the Process Instance:**
 
@@ -198,7 +243,7 @@ A **Process** refers to the environmental review, permit, or authorization that 
 
 - **Process Description:** Optional description of the process (distinct from project description).
 
-- **Purpose and Need:** Optional purpose and need of the process.
+- **Purpose and Need:** The statement of purpose and need, where the review includes one (e.g., an environmental assessment or environmental impact statement). Systems are not required to record it for other processes. The statement describes the project, but it is prepared under the requirements of a particular review (e.g., NEPA), so it is recorded with the process.
 
 - **Start Date:** Initiation date (may be aggregated from a related case event for the process, as defined by the agency); may be split into target date/actual date/original target date fields, although these are best stored in Case Events (see *Entity 6: Case Events*).
 
@@ -206,13 +251,13 @@ A **Process** refers to the environmental review, permit, or authorization that 
 
 - **Process** **Outcome:** Result, if applicable (e.g., Record of Decision (ROD), permit issuance).
 
-- **Public Comment Period:** Start and end dates of time frame for public input.
+- **Public Comment Period:** Start and end dates of time frame for public input, as applicable.
 
 - **Lead Agency\*:** Federal or other agency that is responsible for conducting, supervising, or facilitating this process.
 
 - **Joint Lead Agency:** If applicable.
 
-- **Cooperating Agencies:** Cooperating agencies.
+- **Cooperating Agencies:** Cooperating agencies. An agency is a cooperating agency for a particular review, so this is recorded with the process and not with the project.
 
 - **Participating** **Agencies:** Other involved agencies.
 
@@ -220,7 +265,7 @@ A **Process** refers to the environmental review, permit, or authorization that 
 
 **Process Model:**
 
-A process model is the “template” for a specific process, such as how an agency prepares an environmental impact statement (EIS). In the data model it refers to a coded representation of this generic process, ideally in a machine-readable format such as business process model notation ([BPMN](https://www.bpmn.org/)), and/or screening criteria that define when or if a process is relevant to a project. Agencies may not yet have process models developed in a machine-readable format; however, agencies can develop process models to represent the existing or future process by which an agency conducts a NEPA or permit review process. Process models contain decision elements (i.e., criteria for either starting the process or advancing/finishing decision trees within the process) and a provision for data to be exchanged at certain steps in the process to support automated pre-screening or use of decision support tools.
+A process model is the “template” for a specific process, such as how an agency prepares an environmental impact statement (EIS). In the data model it refers to a coded representation of this generic process, ideally in a machine-readable format such as business process model notation ([BPMN](https://www.bpmn.org/)), and/or screening criteria that define when or if a process is relevant to a project. Agencies may not yet have process models developed in a machine-readable format; however, agencies can develop process models to represent the existing or future process by which an agency conducts an environmental review or an authorization process. Process models contain decision elements (i.e., criteria for either starting the process or advancing/finishing decision trees within the process) and a provision for data to be exchanged at certain steps in the process to support automated pre-screening or use of decision support tools. Machine-readable process models and decision elements support the automated project screening, and the public availability of screening criteria and related decision models, described in Section 209(b)(2)(A)(ii)(II)-(III) of NEPA. Recording a process model in this format does not by itself make it publicly available.
 
 **Properties of the Process Model:**
 
@@ -328,11 +373,11 @@ A reviewer’s decision on a response should be recorded as a Case Event that re
 
 ### Entity 3: Documents
 
-**Documents** are created during the environmental review, permit, or authorization process. A document will have a relationship with a process – see *Entity 2: Process*. Agencies may track official records only (e.g., a record of environmental consideration or EIS) or use this data structure to track any documents associated with a process (e.g., supporting documents that were created as part of the environmental review).
+**Documents** are created during the environmental review or authorization process. A document will have a relationship with a process – see *Entity 2: Process*. Agencies may track official records only (e.g., a record of environmental consideration or EIS) or use this data structure to track any documents associated with a process (e.g., supporting documents that were created as part of the environmental review). This entity is inclusive of the environmental documents as well as other types, including datasets and analysis products. “Environmental documents” is a statutory category of data. 42 U.S.C. § 4347(b)(1)(B)(ii)(III). NEPA defines an environmental document as “an environmental impact statement, an environmental assessment, or a finding of no significant impact.” NEPA § 3(9). The Documents entity covers environmental documents and is broader, so that agencies can also record categorical exclusion determinations, records of decision, authorizations, supporting records, datasets, and analysis products.
 
 The data object for the document includes metadata that identifies the document and its context and a container for summary information from the contents of the document that lays out, at a minimum, the table of contents (or heading structure) of the document - see *Document Structures*.
 
-Documents are also likely to have many GIS objects associated with them that provide information on the physical footprint of the project or the analysis conducted. In published documents these GIS objects are typically flattened to images but could be represented as data that is stored along with a published document for future reuse – see *Entity 7: GIS Data*. The document entity is flexible enough to accommodate datasets or other types of content if agencies choose to track these in NEPA or permitting systems.
+Documents are also likely to have many GIS objects associated with them that provide information on the physical footprint of the project or the analysis conducted. In published documents these GIS objects are typically flattened to images but could be represented as data that is stored along with a published document for future reuse – see *Entity 7: GIS Data*. The document entity is flexible enough to accommodate datasets or other types of content if agencies choose to track these in environmental review or authorization systems.
 
 **Properties:**
 
@@ -350,7 +395,7 @@ Documents are also likely to have many GIS objects associated with them that pro
 
 - **Volume Title:** Volume title (e.g., Appendix).
 
-- **Document Revision:** Indicates which revision of the document (e.g., first revised Draft EIS).
+- **Document Revision:** Indicates which revision of the document
 
 - **Supplement Number:** If the document is a supplement to another document, this indicates the sequence number of the supplement.
 
@@ -372,7 +417,7 @@ Documents are also likely to have many GIS objects associated with them that pro
 
 ### Entity 4: Comments
 
-**Comments** include feedback submitted by individuals or organizations. A comment has a relationship with a document that the individual or organization is providing feedback on as part of a specific environmental review or permit process. This data structure for comments is meant to accommodate both the entire original communication from a commenter and any extracted specific comments; if applicable, this may be supported by nesting comments using parent/child relationships. Agencies that manually organize and review comments could implement this data structure manually. Alternatively, agencies could incorporate this data structure into automated comment processing systems. This data structure may also be used to track grouped comments with a single reply or other aggregation of comments that the agency conducts.
+**Comments** include feedback submitted by individuals or organizations. A comment has a relationship with a document that the individual or organization is providing feedback on as part of a specific environmental review or authorization process, inclusive of public comments as well as comments from cooperating and participating agencies and other governments, including input received through formal consultations (e.g., Tribal consultation, or consultation under Section 7 of the Endangered Species Act or Section 106 of the National Historic Preservation Act). This data structure for comments is meant to accommodate both the entire original communication from a commenter and any extracted specific comments; if applicable, this may be supported by nesting comments using parent/child relationships. Agencies that manually organize and review comments could implement this data structure manually. Alternatively, agencies could incorporate this data structure into automated comment processing systems. This data structure may also be used to track grouped comments with a single reply or other aggregation of comments that the agency conducts. “Public comments” is a statutory category of data, and authorization data includes “any community input or public comment.” 42 U.S.C. § 4347(a)(1)(B), (b)(1)(B)(ii)(IV). The Comments entity covers public comments and is broader, so that agencies can also record comments that are not public, input received through consultations, and intergovernmental communications. The Public Access property distinguishes them. The entity gives the automated comment compilation and analysis tools described in Section 209(b)(2)(A)(ii)(VII) of NEPA a common structure for comments. It is not itself such a tool.
 
 **Properties:**
 
@@ -402,7 +447,7 @@ Documents are also likely to have many GIS objects associated with them that pro
 
 ### Entity 5: Public Engagement Events
 
-Opportunities for interaction in the environmental review or process, including consultation. This entity is meant to be distinct from case events, which are specific points in time when something has happened; it should document windows for involvement such as public meetings, consultations, etc. This entity is designed to be flexible and may not be applicable to all processes or agencies.
+Opportunities for interaction in the environmental review or authorization process, including coordination among lead, cooperating, and participating agencies and formal consultations (e.g., Tribal consultation). This entity is meant to be distinct from case events, which are specific points in time when something has happened; it should document windows for involvement such as public meetings, consultations, etc. This entity is designed to be flexible and may not be applicable to all processes or agencies. The statute lists “public engagement events, as applicable by process or Federal agency” as a category of data. 42 U.S.C. § 4347(b)(1)(B)(ii)(VI).
 
 **Properties:**
 
@@ -422,21 +467,23 @@ Opportunities for interaction in the environmental review or process, including 
 
 ### Entity 6: Case Events
 
-A **case event** represents a milestone or step within the environmental review or permit process and is typically tracked in a case management system or other system for task management or a reporting dashboard. A case event will have a relationship to a specific process – see *Entity 2: Process*.
+A **case event** represents a milestone or step within the environmental review or authorization process and is typically tracked in a case management system or other system for task management or a reporting dashboard. A case event will have a relationship to a specific process – see *Entity 2: Process*.
 
-**Milestones.** Milestones are Tier 1 case events. They are the significant events in a process that agencies use for interagency reporting, schedules, and performance measures, such as receipt of a complete application, publication of a notice of intent, or issuance of a decision. This data and technology standard does not define a separate milestone entity. Lower tiers record more detailed process events (Tier 2) and tasks (Tier 3), usually under the milestone they support. The tiers follow the Federal Permitting Dashboard's hierarchy: a Dashboard project corresponds to a Project, a Dashboard action to a Process, and a Dashboard milestone to a Tier 1 case event.
+**Milestones.** Milestones are Tier 1 case events. They are the significant events in a process that agencies use for interagency reporting, schedules, and performance measures, such as receipt of a complete application, publication of a notice of intent, or issuance of a decision. These data standards do not define a separate milestone entity outside the taxonomy applied to case events. Lower tiers record more detailed process events (Tier 2) and tasks (Tier 3), usually under the milestone they support.
+
+The statute lists case events and “milestones to ensure clarity and uniformity” as separate categories of data. 42 U.S.C. § 4347(b)(1)(B)(ii)(VII)-(VIII). In these data standards, a milestone is a standard classification of a significant case event, not another kind of record. The Case Event entity covers both statutory categories. The milestone taxonomy provides the clarity and uniformity: equivalent milestones have the same type, the same status values, and the same date meanings in every agency. The milestone taxonomy is part of the standardized taxonomy that Section 209(b)(1)(B)(i) of NEPA requires.
 
 For a milestone:
 
-- **Event Type** is a milestone type from the milestone taxonomy, a standard, machine-readable list of milestone types with stable identifiers, names, and definitions. Equivalent milestones use the same type whatever the authorization: for example, receipt of an initial application is `application_received` for any permit. The taxonomy is versioned separately from this data and technology standard, so types can be added without a new version of the standard. Where no standard type fits, an agency may use its own type in the form `x-<agency>:<code>`.
+- **Event Type** is a milestone type from the milestone taxonomy—a standard, machine-readable list of milestone types with stable identifiers, names, and definitions. Equivalent milestones use the same type whatever the authorization: for example, receipt of an initial application is `application_received` for any authorization. The taxonomy is versioned separately from these data standards, so types can be added without a new version of the standard. Where no standard type fits, an agency may use its own type in the form “x-\<agency\>:\<code\>”.
 
 - **Status** is one of planned, in progress, paused, completed, cancelled, or not applicable.
 
 - **Baseline Date** and **Target Date** record the schedule, and **Event Date** records the actual date once the milestone is completed. When the schedule changes, the agency updates the Target Date and keeps the Baseline Date.
 
-- **Public Access** is set separately. Being a milestone does not make an event public.
+- **Public Access** is set separately. An event that is a milestone does not have to be public.
 
-See the [milestone taxonomy](../src/milestone-taxonomy/) on GitHub for the list of types, how to record planned, revised, and completed milestones, and a crosswalk from the Federal Permitting Dashboard's milestone types.
+See the [milestone taxonomy](../src/milestone-taxonomy/) on GitHub for the list of types and how to record planned, revised, and completed milestones. The technical resources also include a crosswalk from the milestone types of the Federal Permitting Dashboard to the taxonomy, to help systems map existing data. The taxonomy, not the crosswalk, is the standard.
 
 **Properties:**
 
@@ -462,7 +509,7 @@ See the [milestone taxonomy](../src/milestone-taxonomy/) on GitHub for the list 
 
 - **Source:** Link to information about the event. To name the system the record came from, use Data Source System.
 
-- **Event Type\*:** Event class. For a milestone (Tier 1), a milestone type from the milestone taxonomy (e.g., `application_complete`, `eis_noi_published`, `authorization_decision`) or an agency type. For other events, the agency's or system's own codes (e.g., scoping complete, message, task).
+- **Event Type\*:** Event class. For a milestone (Tier 1), a milestone type from the milestone taxonomy (e.g., `application_complete`, `eis_noi_published`, `authorization_decision`) or an agency-specified type. For other events, the agency’s or system’s own codes (e.g., scoping complete, message, task).
 
 - **Public Access:** Indicates whether events can be displayed publicly. (Binary Yes/No).
 
@@ -490,9 +537,9 @@ See the [milestone taxonomy](../src/milestone-taxonomy/) on GitHub for the list 
 
 - **To Party:** For a message or request, the party it is addressed to, in the same terms as From Party.
 
-### Entity 7: GIS Data
+### Entity 7: Geographic Information System Data
 
-A container for location-based information, ranging from simple points to complex polygons, as well as maps and “collapsed” geospatial information. These data and technology standards are a layer on top of existing standards (e.g., FGDC, ISO); GIS data stored in the containers specified below should comply with relevant laws and standards (e.g., the Geospatial Data Act of 2018)[^2]. For example, GIS data elements may have to comply with the controlled vocabulary and data and technology standard promulgated through DCAT-US 3.0 for describing geospatial datasets, including coordinate reference systems and geometry. There are three components of the GIS data container:
+A container for geospatial information, ranging from simple points to complex polygons, as well as maps and “collapsed” geospatial information. These data standards are a layer on top of existing standards (e.g., FGDC, ISO); GIS data stored in the containers specified below should comply with relevant laws and standards (e.g., the Geospatial Data Act of 2018)[^2]. For example, GIS data elements may have to comply with the controlled vocabulary and data and technology standard promulgated through DCAT-US 3.0 for describing geospatial datasets, including coordinate reference systems and geometry. There are three components of the GIS data container: “Geospatial information” is a statutory category of data. 42 U.S.C. § 4347(b)(1)(B)(ii)(V). This entity covers geospatial information in any form, including points, footprints, datasets, maps, and references to data held elsewhere. It does not require the information to be stored in GIS software. It supports the integrated geographic information system analysis tools described in Section 209(b)(2)(A)(ii)(V) of NEPA.
 
 1.  **Metadata:** Properties that encode relationships and high-level context for the GIS object.
 
@@ -500,7 +547,7 @@ A container for location-based information, ranging from simple points to comple
 
 3.  **Data Container:** A container or section for references to or files/code containing geospatial data itself (e.g., x-y coordinates, GeoJSONs, shape files).
 
-**Uses of GIS Data Layers in NEPA or Permit Processes:**
+**Uses of GIS Data Layers in** **Environmental Review** **or** **Authorization** **Processes:**
 
 1.  **Project GIS Data:** Project-specific layers (e.g., project boundaries, analysis areas).
 
@@ -548,7 +595,7 @@ A container for location-based information, ranging from simple points to comple
 
 ### Entity 8: User Role
 
-Defines stakeholders interacting with the NEPA or permit technology system. A user role may have connections to the responsibilities outlined in a process model, such as an applicant for a permit or a reviewer for a document. This is distinct from any “contact card” entities, specific users, etc. User role is a general class of entity that may play a role in processes, but this entity should not be considered a substitute for authentication, access, and secure data practices within systems. Agencies are expected to implement user roles such that they are compatible with overall system architecture rather than follow this data specification exactly.
+Defines stakeholders interacting with the environmental review or authorization technology system. A user role may have connections to the responsibilities outlined in a process model, such as an applicant for a permit or a reviewer for a document. This is distinct from any “contact card” entities, specific users, etc. User role is a general class of entity that may play a role in processes, but this entity should not be considered a substitute for authentication, access, and secure data practices within systems. Agencies are expected to implement user roles such that they are compatible with overall system architecture rather than follow this data specification exactly. User Role is a supporting entity. It is not one of the categories of data listed in Section 209(b)(1)(B)(ii) of NEPA.
 
 **Properties:**
 
@@ -566,7 +613,7 @@ Defines stakeholders interacting with the NEPA or permit technology system. A us
 
 ### Entity 9: Legal Structure – Law, Regulation, Policy, or Business Rules
 
-Legal, policy, or process data guiding the process, including thresholds and conditions for level of reviews or other decision criteria.
+Legal, policy, or process data guiding the process, including thresholds and conditions for level of reviews or other decision criteria. Legal Structure is a supporting entity. It is not one of the categories of data listed in Section 209(b)(1)(B)(ii) of NEPA. It lets process models and decision elements cite the law, regulation, or policy that their screening criteria and decision models implement.
 
 **Properties:**
 
@@ -588,9 +635,11 @@ Legal, policy, or process data guiding the process, including thresholds and con
 
 ## Document Structures
 
-Documents prepared as part of NEPA processes should append supplemental data that captures data elements related to the process (e.g., identifying other permit processes and applicable comment periods) as well as a summary of the structure of the document, including a table of contents and, where possible, short descriptions of the text found in each section. This document structure summary should capture sub-headings in areas such as alternatives, affected environment, and environmental consequences, but this level of detail is not necessary throughout the document.
+Documents prepared as part of environmental reviews and authorizations should append supplemental data that captures data elements related to the process (e.g., identifying other permit processes and applicable comment periods) as well as a summary of the structure of the document, including a table of contents and, where possible, short descriptions of the text found in each section. This document structure summary should capture sub-headings in areas such as alternatives, affected environment, and environmental consequences, but this level of detail is not necessary throughout the document.
 
-Related data elements appended to the document should include at a minimum: Project, Process, high-level Case Events (e.g., milestones for NOI, Notice of Availability of EIS), and GIS data associated with the document, including project location. The complexity of the document structure metadata provided may vary based on the complexity of the NEPA review.
+Related data elements appended to the document should include at a minimum: Project, Process, high-level Case Events (e.g., milestones for NOI, Notice of Availability of EIS), and GIS data associated with the document, including project location. The complexity of the document structure metadata provided may vary based on the complexity of the environmental review.
+
+This data supports the document management tools described in Section 209(b)(2)(A)(ii)(VI) of NEPA, which preserve metadata “for purposes of supporting future environmental reviews,” and the administrative record management tools described in Section 209(b)(2)(A)(ii)(VIII), which maintain “data-rich repositories accessible to machine and human users.” A document’s heading structure, and its links to the project, process, milestones, and geospatial information, let people and systems find the analysis, reuse it in later reviews, and trace it to its source. Document structure data is not by itself a complete administrative record.
 
 ## Sample Project – Process – Document Relationships
 
@@ -628,39 +677,43 @@ The diagrams below illustrate potential arrangements of projects, processes, and
 
 ![Process diagram for an example agency grant action with a related financial assistance project and two processes for pre-screening and a categorical exclusion determination, and documents linked to each process.](images/data-standard-v1.3/figure-10-example-8.png)
 
-## Annex: Data Standards for NEPA-Supporting Data
+## Data Standards for Supporting Data
 
-Beginning with version 1.3, this data and technology standard includes an annex of data standards for data that supports NEPA reviews but is outside the nine entities above. Each annex standard defines how agencies publish one kind of supporting data as structured, machine-readable data, so that tools can use it without custom conversion. The annex standards are part of version 1.3 of this data and technology standard. Their JSON Schemas, database files, examples, and guides are in the [Data Standards Annex](../src/data-standards-annex/) of the technical resources on GitHub.
+These data standards include formats for data that supports environmental reviews but is outside the nine entities above. Each supporting data standard defines how agencies publish one kind of data as structured, machine-readable data, so that tools can use it without custom conversion. Their JSON Schemas, database files, examples, and guides are in the [supporting data standards folder](../src/data-standards-annex/) of the technical resources on GitHub.
 
-Like the core standard, the annex standards support screening and decision-making. They do not make legal determinations or replace agency judgment.
+Like the core standard, the supporting standards support screening and decision-making. They do not make legal determinations or replace agency judgment.
 
-### Annex A: Categorical Exclusions Catalog
+### Supporting Data A: Categorical Exclusions Inventory
 
-Agencies establish categorical exclusions (CEs) in their NEPA procedures, but the text of CEs, the conditions on their use, and the extraordinary circumstances that apply to them are usually published only in documents. The Categorical Exclusions Catalog standard defines how an agency publishes its CEs as structured data. A machine-readable CE file informs the CE Explorer application, which gathers agencies’ CE files so that users can search and compare CEs across agencies, and any other tool that ingests machine-readable CEs, such as screening tools, case management systems, and tools that help prepare CE documentation.
+Categorical exclusions (CEs) are administratively established by agencies or may be established by Congress. An agency may also adopt an already established CE. The Categorical Exclusions Inventory standard defines how an agency publishes its CEs as structured data. A machine-readable CE file informs CEQ’s CE Explorer application, which is CEQ’s publicly available record of all CEs, required by Section 109(b) of NEPA. The CE Explorer gathers agencies’ CE inventories so that users can search and compare CEs across agencies, and any other tool that ingests machine-readable CEs, such as screening tools, case management systems, and tools that help prepare CE documentation.
+
+Section 109 of NEPA, as amended by Section 1108 of BAAJA, requires each Federal agency to notify CEQ of all of its CEs, “specifying whether the categorical exclusion was administratively created, established by Congress, or adopted” from another agency, and to notify CEQ of each new CE. 42 U.S.C. § 4336c(a). CEQ must maintain “an accurate and publicly available record” of each CE. 42 U.S.C. § 4336c(b). The inventory records these three origins and the source of each CE, so that CEQ can keep its record accurate. The statute does not prescribe a file format. Hosting a machine-readable inventory file, and sending a separate notification when it changes, are how CEQ plans to implement these requirements. See CEQ’s CE inventory guidance for the notification deadlines and procedures. The CE Explorer is a record of CEs. The statutes, regulations, and agency procedures that establish each CE or list adopted CEs remain the authoritative legal sources. The inventory also supports the automated project screening and decision models described in Section 209(b)(2)(A)(ii)(II)-(III) of NEPA.
 
 The standard lets an agency:
 
 - Publish a versioned, complete inventory of its CEs.
 
-- Record CEs adopted from other agencies and trace each one to the originating CE.
+- Record CEs adopted from other agencies (including Congressionally established CEs) and trace each one to the originating CE.
 
-- Show where each CE comes from, as the agency reports it: the agency’s own procedures, a statute, or adoption from another agency.
+- Show where each CE comes from, as the agency reports it: administratively created by the agency, established by Congress, or adopted under Section 109(c) of NEPA.
 
 - Keep the core text of each CE separate from its presentation, conditions, and extraordinary circumstances.
 
 - Record the status, identifiers, and source references for each record.
 
-Each agency publishes its catalog as one file. The file names the agency, its legal reference, the release, and what the catalog covers. It lists the agency’s core exclusions, with their titles and grouping for readers, their conditions, and the extraordinary circumstances that apply to them, and it lists the CEs the agency has adopted and the CE each was adopted from. Each record can cite the document, and the part of the document, that supports it. Each CE file states the version of the CE file format it follows; version 1.3 of this standard uses CE file format version 1.3, which adds optional agency tags. Files in earlier CE file format versions remain valid. See the [Categorical Exclusions Catalog standard](../src/data-standards-annex/ce-schema/nepa_ce_catalog_standard.md) on GitHub for the full definition.
+Each agency publishes its inventory as one file. The file names the agency, its legal reference, the release date, and what the inventory covers. It lists the agency’s CEs, with their titles and grouping for readers, their conditions, and the extraordinary circumstances that apply to them, and it lists the CEs the agency has adopted and the agency and CE each was adopted from. Each record can cite the document, such as the CFR, procedure, or a statute, and the part of the document, that supports it. Each CE file states the version of the CE file format (the schema) it follows. Files in earlier CE file format versions remain valid. See the Categorical Exclusions Inventory standard on GitHub for the full definition.
 
 Guides:
 
-- [Guide to updating CE data files](../src/data-standards-annex/ce-schema/guides/ce-data-file-update-guide.md): how to add and change CEs, adoptions, conditions, and extraordinary circumstances in an agency’s data file, and how to check the file before publishing it.
+- [Guide to updating CE inventory data files](../src/data-standards-annex/ce-schema/guides/ce-data-file-update-guide.md): how to add and change CEs, CE adoptions, conditions, and extraordinary circumstances in an agency’s data file, and how to check the file before publishing it.
 
 - [Guide to hosting CE data files](../src/data-standards-annex/ce-schema/guides/ce-file-hosting-guide.md): how to host an agency’s data file so that CE Explorer can download it.
 
-### Annex B: GIS Screening Catalog
+Adding or modifying a CE within an agency’s CE inventory is separate from any other guidance or requirements for establishing, revising, or removing a CE or for fulfilling the statutory process for adopting a CE. Agencies should continue to follow CEQ and agency guidance to establish, revise, remove, or adopt CEs prior to making changes in the agency’s CE inventory.
 
-Many NEPA and permitting processes begin by screening a project’s location against geospatial data, for example to find whether a project is in or near a wetland, a floodplain, critical habitat, or an ozone nonattainment area. The GIS Screening Catalog standard takes a modular approach to this screening. A catalog is a container for a set of geospatial data used in simple, intersect-based screening, together with the context for each result: what it means, under agency policy, for a project to be in or near each area, and, optionally, template text for a document that the result triggers. Agencies, regions, field offices, and others can build general catalogs or custom catalogs for their programs, and screening tools can load one or several catalogs to link GIS data to that context.
+### Supporting Data B: GIS Screening Catalog
+
+Many environmental review and authorization processes begin by screening a project’s location against geospatial data, for example to find whether a project is in or near a wetland, a floodplain, critical habitat, or an ozone nonattainment area. The GIS Screening Catalog standard takes a modular approach to this screening. A catalog is a container for a set of geospatial data used in simple, intersect-based screening, together with the context for each result: what it means, under agency policy, for a project to be in or near each area, and, optionally, template text for a document that the result triggers. Agencies, regions, field offices, and others can build general catalogs or custom catalogs for their programs, and screening tools can load one or several catalogs to link GIS data to that context.
 
 The standard lets agencies:
 
@@ -676,15 +729,17 @@ The standard lets agencies:
 
 A catalog registry lists the catalogs that a tool can load, each with its own version and steward. A data layer can belong to more than one catalog, but each policy statement belongs to exactly one, so loading one catalog does not bring in another catalog’s policy assumptions. A missing dataset or failed query is never reported as a negative finding, and screening results do not replace expert review, field validation, or consultation. See the [GIS Screening Catalog standard](../src/data-standards-annex/geospatial-schema/nepa_gis_catalog_standard.md) on GitHub for the full definition.
 
+The GIS Screening Catalog supports the integrated geographic information system analysis tools described in Section 209(b)(2)(A)(ii)(V) of NEPA, which “incorporate geospatial data layers and models for each resource analyzed,” and the automated project screening and public screening criteria described in Section 209(b)(2)(A)(ii)(II)-(III). Under Section 209(b)(2)(A)(ii)(II), automated project screening “may not be used by the Chairman or a Federal agency to unlawfully restrict any activity on Federal land.” A screening result identifies matters for review. It does not by itself restrict an activity.
+
 Guides:
 
-- [Categorical exclusion language from screening results](../src/data-standards-annex/geospatial-schema/guides/ce-document-text/README.md): turning yes/no answers from a screening tool such as NEPAssist into the extraordinary circumstances section of a CE record.
+- [Categorical exclusion language from screening results](../src/data-standards-annex/geospatial-schema/guides/ce-document-text/README.md): turning yes/no answers from a screening tool such as NEPAssist into the extraordinary circumstances section of a CE record. This guide is an example of the catalog’s document text feature, not a separate standard.
 
 - [Polygon screening](../src/data-standards-annex/geospatial-schema/guides/polygon-screening/README.md): screening a drawn project footprint against map services, including buffers and failed queries, and filling in a screening report.
 
 ## Changelog
 
-This section summarizes the changes made to the NEPA and Permitting Data and Technology Standard in each published version.
+This section summarizes the changes made to the Environmental Review and Authorization Data Standards (before version 1.3, the NEPA and Permitting Data and Technology Standard) in each published version.
 
 ### Version 1.0 to 1.1:
 
@@ -723,6 +778,10 @@ Added SQL database files to toolkit in GitHub, but did not change any entities o
   - Document Files: Stores files related to the document in JSON format.
 
 ### Version 1.2 to 1.3 (Release Candidate):
+
+Version 1.3 is the version of the data standards that CEQ publishes under Section 209(b)(1) of NEPA, as amended by BAAJA, which directs CEQ to “develop, publish, and iteratively update” the data standards. 42 U.S.C. § 4347(b)(1)(A).
+
+Added statutory references: citations to Section 209 of NEPA, a table that maps the statutory categories of data to the entities, an explanation of the standardized taxonomy, and references to Section 109 of NEPA in the annex. These additions do not change any entity, property, or schema.
 
 **Added a new Identifiers property to all entities:**
 
@@ -776,6 +835,8 @@ Added SQL database files to toolkit in GitHub, but did not change any entities o
 
 All new properties are optional. Data that conforms to version 1.2 also conforms to version 1.3, except that Tier 1 case events must now use a milestone type and a milestone status (see below). Milestone types and statuses are lowercase and case-sensitive, so a version 1.2 Tier 1 event with a type such as `NOI` or a status such as `Completed` must be mapped to the taxonomy (`eis_noi_published`, `completed`). The sample data validator checks this; the JSON Schema and the database do not.
 
+Earlier versions remain available so that systems can read and migrate older records as a matter of technical compatibility. A system that implements only an earlier version does not implement the current data standards published under Section 209(b)(1) of NEPA.
+
 **Defined milestones as Tier 1 case events:**
 
 - Case Event entity: Tier 1 case events are milestones, so the standard covers milestones without a separate entity. The Tier, Event Type, Status, and Event Date properties now say how milestones use them.
@@ -798,9 +859,9 @@ All new properties are optional. Data that conforms to version 1.2 also conforms
 
 **Added new sections:**
 
-- Implementation Guide: worked examples of systems exchanging data using the standard.
+- Technical Resources: worked examples of systems exchanging data using the standard.
 
-- Annex: Data Standards for NEPA-Supporting Data, with standards for a Categorical Exclusions Catalog and a GIS Screening Catalog, and guides for each. The Categorical Exclusions Catalog uses CE file format 1.3, which adds optional agency tags; files in CE file formats 1.0 to 1.2 stay valid. It also describes how to record a CE whose basis, as the agency’s sources identify it, is a statute.
+- Data Standards for Supporting Data, with standards for a Categorical Exclusions Inventory and a GIS Screening Catalog, and guides for each. The Categorical Exclusions Inventory uses CE file format 1.3, which adds optional agency tags; files in CE file formats 1.0 to 1.2 stay valid. It also describes how to record a CE whose basis, as the agency’s sources identify it, is a statute.
 
 **Changed the toolkit on GitHub:**
 

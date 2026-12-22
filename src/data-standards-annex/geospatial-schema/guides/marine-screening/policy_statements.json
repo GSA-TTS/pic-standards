@@ -1,0 +1,454 @@
+[
+  {
+    "policy_id": "hardbottom-overlap",
+    "catalog_id": "example-marine-screening",
+    "data_layer_id": "hardbottom-habitat",
+    "policy_name": "Work on hardbottom habitat",
+    "jurisdiction": "Federal",
+    "organization": "Example Ocean Agency",
+    "reference": "Magnuson-Stevens Act, essential fish habitat, 50 CFR part 600 subpart K",
+    "narrative": "The project affects hardbottom habitat only where it overlaps on the map and vertically.",
+    "outcomes": [
+      {
+        "outcome_code": "overlaps",
+        "applies_when": "condition_matched",
+        "label": "Overlaps",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The project overlaps hardbottom habitat on the map and vertically.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the project overlaps {{metrics.feature_count}} mapped area(s), on the map and vertically."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Review effects on {{layer.data_name}} ({{policy.reference}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_overlap",
+        "applies_when": "condition_not_matched",
+        "label": "No overlap",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The project does not overlap hardbottom habitat both on the map and vertically.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the project and this resource do not overlap both on the map and vertically."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The query failed, or the vertical overlap is not known.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: not determined. {{result.message}}"
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Incomplete: some layers could not be screened",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "marine-screening",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "and": [
+          {
+            "==": [
+              {
+                "var": "metrics.intersects"
+              },
+              true
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "metrics.vertical_overlap"
+              },
+              true
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "policy_id": "pelagic-species-overlap",
+    "catalog_id": "example-marine-screening",
+    "data_layer_id": "pelagic-species-area",
+    "policy_name": "Work in a pelagic species area",
+    "jurisdiction": "Federal",
+    "organization": "Example Ocean Agency",
+    "reference": "ESA section 7; 50 CFR part 402",
+    "narrative": "The project affects the species area only where it overlaps on the map and vertically.",
+    "outcomes": [
+      {
+        "outcome_code": "overlaps",
+        "applies_when": "condition_matched",
+        "label": "Overlaps",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The project overlaps the species area on the map and vertically.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the project overlaps {{metrics.feature_count}} mapped area(s), on the map and vertically."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Review effects on {{layer.data_name}} ({{policy.reference}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_overlap",
+        "applies_when": "condition_not_matched",
+        "label": "No overlap",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The project does not overlap the species area both on the map and vertically.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the project and this resource do not overlap both on the map and vertically."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The query failed, or the vertical overlap is not known.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: not determined. {{result.message}}"
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Incomplete: some layers could not be screened",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "marine-screening",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "and": [
+          {
+            "==": [
+              {
+                "var": "metrics.intersects"
+              },
+              true
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "metrics.vertical_overlap"
+              },
+              true
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "policy_id": "deep-coral-overlap",
+    "catalog_id": "example-marine-screening",
+    "data_layer_id": "deep-coral-area",
+    "policy_name": "Work in a deep-sea coral area",
+    "jurisdiction": "Federal",
+    "organization": "Example Ocean Agency",
+    "reference": "Magnuson-Stevens Act, 16 U.S.C. 1853(b)(2)(B)",
+    "narrative": "The project affects deep-sea corals only where it overlaps on the map and vertically.",
+    "outcomes": [
+      {
+        "outcome_code": "overlaps",
+        "applies_when": "condition_matched",
+        "label": "Overlaps",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The project overlaps deep-sea corals on the map and vertically.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the project overlaps {{metrics.feature_count}} mapped area(s), on the map and vertically."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Review effects on {{layer.data_name}} ({{policy.reference}})."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_overlap",
+        "applies_when": "condition_not_matched",
+        "label": "No overlap",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The project does not overlap deep-sea corals both on the map and vertically.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: the project and this resource do not overlap both on the map and vertically."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The query failed, or the vertical overlap is not known.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: not determined. {{result.message}}"
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Incomplete: some layers could not be screened",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "marine-screening",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "and": [
+          {
+            "==": [
+              {
+                "var": "metrics.intersects"
+              },
+              true
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "metrics.vertical_overlap"
+              },
+              true
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "policy_id": "shallow-water-work",
+    "catalog_id": "example-marine-screening",
+    "data_layer_id": "bathymetry",
+    "policy_name": "Work in water shallower than 30 m",
+    "jurisdiction": "Federal",
+    "organization": "Example Ocean Agency",
+    "reference": "Example Ocean Agency shallow-water construction practice (illustrative)",
+    "narrative": "Any part of the project in water shallower than 30 m indicates a review of nearshore measures.",
+    "outcomes": [
+      {
+        "outcome_code": "shallow_water",
+        "applies_when": "condition_matched",
+        "label": "Shallow water",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "Part of the project is in water shallower than 30 m.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: water depth along the project is {{metrics.raster_sample.min}} to {{metrics.raster_sample.max}} {{metrics.raster_sample.units}}; part of it is shallower than 30 m."
+          },
+          {
+            "document": "screening_report",
+            "field": "follow_up",
+            "text": "Review nearshore construction measures."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Further review indicated",
+            "combine": "set",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "outcome_code": "no_shallow_water",
+        "applies_when": "condition_not_matched",
+        "label": "No shallow water",
+        "classification": "informational",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "All of the project is in water 30 m or deeper.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: water depth along the project is {{metrics.raster_sample.min}} to {{metrics.raster_sample.max}} {{metrics.raster_sample.units}}; none of it is shallower than 30 m."
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "No mapped resources found",
+            "combine": "set",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "outcome_code": "depth_not_determined",
+        "applies_when": "evaluation_indeterminate",
+        "label": "Not determined",
+        "classification": "screening_flag",
+        "basis_type": "screening_practice",
+        "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+        "narrative": "The depth could not be sampled.",
+        "actions": [],
+        "document_text": [
+          {
+            "document": "screening_report",
+            "field": "findings",
+            "text": "{{layer.data_name}}: not determined. {{result.message}}"
+          },
+          {
+            "document": "screening_report",
+            "field": "overall",
+            "text": "Incomplete: some layers could not be screened",
+            "combine": "set",
+            "priority": 1
+          }
+        ]
+      }
+    ],
+    "process_model": "marine-screening",
+    "condition": {
+      "trigger_type": "compound",
+      "intersect_required": false,
+      "buffer_distance_m": null,
+      "predicate_required": true,
+      "predicate": {
+        "<": [
+          {
+            "var": "metrics.raster_sample.min"
+          },
+          30
+        ]
+      }
+    }
+  }
+]

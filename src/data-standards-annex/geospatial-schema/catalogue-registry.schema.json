@@ -192,6 +192,14 @@
       "items": {
         "$ref": "https://example.org/schemas/policy-statement.schema.json"
       }
+    },
+    "screening_services": {
+      "type": "array",
+      "default": [],
+      "description": "Screening services that several layers share. A layer points to one from a screening endpoint's service_id.",
+      "items": {
+        "$ref": "https://example.org/schemas/screening-service.schema.json"
+      }
     }
   }
 }

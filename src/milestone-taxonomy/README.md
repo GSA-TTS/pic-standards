@@ -1,6 +1,6 @@
 # Milestone taxonomy
 
-Version 1.0.0, release candidate. For version 1.3 of the NEPA and Permitting Data and Technology Standard.
+Version 1.0.0, release candidate. For version 1.3 of the Environmental Review and Authorization Data Standards.
 
 Milestones are **Tier 1 case events** (Entity 6: Case Events). This folder holds the standard list of milestone types that Tier 1 events use as their Event Type, and a crosswalk from the Federal Permitting Dashboard's milestone types.
 

@@ -1,0 +1,40 @@
+[
+  {
+    "service_id": "example-species-inventory",
+    "name": "Example Species Inventory",
+    "description": "An illustrative wrapper in front of a federal species inventory. It lists listed species, critical habitat and migratory birds for a project area.",
+    "url": "https://species-inventory.example.gov/screen",
+    "auth": "api_key",
+    "auth_details": {
+      "scheme": "api_key",
+      "location": "header",
+      "name": "X-API-Key",
+      "registration_url": "https://species-inventory.example.gov/request-access",
+      "credential_ref": "example-species-inventory"
+    },
+    "implements": "inventory-screening/1.3",
+    "request_schema_ref": "inventory-request.schema.json",
+    "response_schema_ref": "inventory-response.schema.json",
+    "notes": null
+  },
+  {
+    "service_id": "example-heritage-inventory",
+    "name": "Example Heritage Inventory",
+    "description": "An illustrative wrapper in front of a natural heritage network. It lists tracked species and natural communities with their conservation ranks.",
+    "url": "https://heritage-inventory.example.org/screen",
+    "auth": "oauth2",
+    "auth_details": {
+      "scheme": "oauth2_client_credentials",
+      "token_url": "https://heritage-inventory.example.org/oauth/token",
+      "scopes": [
+        "screen"
+      ],
+      "contact": "data-requests@heritage-inventory.example.org",
+      "credential_ref": "example-heritage-inventory"
+    },
+    "implements": "inventory-screening/1.3",
+    "request_schema_ref": "inventory-request.schema.json",
+    "response_schema_ref": "inventory-response.schema.json",
+    "notes": null
+  }
+]

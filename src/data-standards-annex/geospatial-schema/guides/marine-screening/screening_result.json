@@ -1,0 +1,354 @@
+{
+  "project_id": "example-export-cable",
+  "run_id": "marine-2026-10-06",
+  "run_at": "2026-10-06T14:00:00Z",
+  "catalogue_versions": {
+    "example-marine-screening": "example-marine-screening-v1"
+  },
+  "footprint": {
+    "type": "Feature",
+    "crs": "EPSG:4326",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -70.62,
+            41.02
+          ],
+          [
+            -70.48,
+            41.02
+          ],
+          [
+            -70.48,
+            41.03
+          ],
+          [
+            -70.62,
+            41.03
+          ],
+          [
+            -70.62,
+            41.02
+          ]
+        ]
+      ]
+    },
+    "vertical_extent": {
+      "zones": [
+        "seafloor",
+        "subseafloor"
+      ],
+      "min": 18,
+      "max": 44,
+      "vertical_datum": "MLLW",
+      "units": "m",
+      "positive": "down",
+      "notes": "A cable buried up to 2 m below the seafloor, in water 18 to 42 m deep."
+    },
+    "properties": {
+      "name": "Example export cable corridor"
+    }
+  },
+  "layers": [
+    {
+      "catalogue_entry_id": "hardbottom-habitat",
+      "data_layer_id": "hardbottom-habitat",
+      "catalogue_ids": [
+        "example-marine-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "warning",
+      "message": "2 feature(s) intersect the footprint, and the project is on the seafloor",
+      "metrics": {
+        "intersects": true,
+        "feature_count": 2,
+        "vertical_overlap": true,
+        "intersect_area_m2": null,
+        "intersect_length_m": null,
+        "min_distance_m": null,
+        "attributes_sample": null,
+        "raster_sample": null,
+        "proximity": null
+      }
+    },
+    {
+      "catalogue_entry_id": "pelagic-species-area",
+      "data_layer_id": "pelagic-species-area",
+      "catalogue_ids": [
+        "example-marine-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "ok",
+      "message": "1 feature intersects the footprint on the map, but the project is not in the surface or water column zones",
+      "metrics": {
+        "intersects": true,
+        "feature_count": 1,
+        "vertical_overlap": false,
+        "intersect_area_m2": null,
+        "intersect_length_m": null,
+        "min_distance_m": null,
+        "attributes_sample": null,
+        "raster_sample": null,
+        "proximity": null
+      }
+    },
+    {
+      "catalogue_entry_id": "deep-coral-area",
+      "data_layer_id": "deep-coral-area",
+      "catalogue_ids": [
+        "example-marine-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "warning",
+      "message": "1 feature intersects the footprint. The layer has no vertical extent, so vertical overlap is not known",
+      "metrics": {
+        "intersects": true,
+        "feature_count": 1,
+        "vertical_overlap": null,
+        "intersect_area_m2": null,
+        "intersect_length_m": null,
+        "min_distance_m": null,
+        "attributes_sample": null,
+        "raster_sample": null,
+        "proximity": null
+      }
+    },
+    {
+      "catalogue_entry_id": "bathymetry",
+      "data_layer_id": "bathymetry",
+      "catalogue_ids": [
+        "example-marine-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "warning",
+      "message": "Depth within the footprint is 18 to 42 m",
+      "metrics": {
+        "intersects": true,
+        "feature_count": 0,
+        "intersect_area_m2": null,
+        "intersect_length_m": null,
+        "min_distance_m": null,
+        "attributes_sample": null,
+        "raster_sample": {
+          "min": 18,
+          "max": 42,
+          "units": "m"
+        },
+        "proximity": null
+      }
+    }
+  ],
+  "policy_evaluations": [
+    {
+      "policy_id": "hardbottom-overlap",
+      "catalog_id": "example-marine-screening",
+      "data_layer_id": "hardbottom-habitat",
+      "evaluation_state": "completed",
+      "condition_matched": true,
+      "outcomes": [
+        {
+          "outcome_code": "overlaps",
+          "applies_when": "condition_matched",
+          "label": "Overlaps",
+          "classification": "screening_flag",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "The project overlaps hardbottom habitat on the map and vertically.",
+          "actions": [],
+          "document_text": [
+            {
+              "document": "screening_report",
+              "field": "findings",
+              "text": "{{layer.data_name}}: the project overlaps {{metrics.feature_count}} mapped area(s), on the map and vertically."
+            },
+            {
+              "document": "screening_report",
+              "field": "follow_up",
+              "text": "Review effects on {{layer.data_name}} ({{policy.reference}})."
+            },
+            {
+              "document": "screening_report",
+              "field": "overall",
+              "text": "Further review indicated",
+              "combine": "set",
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "message": "The cable crosses hardbottom habitat on the seafloor.",
+      "references": [
+        "Magnuson-Stevens Act, essential fish habitat, 50 CFR part 600 subpart K"
+      ]
+    },
+    {
+      "policy_id": "pelagic-species-overlap",
+      "catalog_id": "example-marine-screening",
+      "data_layer_id": "pelagic-species-area",
+      "evaluation_state": "completed",
+      "condition_matched": false,
+      "outcomes": [
+        {
+          "outcome_code": "no_overlap",
+          "applies_when": "condition_not_matched",
+          "label": "No overlap",
+          "classification": "informational",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "The project does not overlap the species area both on the map and vertically.",
+          "actions": [],
+          "document_text": [
+            {
+              "document": "screening_report",
+              "field": "findings",
+              "text": "{{layer.data_name}}: the project and this resource do not overlap both on the map and vertically."
+            },
+            {
+              "document": "screening_report",
+              "field": "overall",
+              "text": "No mapped resources found",
+              "combine": "set",
+              "priority": 0
+            }
+          ]
+        }
+      ],
+      "message": "The corridor crosses the species area on the map, but the cable is on and below the seafloor.",
+      "references": [
+        "ESA section 7; 50 CFR part 402"
+      ]
+    },
+    {
+      "policy_id": "deep-coral-overlap",
+      "catalog_id": "example-marine-screening",
+      "data_layer_id": "deep-coral-area",
+      "evaluation_state": "indeterminate",
+      "condition_matched": null,
+      "outcomes": [
+        {
+          "outcome_code": "not_determined",
+          "applies_when": "evaluation_indeterminate",
+          "label": "Not determined",
+          "classification": "screening_flag",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "The query failed, or the vertical overlap is not known.",
+          "actions": [],
+          "document_text": [
+            {
+              "document": "screening_report",
+              "field": "findings",
+              "text": "{{layer.data_name}}: not determined. {{result.message}}"
+            },
+            {
+              "document": "screening_report",
+              "field": "overall",
+              "text": "Incomplete: some layers could not be screened",
+              "combine": "set",
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "message": "The layer has no vertical extent, so vertical overlap is not known.",
+      "references": [
+        "Magnuson-Stevens Act, 16 U.S.C. 1853(b)(2)(B)"
+      ]
+    },
+    {
+      "policy_id": "shallow-water-work",
+      "catalog_id": "example-marine-screening",
+      "data_layer_id": "bathymetry",
+      "evaluation_state": "completed",
+      "condition_matched": true,
+      "outcomes": [
+        {
+          "outcome_code": "shallow_water",
+          "applies_when": "condition_matched",
+          "label": "Shallow water",
+          "classification": "screening_flag",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "Part of the project is in water shallower than 30 m.",
+          "actions": [],
+          "document_text": [
+            {
+              "document": "screening_report",
+              "field": "findings",
+              "text": "{{layer.data_name}}: water depth along the project is {{metrics.raster_sample.min}} to {{metrics.raster_sample.max}} {{metrics.raster_sample.units}}; part of it is shallower than 30 m."
+            },
+            {
+              "document": "screening_report",
+              "field": "follow_up",
+              "text": "Review nearshore construction measures."
+            },
+            {
+              "document": "screening_report",
+              "field": "overall",
+              "text": "Further review indicated",
+              "combine": "set",
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "message": "The shallowest depth within the footprint is 18 m.",
+      "references": [
+        "Example Ocean Agency shallow-water construction practice (illustrative)"
+      ]
+    }
+  ],
+  "document_fields": [
+    {
+      "document": "screening_report",
+      "field": "findings",
+      "value": "Hardbottom habitat: the project overlaps 2 mapped area(s), on the map and vertically.\nPelagic species area: the project and this resource do not overlap both on the map and vertically.\nDeep-sea coral area: not determined. 1 feature intersects the footprint. The layer has no vertical extent, so vertical overlap is not known\nBathymetry: water depth along the project is 18 to 42 m; part of it is shallower than 30 m.",
+      "sources": [
+        {
+          "policy_id": "hardbottom-overlap",
+          "outcome_code": "overlaps"
+        },
+        {
+          "policy_id": "pelagic-species-overlap",
+          "outcome_code": "no_overlap"
+        },
+        {
+          "policy_id": "deep-coral-overlap",
+          "outcome_code": "not_determined"
+        },
+        {
+          "policy_id": "shallow-water-work",
+          "outcome_code": "shallow_water"
+        }
+      ]
+    },
+    {
+      "document": "screening_report",
+      "field": "follow_up",
+      "value": "Review effects on Hardbottom habitat (Magnuson-Stevens Act, essential fish habitat, 50 CFR part 600 subpart K).\nReview nearshore construction measures.",
+      "sources": [
+        {
+          "policy_id": "hardbottom-overlap",
+          "outcome_code": "overlaps"
+        },
+        {
+          "policy_id": "shallow-water-work",
+          "outcome_code": "shallow_water"
+        }
+      ]
+    },
+    {
+      "document": "screening_report",
+      "field": "overall",
+      "value": "Further review indicated",
+      "sources": [
+        {
+          "policy_id": "hardbottom-overlap",
+          "outcome_code": "overlaps"
+        }
+      ]
+    }
+  ]
+}

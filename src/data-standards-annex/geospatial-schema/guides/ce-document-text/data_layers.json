@@ -12,15 +12,14 @@
     "layer_system": "NEPAssist",
     "geometry_type": "polygon",
     "spatial_reference": "EPSG:4326",
-    "screening_notes": "Answered by the NEPAssist question for this layer, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "screening_notes": "Answered by the shared NEPAssist service, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "screening_mode": "answers",
     "access_endpoints": [],
     "screening_endpoints": [
       {
         "type": "custom",
-        "url": "https://nepassisttool.epa.gov/nepassist/nepaRESTbroker.aspx",
-        "request_schema_ref": null,
-        "response_schema_ref": null,
-        "notes": "NEPAssist question for layer NRHP"
+        "service_id": "nepassist",
+        "response_key": "NRHP"
       }
     ],
     "keywords": [
@@ -42,15 +41,14 @@
     "layer_system": "NEPAssist",
     "geometry_type": "polygon",
     "spatial_reference": "EPSG:4326",
-    "screening_notes": "Answered by the NEPAssist question for this layer, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "screening_notes": "Answered by the shared NEPAssist service, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "screening_mode": "answers",
     "access_endpoints": [],
     "screening_endpoints": [
       {
         "type": "custom",
-        "url": "https://nepassisttool.epa.gov/nepassist/nepaRESTbroker.aspx",
-        "request_schema_ref": null,
-        "response_schema_ref": null,
-        "notes": "NEPAssist question for layer ESADesignatedCriticalHabitatAreasPOLY"
+        "service_id": "nepassist",
+        "response_key": "ESADesignatedCriticalHabitatAreasPOLY"
       }
     ],
     "keywords": [
@@ -72,15 +70,14 @@
     "layer_system": "NEPAssist",
     "geometry_type": "polygon",
     "spatial_reference": "EPSG:4326",
-    "screening_notes": "Answered by the NEPAssist question for this layer, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "screening_notes": "Answered by the shared NEPAssist service, within 0.1 miles (160.9 m) of the project area. NEPAssist computes some layers only on demand.",
+    "screening_mode": "answers",
     "access_endpoints": [],
     "screening_endpoints": [
       {
         "type": "custom",
-        "url": "https://nepassisttool.epa.gov/nepassist/nepaRESTbroker.aspx",
-        "request_schema_ref": null,
-        "response_schema_ref": null,
-        "notes": "NEPAssist question for layer NWIWetlands"
+        "service_id": "nepassist",
+        "response_key": "NWIWetlands"
       }
     ],
     "keywords": [

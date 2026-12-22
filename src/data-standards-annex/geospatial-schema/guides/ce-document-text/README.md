@@ -17,6 +17,8 @@ This is the catalogue's layer and policy model applied to a document:
 
 - **Each NEPAssist question is a data layer.** It describes what is screened
   and where the answer comes from.
+- **NEPAssist is one shared screening service.** Every layer points to it, so
+  a client calls it once for all of them.
 - **Each layer has a policy statement.** Its outcomes say what a yes, a no or
   a missing answer means.
 - **Each outcome carries `document_text`.** That is the language it puts into
@@ -27,12 +29,14 @@ This is the catalogue's layer and policy model applied to a document:
 | File | What it is |
 |---|---|
 | [`nepassist-response.json`](nepassist-response.json) | A NEPAssist response, trimmed to three questions |
+| [`screening_services.json`](screening_services.json) | NEPAssist as a shared screening service |
 | [`data_layers.json`](data_layers.json) | One data layer per NEPAssist question |
 | [`policy_statements.json`](policy_statements.json) | One policy per layer, with outcomes and CE record language |
 | [`screening_result.json`](screening_result.json) | The NEPAssist answers as a screening result, with the filled CE record fields |
 
 `npm run validate:annex` checks every file against the schemas. It also checks
-that the result's `document_fields` are exactly what its outcomes produce.
+that the result's `document_fields` are exactly what its outcomes produce, and
+that each layer's service and each result's service call exist.
 
 ## 1. Describe each NEPAssist question as a data layer
 
@@ -43,13 +47,33 @@ NEPAssist returns one entry per question:
   "questionText": "Within 0.1 miles of a historic property on the National Register of Historic Places?" }
 ```
 
-Each question you want to use becomes a data layer:
+First describe NEPAssist once, as a shared screening service
+([section 3.1.1 of the standard](../../nepa_gis_catalog_standard.md#311-shared-screening-services)):
+
+```json
+{ "service_id": "nepassist", "name": "NEPAssist",
+  "url": "https://nepassisttool.epa.gov/nepassist/nepaRESTbroker.aspx", "auth": "public",
+  "answer_values": { "yes": ["yes"], "no": ["no"], "not_computed": ["ondemand"] },
+  "distance_m": 160.9 }
+```
+
+- `answer_values` says which of the service's answers mean yes, no and not
+  computed;
+- `distance_m` is the distance NEPAssist uses: 0.1 miles, or 160.9 m. The
+  policies can't change it, so they leave `buffer_distance_m` null.
+
+Then each question you want to use becomes a data layer:
 
 - `data_layer_name` is NEPAssist's `layerName`;
 - `description` is the question;
 - `layer_system` is `NEPAssist`;
-- a `screening_endpoints` entry of type `custom` points at the NEPAssist
-  service.
+- `screening_mode` is `answers`;
+- a `screening_endpoints` entry names the service and the key of this
+  layer's answer:
+
+```json
+{ "type": "custom", "service_id": "nepassist", "response_key": "NRHP" }
+```
 
 | Data layer | `layerName` | Resource area |
 |---|---|---|
@@ -125,7 +149,12 @@ For each question that has a data layer:
 | `yes` | `warning` | `{"answer": {"value": "yes", ...}}` | `completed`, `condition_matched: true` |
 | `no` | `ok` | `{"answer": {"value": "no", ...}}` | `completed`, `condition_matched: false` |
 | `ondemand` | `skipped` | `null` | `indeterminate` |
+| no entry for the layer's `response_key` | `skipped` | `null` | `indeterminate` |
 | request failed | `error` | `null` | `indeterminate` |
+
+The result records the one call to NEPAssist in `service_calls`, and each
+layer result names it in `service_call_id`. If the call had failed, all three
+layers would be `error`, and the result would show why.
 
 `metrics.answer` keeps the question, the search distance in meters
 (0.1 miles is 160.9 m) and the source, such as `nepassist:NRHP`. An on-demand

@@ -1,5 +1,5 @@
 /**
- * Compile the Data Standards Annex schemas and validate their example records.
+ * Compile the supporting data standards' schemas and validate their example records.
  */
 const fs = require('fs');
 const path = require('path');
@@ -286,7 +286,11 @@ function validateGeospatialExamples(ajv) {
   const schemaNames = [
     'common-jsonlogic.schema.json',
     'resource-area.schema.json',
+    'vertical-extent.schema.json',
     'data-layer.schema.json',
+    'screening-service.schema.json',
+    'inventory-request.schema.json',
+    'inventory-response.schema.json',
     'policy-outcome.schema.json',
     'policy-statement.schema.json',
     'screening-result.schema.json',
@@ -305,15 +309,22 @@ function validateGeospatialExamples(ajv) {
     'data_layers.json': 'data-layer.schema.json',
     'policy_statements.json': 'policy-statement.schema.json',
     'screening_result.json': 'screening-result.schema.json',
-    'catalogue_registry.json': 'catalogue-registry.schema.json'
+    'catalogue_registry.json': 'catalogue-registry.schema.json',
+    'screening_services.json': 'screening-service.schema.json'
   };
 
   for (const [exampleName, schemaName] of Object.entries(examples)) {
     const validator = ajv.getSchema(schemas.get(schemaName).$id);
-    validateRecords(validator, path.join(geoDir, 'example-data', exampleName));
+    const filePath = path.join(geoDir, 'example-data', exampleName);
+    // The example catalogue has no shared screening services.
+    if (exampleName === 'screening_services.json' && !fs.existsSync(filePath)) continue;
+    validateRecords(validator, filePath);
   }
   validateDocumentText(path.join(geoDir, 'example-data'));
   validateRegistryOrder(path.join(geoDir, 'example-data'));
+  validateScreeningModes(path.join(geoDir, 'example-data'));
+  validateScreeningServices(path.join(geoDir, 'example-data'));
+  validateVerticalOverlap(path.join(geoDir, 'example-data'));
 
   // Each guide has its own catalogue excerpt and screening result.
   const guidesDir = path.join(geoDir, 'guides');
@@ -326,7 +337,303 @@ function validateGeospatialExamples(ajv) {
     }
     validateDocumentText(exampleDir);
     validateRegistryOrder(exampleDir);
+    validateScreeningModes(exampleDir);
+    validateScreeningServices(exampleDir);
+    validateInventoryExamples(ajv, schemas, exampleDir);
+    validateVerticalOverlap(exampleDir);
   }
+  validateServiceSchemaRules(ajv, schemas);
+}
+
+/**
+ * Whether two vertical extents overlap (section 3.1.3 of the standard).
+ * Null when either is missing, or when both give a range but in a different
+ * datum, units or direction: this reference does not convert between them.
+ */
+function verticalOverlap(project, layer) {
+  if (!project || !layer) return null;
+  if (!project.zones.some(zone => layer.zones.includes(zone))) return false;
+  const ranged = extent => extent.min !== undefined && extent.max !== undefined;
+  if (!ranged(project) || !ranged(layer)) return true;
+  const comparable = ['vertical_datum', 'units', 'positive'].every(key => project[key] === layer[key]);
+  if (!comparable) return null;
+  return project.min <= layer.max && layer.min <= project.max;
+}
+
+/**
+ * A result's vertical_overlap must be what the footprint's and the layer's
+ * vertical extents give, and a policy that reads a null vertical_overlap
+ * must be indeterminate.
+ */
+function verticalOverlapErrors({ policies, layers, result }) {
+  const errors = [];
+  const layerById = new Map(layers.map(layer => [layer.data_layer_id, layer]));
+  const overlaps = new Map();
+  for (const layerResult of result.layers || []) {
+    const metrics = layerResult.metrics;
+    if (!metrics || metrics.vertical_overlap === undefined) continue;
+    const layer = layerById.get(layerResult.data_layer_id) || {};
+    const expected = verticalOverlap(result.footprint.vertical_extent, layer.vertical_extent);
+    overlaps.set(layerResult.data_layer_id, metrics.vertical_overlap);
+    if (metrics.vertical_overlap !== expected) {
+      errors.push(`${layerResult.data_layer_id}: vertical_overlap should be ${expected}`);
+    }
+  }
+  const policyById = new Map(policies.map(policy => [policy.policy_id, policy]));
+  for (const evaluation of result.policy_evaluations || []) {
+    const policy = policyById.get(evaluation.policy_id);
+    const reads = policy && JSON.stringify(policy.condition.predicate || null).includes('"metrics.vertical_overlap"');
+    const overlap = overlaps.get(evaluation.data_layer_id);
+    if (reads && (overlap === null || overlap === undefined) && evaluation.evaluation_state === 'completed') {
+      errors.push(`${evaluation.policy_id}: reads a vertical_overlap that is not known, so it must be indeterminate`);
+    }
+  }
+  return errors;
+}
+
+function validateVerticalOverlap(exampleDir) {
+  const resultPath = path.join(exampleDir, 'screening_result.json');
+  const layersPath = path.join(exampleDir, 'data_layers.json');
+  if (!fs.existsSync(resultPath) || !fs.existsSync(layersPath)) return;
+  const errors = verticalOverlapErrors({
+    policies: readJson(path.join(exampleDir, 'policy_statements.json')),
+    layers: readJson(layersPath),
+    result: readJson(resultPath)
+  });
+  if (errors.length) throw new Error(`${path.relative(annexDir, resultPath)}: ${errors.join('; ')}`);
+}
+
+/**
+ * What an item missing from an inventory's findings means for the given
+ * resource types: 'no' only when the completeness says so for every one of
+ * them. An entry in by_resource_type governs for its type; any other type
+ * takes the whole response's value. With no types given, the whole response
+ * and every listed type must say no. Missing completeness is unknown.
+ */
+function absenceMeans(completeness, resourceTypes) {
+  if (!completeness) return 'unknown';
+  const byType = new Map((completeness.by_resource_type || []).map(entry => [entry.resource_type, entry.absence_means]));
+  const values =
+    resourceTypes && resourceTypes.length
+      ? resourceTypes.map(type => byType.get(type) || completeness.absence_means)
+      : [completeness.absence_means, ...byType.values()];
+  return values.every(value => value === 'no') ? 'no' : 'unknown';
+}
+
+/** An inventory response must say unknown for each resource type one of its errors affects. */
+function inventoryResponseErrors(response) {
+  const errors = [];
+  for (const error of response.errors || []) {
+    const types = error.resource_types && error.resource_types.length ? error.resource_types : [undefined];
+    for (const type of types) {
+      if (absenceMeans(response.completeness, type ? [type] : []) === 'no') {
+        errors.push(`an error affects ${type || 'the response'}, so its absence_means must be unknown`);
+      }
+    }
+  }
+  return errors;
+}
+
+/**
+ * For layers in findings mode: a policy evaluation may be a completed
+ * non-match only when the result says an absent item means no for the
+ * resource types the policy tests.
+ */
+function findingsEvaluationErrors({ policies, layers, result }) {
+  const findingsLayers = new Set(
+    layers.filter(layer => layer.screening_mode === 'findings').map(layer => layer.data_layer_id)
+  );
+  const policyById = new Map(policies.map(policy => [policy.policy_id, policy]));
+  const metrics = new Map((result.layers || []).map(layer => [layer.data_layer_id, layer.metrics]));
+  const errors = [];
+  for (const evaluation of result.policy_evaluations || []) {
+    if (!findingsLayers.has(evaluation.data_layer_id)) continue;
+    if (evaluation.evaluation_state !== 'completed' || evaluation.condition_matched !== false) continue;
+    const policy = policyById.get(evaluation.policy_id);
+    const types = policy && policy.condition.finding_resource_types;
+    const layerMetrics = metrics.get(evaluation.data_layer_id);
+    if (absenceMeans(layerMetrics && layerMetrics.completeness, types) !== 'no') {
+      errors.push(
+        `${evaluation.policy_id}: a non-match must be indeterminate, because the findings do not say an absent item means no`
+      );
+    }
+  }
+  return errors;
+}
+
+function validateInventoryExamples(ajv, schemas, exampleDir) {
+  const label = path.relative(annexDir, exampleDir);
+  const requestValidator = ajv.getSchema(schemas.get('inventory-request.schema.json').$id);
+  const responseValidator = ajv.getSchema(schemas.get('inventory-response.schema.json').$id);
+  for (const name of fs.readdirSync(exampleDir)) {
+    const filePath = path.join(exampleDir, name);
+    if (/^inventory-request.*\.json$/.test(name)) validateRecords(requestValidator, filePath);
+    if (/^inventory-response.*\.json$/.test(name)) {
+      validateRecords(responseValidator, filePath);
+      const errors = inventoryResponseErrors(readJson(filePath));
+      if (errors.length) throw new Error(`${label}/${name}: ${errors.join('; ')}`);
+    }
+  }
+
+  const resultPath = path.join(exampleDir, 'screening_result.json');
+  const layersPath = path.join(exampleDir, 'data_layers.json');
+  if (!fs.existsSync(resultPath) || !fs.existsSync(layersPath)) return;
+  const errors = findingsEvaluationErrors({
+    policies: readJson(path.join(exampleDir, 'policy_statements.json')),
+    layers: readJson(layersPath),
+    result: readJson(resultPath)
+  });
+  if (errors.length) throw new Error(`${label}/screening_result.json: ${errors.join('; ')}`);
+}
+
+// Schema rules the examples do not exercise on their own.
+function validateServiceSchemaRules(ajv, schemas) {
+  const registryValidator = ajv.getSchema(schemas.get('catalogue-registry.schema.json').$id);
+  const serviceValidator = ajv.getSchema(schemas.get('screening-service.schema.json').$id);
+  const layerValidator = ajv.getSchema(schemas.get('data-layer.schema.json').$id);
+  const registry = readJson(path.join(geoDir, 'example-data', 'catalogue_registry.json'));
+  const services = readJson(path.join(geoDir, 'guides', 'ce-document-text', 'screening_services.json'));
+  const layer = readJson(path.join(geoDir, 'guides', 'ce-document-text', 'data_layers.json'))[0];
+  const withEndpoint = endpoint => ({ ...layer, screening_endpoints: [endpoint] });
+  const keyed = { scheme: 'api_key', location: 'header', name: 'X-API-Key', credential_ref: 'example' };
+
+  expectValid(registryValidator, { ...registry, screening_services: services }, 'Registry with screening services');
+  expectValid(
+    serviceValidator,
+    { ...services[0], auth: 'api_key', auth_details: keyed },
+    'Service with API key details'
+  );
+  expectInvalid(
+    serviceValidator,
+    { ...services[0], auth: 'api_key', auth_details: { scheme: 'api_key' } },
+    'API key details without a location and name'
+  );
+  expectInvalid(
+    serviceValidator,
+    { ...services[0], auth: 'oauth2', auth_details: { scheme: 'oauth2_client_credentials' } },
+    'OAuth details without a token URL'
+  );
+  expectInvalid(
+    serviceValidator,
+    { ...services[0], auth_details: { ...keyed, api_key: 'not-allowed' } },
+    'Authentication details holding a key'
+  );
+  expectValid(
+    layerValidator,
+    withEndpoint({ type: 'custom', url: 'https://example.gov/screen', auth: 'api_key', auth_details: keyed }),
+    'Screening endpoint with its own URL and authentication'
+  );
+  expectInvalid(layerValidator, withEndpoint({ type: 'custom' }), 'Screening endpoint with no URL or service');
+}
+
+/**
+ * Return the cross-record errors for shared screening services: the service a
+ * layer names must exist, two layers on one service need different response
+ * keys, and a result's service calls must agree with its layer results.
+ * services is null when the example has no list to check against.
+ */
+function screeningServiceErrors({ services, layers, result }) {
+  const errors = [];
+  const serviceIds = new Set();
+  for (const service of services || []) {
+    if (serviceIds.has(service.service_id)) errors.push(`duplicate service_id "${service.service_id}"`);
+    serviceIds.add(service.service_id);
+  }
+
+  const keys = new Set();
+  const layerServices = new Map();
+  for (const layer of layers) {
+    const named = new Set();
+    for (const endpoint of layer.screening_endpoints || []) {
+      if (endpoint.service_id === undefined) continue;
+      named.add(endpoint.service_id);
+      if (services && !serviceIds.has(endpoint.service_id)) {
+        errors.push(`${layer.data_layer_id}: no screening service "${endpoint.service_id}"`);
+      }
+      if (endpoint.response_key === undefined) continue;
+      const key = JSON.stringify([endpoint.service_id, endpoint.response_key]);
+      if (keys.has(key)) {
+        errors.push(`${layer.data_layer_id}: response_key "${endpoint.response_key}" is used twice on ${endpoint.service_id}`);
+      }
+      keys.add(key);
+    }
+    layerServices.set(layer.data_layer_id, named);
+  }
+
+  const calls = new Map();
+  for (const call of (result && result.service_calls) || []) {
+    if (calls.has(call.call_id)) errors.push(`duplicate call_id "${call.call_id}"`);
+    calls.set(call.call_id, call);
+    if (services && !serviceIds.has(call.service_id)) {
+      errors.push(`service call ${call.call_id}: no screening service "${call.service_id}"`);
+    }
+  }
+  for (const layerResult of (result && result.layers) || []) {
+    const callId = layerResult.service_call_id;
+    if (callId === undefined || callId === null) continue;
+    const call = calls.get(callId);
+    const id = layerResult.data_layer_id || layerResult.catalogue_entry_id;
+    if (!call) {
+      errors.push(`${id}: no service call "${callId}"`);
+      continue;
+    }
+    const named = layerServices.get(layerResult.data_layer_id);
+    if (named && !named.has(call.service_id)) {
+      errors.push(`${id}: service call ${callId} is for ${call.service_id}, which the layer does not name`);
+    }
+    if (call.status === 'error' && layerResult.status !== 'error') {
+      errors.push(`${id}: service call ${callId} failed, so the layer status must be error`);
+    }
+  }
+  return errors;
+}
+
+function validateScreeningServices(exampleDir) {
+  const layersPath = path.join(exampleDir, 'data_layers.json');
+  if (!fs.existsSync(layersPath)) return;
+  const optional = name => {
+    const filePath = path.join(exampleDir, name);
+    return fs.existsSync(filePath) ? readJson(filePath) : null;
+  };
+  const registry = optional('catalogue_registry.json');
+  const services = optional('screening_services.json') || (registry && registry.screening_services) || null;
+  const errors = screeningServiceErrors({
+    services,
+    layers: readJson(layersPath),
+    result: optional('screening_result.json')
+  });
+  if (errors.length) throw new Error(`${path.relative(annexDir, exampleDir)}: ${errors.join('; ')}`);
+}
+
+// The evidence each screening mode records in a layer's metrics (section 2.1
+// of the standard).
+const MODE_EVIDENCE = { features: 'intersects', answers: 'answer', findings: 'findings' };
+
+/**
+ * Return where a screening result's metrics do not match the screening mode
+ * of the layer they are for. A layer without a mode may record either the
+ * features or the answers shape, as before the field existed.
+ */
+function screeningModeErrors(layers, result) {
+  const modes = new Map(layers.map(layer => [layer.data_layer_id, layer.screening_mode]));
+  const errors = [];
+  for (const layerResult of result.layers || []) {
+    const mode = modes.get(layerResult.data_layer_id);
+    const evidence = MODE_EVIDENCE[mode];
+    if (!layerResult.metrics || !evidence) continue;
+    if (layerResult.metrics[evidence] === undefined) {
+      errors.push(`${layerResult.data_layer_id}: screening_mode ${mode} needs metrics.${evidence}`);
+    }
+  }
+  return errors;
+}
+
+function validateScreeningModes(exampleDir) {
+  const layersPath = path.join(exampleDir, 'data_layers.json');
+  const resultPath = path.join(exampleDir, 'screening_result.json');
+  if (!fs.existsSync(layersPath) || !fs.existsSync(resultPath)) return;
+  const errors = screeningModeErrors(readJson(layersPath), readJson(resultPath));
+  if (errors.length) throw new Error(`${path.relative(annexDir, resultPath)}: ${errors.join('; ')}`);
 }
 
 // A catalogue profile's entry_order may only name entries of that profile.
@@ -372,7 +679,7 @@ function main() {
 
   validateCeExamples(ajv);
   validateGeospatialExamples(ajv);
-  console.log('Data Standards Annex schemas and examples are valid.');
+  console.log('Supporting data standard schemas and examples are valid.');
 }
 
 if (require.main === module) {
@@ -384,4 +691,17 @@ if (require.main === module) {
   }
 }
 
-module.exports = { annotationErrors, ceCatalogRuleErrors, qualifierErrors, tagErrors, tagVersionErrors };
+module.exports = {
+  absenceMeans,
+  annotationErrors,
+  ceCatalogRuleErrors,
+  findingsEvaluationErrors,
+  inventoryResponseErrors,
+  qualifierErrors,
+  screeningModeErrors,
+  screeningServiceErrors,
+  tagErrors,
+  tagVersionErrors,
+  verticalOverlap,
+  verticalOverlapErrors
+};

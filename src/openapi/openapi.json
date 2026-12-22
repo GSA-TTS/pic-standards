@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "NEPA Data Standard v1.3.0",
-    "description": "Supabase REST API (PostgREST) for the NEPA and Permitting Data and Technology Standard. Generated from the reference Supabase project; see pic-standards/scripts/sync-supabase.js.",
+    "title": "Environmental Review and Authorization Data Standards v1.3.0",
+    "description": "Supabase REST API (PostgREST) for the Environmental Review and Authorization Data Standards. Generated from the reference Supabase project; see pic-standards/scripts/sync-supabase.js.",
     "version": "1.3.0",
     "x-postgrest-version": "12.2.12"
   },

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/screening-service.schema.json",
+  "title": "ScreeningService",
+  "description": "A screening service that several data layers share, such as one that answers many yes/no questions in a single call. Layers point to it from a screening endpoint's service_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["service_id", "name", "url"],
+  "properties": {
+    "service_id": { "type": "string", "minLength": 1, "description": "Stable identifier, unique in the registry." },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": ["string", "null"] },
+    "url": { "type": "string", "minLength": 1, "description": "The address a client calls, once for all the layers the service serves." },
+
+    "auth": {
+      "type": "string",
+      "enum": ["public", "api_key", "oauth2", "vpn", "other"],
+      "default": "public",
+      "description": "The kind of access the service needs. Screening endpoints that point to the service inherit it."
+    },
+    "auth_details": { "$ref": "#/$defs/authDetails" },
+
+    "implements": {
+      "type": ["string", "null"],
+      "description": "A specification the service follows, so a client can call it with no knowledge of the service built in. inventory-screening/1.3 is the inventory screening specification of this standard."
+    },
+
+    "request_schema_ref": { "type": ["string", "null"] },
+    "response_schema_ref": { "type": ["string", "null"] },
+
+    "answer_values": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "The values the service returns for a question, grouped by what they mean. A value under not_computed is not a no: the layer is recorded as skipped.",
+      "properties": {
+        "yes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "no": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "not_computed": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+
+    "distance_m": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "The search distance the service uses, in meters, if it is fixed. It governs in place of a policy's buffer_distance_m."
+    },
+
+    "notes": { "type": ["string", "null"] }
+  },
+
+  "$defs": {
+    "authDetails": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["scheme"],
+      "description": "How a client presents its credential and how to get one. It describes authentication and never contains a secret: no key, token or password.",
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "enum": ["api_key", "oauth2_client_credentials", "oauth2_authorization_code", "bearer"]
+        },
+        "location": {
+          "type": "string",
+          "enum": ["header", "query"],
+          "description": "For an API key: where the key goes in the request."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For an API key: the header or query parameter name, such as X-API-Key."
+        },
+        "token_url": { "type": "string", "minLength": 1, "description": "For OAuth: the token endpoint." },
+        "authorization_url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For the OAuth authorization code flow: the authorization endpoint."
+        },
+        "scopes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "registration_url": { "type": ["string", "null"], "description": "Where to request access." },
+        "contact": { "type": ["string", "null"], "description": "Who to ask for access, when there is no registration page." },
+        "credential_ref": {
+          "type": ["string", "null"],
+          "description": "A name the client uses to look up its own stored credential, such as fws-ipac, so layers on one service share a credential. It is a label, not the credential."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "scheme": { "const": "api_key" } }, "required": ["scheme"] },
+          "then": { "required": ["location", "name"] }
+        },
+        {
+          "if": {
+            "properties": { "scheme": { "enum": ["oauth2_client_credentials", "oauth2_authorization_code"] } },
+            "required": ["scheme"]
+          },
+          "then": { "required": ["token_url"] }
+        }
+      ]
+    }
+  }
+}

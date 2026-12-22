@@ -11,9 +11,11 @@ This data standard defines how an agency publishes its categorical exclusions
 It enables agencies to:
 
 - Publish a versioned, complete inventory of their CEs.
-- Record CEs adopted from other agencies and trace them to the originating CE.
-- Show where each CE comes from, as the agency reports it: the agency's own
-  procedures, a statute, or adoption from another agency.
+- Record CEs adopted from other agencies (including CEs established by
+  Congress) and trace them to the originating CE.
+- Show where each CE comes from, as the agency reports it: administratively
+  created by the agency, established by Congress, or adopted under section
+  109(c) of NEPA.
 - Keep core CE text separate from presentation, conditions and extraordinary
   circumstances.
 - Group their CEs under their own tags.
@@ -26,6 +28,18 @@ version 1.3, without conversion, and applies the same rules.
 
 The catalog supports screening and workflow preparation. It does not make
 legal applicability determinations by itself.
+
+**Statutory basis.** Section 109 of NEPA (42 U.S.C. 4336c), as amended by
+section 1108 of the Bipartisan American Affordability and Jobs Act of 2026,
+requires each agency to notify CEQ of all of its CEs, stating whether each was
+administratively created, established by Congress, or adopted from another
+agency, and to notify CEQ of each new CE. It requires CEQ to keep an accurate,
+publicly available record of each CE. This standard records those three origins
+and the source of each CE. The statute does not prescribe a file format:
+publishing a file under this standard is how CEQ plans to keep its record
+accurate. See CEQ's CE inventory guidance for the notification deadlines and
+procedures. The statutes, regulations and agency procedures that establish each
+CE remain the authoritative legal sources.
 
 ------------------------------------------------------------------------
 

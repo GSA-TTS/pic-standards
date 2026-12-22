@@ -106,6 +106,59 @@ describe('documentFields', () => {
   });
 });
 
+describe('for_each', () => {
+  const findings = [
+    { name: 'Springsnail', resource_type: 'listed_species', status: 'endangered' },
+    { name: 'Warbler', resource_type: 'migratory_bird', status: null },
+    { name: 'Milkvetch', resource_type: 'listed_species', status: 'candidate' }
+  ];
+  const result = (metrics, ...entries) => ({
+    layers: [{ data_layer_id: 'inventory', status: 'warning', metrics }],
+    policy_evaluations: [evaluation('p1', 'inventory', [{ outcome_code: 'found', document_text: entries }])]
+  });
+  const each = (text, extra = {}) => entry('species', text, { for_each: 'metrics.findings', ...extra });
+
+  test('renders the text once for each item, on its own line, from one source', () => {
+    const fields = documentFields(result({ findings }, each('{{item.name}} ({{layer.data_name}})')), {
+      layers: [{ data_layer_id: 'inventory', data_name: 'Inventory' }]
+    });
+    expect(fields).toEqual([
+      {
+        document: 'doc',
+        field: 'species',
+        value: 'Springsnail (Inventory)\nWarbler (Inventory)\nMilkvetch (Inventory)',
+        sources: [{ policy_id: 'p1', outcome_code: 'found' }]
+      }
+    ]);
+  });
+
+  test('where keeps the items that match every key, by value or list of values', () => {
+    const where = { resource_type: 'listed_species', status: ['endangered', 'threatened'] };
+    const fields = documentFields(result({ findings }, each('{{item.name}}: {{item.status}}', { where })), {});
+    expect(fields[0].value).toBe('Springsnail: endangered');
+  });
+
+  test('no matching item, an empty list or a missing list contributes nothing', () => {
+    const none = each('{{item.name}}', { where: { resource_type: 'critical_habitat' } });
+    expect(documentFields(result({ findings }, none), {})).toEqual([]);
+    expect(documentFields(result({ findings: [] }, each('{{item.name}}')), {})).toEqual([]);
+    expect(documentFields(result(null, each('{{item.name}}')), {})).toEqual([]);
+    expect(documentFields(result({ findings }, none, entry('species', 'Other text')), {})[0].value).toBe('Other text');
+  });
+
+  test('for_each with set is an error', () => {
+    expect(() => documentFields(result({ findings }, each('{{item.name}}', { combine: 'set' })), {})).toThrow('needs combine append');
+    const policies = [{ policy_id: 'p1', outcomes: [{ outcome_code: 'found', document_text: [each('{{item.name}}', { combine: 'set' })] }] }];
+    expect(catalogTextErrors(policies).join()).toMatch('for_each needs combine append');
+  });
+
+  test('item placeholders are allowed only with for_each', () => {
+    const policies = text => [{ policy_id: 'p1', outcomes: [{ outcome_code: 'found', document_text: [text] }] }];
+    expect(catalogTextErrors(policies(each('{{item.name}}')))).toEqual([]);
+    expect(catalogTextErrors(policies(entry('species', '{{item.name}}'))).join()).toMatch('placeholder {{item.name}} must start with');
+  });
+});
+
 describe('catalogTextErrors', () => {
   test('rejects placeholders outside policy, layer, metrics and result', () => {
     const policies = [{ policy_id: 'p', outcomes: [{ outcome_code: 'o', document_text: [entry('f', '{{project.title}}')] }] }];
@@ -129,7 +182,7 @@ describe('catalogTextErrors', () => {
 describe('screening result schema', () => {
   const ajv = new Ajv2020({ strict: false, allErrors: true });
   addFormats(ajv);
-  for (const name of ['common-jsonlogic', 'policy-outcome', 'screening-result']) {
+  for (const name of ['common-jsonlogic', 'policy-outcome', 'inventory-response', 'vertical-extent', 'screening-result']) {
     ajv.addSchema(JSON.parse(fs.readFileSync(path.join(geoDir, `${name}.schema.json`), 'utf8')));
   }
   const validate = ajv.getSchema('https://example.org/schemas/screening-result.schema.json');

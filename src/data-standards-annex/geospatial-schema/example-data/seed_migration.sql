@@ -1,4 +1,4 @@
--- Loads the example catalogue. Run after migrations 001 to 005.
+-- Loads the example catalogue. Run after migrations 001 to 009.
 
 begin;
 

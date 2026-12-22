@@ -63,6 +63,11 @@
 
     "scale_or_resolution": { "type": ["string", "null"] },
 
+    "vertical_extent": {
+      "description": "Where the layer's resource sits vertically, for the whole layer. Without it, vertical overlap with a project cannot be determined.",
+      "anyOf": [{ "$ref": "https://example.org/schemas/vertical-extent.schema.json" }, { "type": "null" }]
+    },
+
     "update_cadence": {
       "type": ["string", "null"],
       "enum": ["daily", "weekly", "monthly", "quarterly", "annually", "ad_hoc", "unknown", null]
@@ -80,6 +85,12 @@
 
     "access_notes": { "type": ["string", "null"] },
     "screening_notes": { "type": ["string", "null"] },
+
+    "screening_mode": {
+      "type": "string",
+      "enum": ["features", "answers", "findings"],
+      "description": "How the layer is screened and what evidence its result carries. features: the client queries a GIS layer and records intersects, counts and distances. answers: a service answers a fixed question and the result records answer. findings: a service lists what is present and the result records findings and completeness. A layer without this field is features, or answers when its result records answer."
+    },
 
     "access_endpoints": {
       "type": "array",
@@ -109,6 +120,7 @@
           },
           "url": { "type": "string", "minLength": 1 },
           "auth": { "type": "string", "enum": ["public", "api_key", "oauth2", "vpn", "other"] },
+          "auth_details": { "$ref": "https://example.org/schemas/screening-service.schema.json#/$defs/authDetails" },
           "layer_identifier": {
             "type": ["string", "null"],
             "description": "The layer within the service at url, when the service holds more than one (for example an ArcGIS layer index or a WMS layer name)."
@@ -155,10 +167,31 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["type", "url"],
+        "required": ["type"],
+        "anyOf": [{ "required": ["url"] }, { "required": ["service_id"] }],
         "properties": {
           "type": { "type": "string", "enum": ["intersect", "within_distance", "raster_sample", "summary_stats", "custom"] },
-          "url": { "type": "string", "minLength": 1 },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The address to call. Leave it out when service_id names a shared service, whose url is used."
+          },
+          "service_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A shared screening service in the registry's screening_services. The client calls the service once for every layer that names it."
+          },
+          "response_key": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The key that selects this layer's answer in the shared service's response, such as NRHP."
+          },
+          "auth": {
+            "type": "string",
+            "enum": ["public", "api_key", "oauth2", "vpn", "other"],
+            "description": "The kind of access the endpoint needs. Without it, an endpoint with a service_id inherits the service's auth, and any other endpoint is public."
+          },
+          "auth_details": { "$ref": "https://example.org/schemas/screening-service.schema.json#/$defs/authDetails" },
           "request_schema_ref": { "type": ["string", "null"] },
           "response_schema_ref": { "type": ["string", "null"] },
           "notes": { "type": ["string", "null"] }

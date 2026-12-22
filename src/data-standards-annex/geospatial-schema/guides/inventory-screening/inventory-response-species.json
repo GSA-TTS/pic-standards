@@ -1,0 +1,53 @@
+{
+  "service_id": "example-species-inventory",
+  "service_version": "1.0.0",
+  "source": "Example Wildlife Agency species inventory",
+  "data_current_as_of": "2026-03-28",
+  "search_distance_m": 0,
+  "findings": [
+    {
+      "finding_id": "species-0417",
+      "name": "Juniper Wash springsnail",
+      "scientific_name": "Pyrgulopsis exempli",
+      "resource_type": "listed_species",
+      "status": "endangered",
+      "source": "Example Wildlife Agency species inventory",
+      "distance_m": 0,
+      "url": "https://species-inventory.example.gov/species/0417",
+      "attributes": null
+    },
+    {
+      "finding_id": "species-1102",
+      "name": "Juniper Wash sedge",
+      "scientific_name": "Carex exempli",
+      "resource_type": "listed_species",
+      "status": "candidate",
+      "source": "Example Wildlife Agency species inventory",
+      "distance_m": 0,
+      "url": "https://species-inventory.example.gov/species/1102",
+      "attributes": null
+    }
+  ],
+  "completeness": {
+    "absence_means": "unknown",
+    "statement": "Complete for listed species and designated critical habitat. Migratory bird records are survey-based and incomplete.",
+    "by_resource_type": [
+      {
+        "resource_type": "listed_species",
+        "absence_means": "no",
+        "statement": "Range maps cover every listed species."
+      },
+      {
+        "resource_type": "critical_habitat",
+        "absence_means": "no",
+        "statement": "Every designated critical habitat is mapped."
+      },
+      {
+        "resource_type": "migratory_bird",
+        "absence_means": "unknown",
+        "statement": "Based on survey records; unsurveyed areas report nothing."
+      }
+    ]
+  },
+  "errors": []
+}

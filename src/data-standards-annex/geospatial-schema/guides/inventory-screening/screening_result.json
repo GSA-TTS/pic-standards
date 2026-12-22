@@ -1,0 +1,463 @@
+{
+  "project_id": "juniper-wash-culvert",
+  "run_id": "inventory-2026-04-02",
+  "run_at": "2026-04-02T16:25:00Z",
+  "catalogue_versions": {
+    "example-inventory-screening": "example-inventory-screening-v1"
+  },
+  "footprint": {
+    "type": "Feature",
+    "crs": "EPSG:4326",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -112.105,
+            38.571
+          ],
+          [
+            -112.101,
+            38.571
+          ],
+          [
+            -112.101,
+            38.574
+          ],
+          [
+            -112.105,
+            38.574
+          ],
+          [
+            -112.105,
+            38.571
+          ]
+        ]
+      ]
+    },
+    "properties": {
+      "name": "Juniper Wash culvert replacement"
+    }
+  },
+  "service_calls": [
+    {
+      "call_id": "species-1",
+      "service_id": "example-species-inventory",
+      "called_at": "2026-04-02T16:25:01Z",
+      "status": "ok",
+      "message": null
+    },
+    {
+      "call_id": "heritage-1",
+      "service_id": "example-heritage-inventory",
+      "called_at": "2026-04-02T16:25:03Z",
+      "status": "ok",
+      "message": "One source was unavailable: natural community records."
+    }
+  ],
+  "layers": [
+    {
+      "catalogue_entry_id": "species-inventory",
+      "data_layer_id": "species-inventory",
+      "catalogue_ids": [
+        "example-inventory-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "warning",
+      "message": "2 findings: 1 endangered species and 1 candidate species",
+      "service_call_id": "species-1",
+      "metrics": {
+        "findings": [
+          {
+            "finding_id": "species-0417",
+            "name": "Juniper Wash springsnail",
+            "scientific_name": "Pyrgulopsis exempli",
+            "resource_type": "listed_species",
+            "status": "endangered",
+            "source": "Example Wildlife Agency species inventory",
+            "distance_m": 0,
+            "url": "https://species-inventory.example.gov/species/0417",
+            "attributes": null
+          },
+          {
+            "finding_id": "species-1102",
+            "name": "Juniper Wash sedge",
+            "scientific_name": "Carex exempli",
+            "resource_type": "listed_species",
+            "status": "candidate",
+            "source": "Example Wildlife Agency species inventory",
+            "distance_m": 0,
+            "url": "https://species-inventory.example.gov/species/1102",
+            "attributes": null
+          }
+        ],
+        "completeness": {
+          "absence_means": "unknown",
+          "statement": "Complete for listed species and designated critical habitat. Migratory bird records are survey-based and incomplete.",
+          "by_resource_type": [
+            {
+              "resource_type": "listed_species",
+              "absence_means": "no",
+              "statement": "Range maps cover every listed species."
+            },
+            {
+              "resource_type": "critical_habitat",
+              "absence_means": "no",
+              "statement": "Every designated critical habitat is mapped."
+            },
+            {
+              "resource_type": "migratory_bird",
+              "absence_means": "unknown",
+              "statement": "Based on survey records; unsurveyed areas report nothing."
+            }
+          ]
+        },
+        "findings_source": {
+          "service_id": "example-species-inventory",
+          "service_version": "1.0.0",
+          "source": "Example Wildlife Agency species inventory",
+          "data_current_as_of": "2026-03-28",
+          "search_distance_m": 0
+        }
+      }
+    },
+    {
+      "catalogue_entry_id": "heritage-inventory",
+      "data_layer_id": "heritage-inventory",
+      "catalogue_ids": [
+        "example-inventory-screening"
+      ],
+      "screening_readiness": "ready",
+      "status": "warning",
+      "message": "1 finding: 1 tracked species. Natural community records were unavailable.",
+      "service_call_id": "heritage-1",
+      "metrics": {
+        "findings": [
+          {
+            "finding_id": "element-88213",
+            "name": "Juniper Wash milkvetch",
+            "scientific_name": "Astragalus exempli",
+            "resource_type": "tracked_species",
+            "status": "G2",
+            "source": "Example Heritage Network element occurrence records",
+            "distance_m": 240,
+            "url": null,
+            "attributes": {
+              "state_rank": "S1",
+              "last_observed": "2019-06-12"
+            }
+          }
+        ],
+        "completeness": {
+          "absence_means": "unknown",
+          "statement": "Records reflect surveys to date. An area with no records has not necessarily been surveyed.",
+          "by_resource_type": [
+            {
+              "resource_type": "natural_community",
+              "absence_means": "unknown",
+              "statement": "The natural community source was unavailable for this response."
+            }
+          ]
+        },
+        "findings_source": {
+          "service_id": "example-heritage-inventory",
+          "service_version": "2.3.0",
+          "source": "Example Heritage Network element occurrence records",
+          "data_current_as_of": "2026-02-15",
+          "search_distance_m": 500
+        }
+      }
+    }
+  ],
+  "policy_evaluations": [
+    {
+      "policy_id": "listed-species-present",
+      "catalog_id": "example-inventory-screening",
+      "data_layer_id": "species-inventory",
+      "evaluation_state": "completed",
+      "condition_matched": true,
+      "outcomes": [
+        {
+          "outcome_code": "listed_species_present",
+          "applies_when": "condition_matched",
+          "label": "Listed species present",
+          "classification": "screening_flag",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "The inventory lists one or more endangered or threatened species.",
+          "actions": [
+            {
+              "action_type": "consultation",
+              "label": "Plan for section 7 consultation",
+              "description": null,
+              "disposition": "recommended",
+              "organization": "Example Wildlife Agency",
+              "role": null,
+              "parameters": null
+            }
+          ],
+          "document_text": [
+            {
+              "document": "screening_report",
+              "field": "findings",
+              "text": "{{layer.data_name}}: endangered or threatened species are listed for the project area."
+            },
+            {
+              "document": "screening_report",
+              "field": "species",
+              "text": "{{item.name}} ({{item.scientific_name}}): {{item.status}}. Consultation planning indicated.",
+              "for_each": "metrics.findings",
+              "where": {
+                "resource_type": "listed_species",
+                "status": [
+                  "endangered",
+                  "threatened"
+                ]
+              }
+            },
+            {
+              "document": "screening_report",
+              "field": "follow_up",
+              "text": "Plan for consultation on the listed species ({{policy.reference}})."
+            },
+            {
+              "document": "screening_report",
+              "field": "overall",
+              "text": "Further review indicated",
+              "combine": "set",
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "message": "An endangered species is listed for the project area.",
+      "references": [
+        "ESA section 7; 50 CFR part 402"
+      ]
+    },
+    {
+      "policy_id": "critical-habitat-present",
+      "catalog_id": "example-inventory-screening",
+      "data_layer_id": "species-inventory",
+      "evaluation_state": "completed",
+      "condition_matched": false,
+      "outcomes": [
+        {
+          "outcome_code": "no_critical_habitat",
+          "applies_when": "condition_not_matched",
+          "label": "No critical habitat",
+          "classification": "informational",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "The inventory is complete for critical habitat and lists none.",
+          "actions": [],
+          "document_text": [
+            {
+              "document": "screening_report",
+              "field": "findings",
+              "text": "{{layer.data_name}}: no designated critical habitat is present in the project area."
+            },
+            {
+              "document": "screening_report",
+              "field": "overall",
+              "text": "No mapped resources found",
+              "combine": "set",
+              "priority": 0
+            }
+          ]
+        }
+      ],
+      "message": "No critical habitat is listed, and the inventory is complete for critical habitat.",
+      "references": [
+        "ESA section 7; 50 CFR 402.02"
+      ]
+    },
+    {
+      "policy_id": "migratory-birds-present",
+      "catalog_id": "example-inventory-screening",
+      "data_layer_id": "species-inventory",
+      "evaluation_state": "indeterminate",
+      "condition_matched": null,
+      "outcomes": [
+        {
+          "outcome_code": "migratory_birds_not_determined",
+          "applies_when": "evaluation_indeterminate",
+          "label": "None reported",
+          "classification": "screening_flag",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "The inventory lists no migratory birds of concern but does not say its list is complete, or the service did not respond.",
+          "actions": [
+            {
+              "action_type": "human_review",
+              "label": "Check for migratory birds with a biologist",
+              "description": null,
+              "disposition": "recommended",
+              "organization": "Example Land Agency",
+              "role": null,
+              "parameters": null
+            }
+          ],
+          "document_text": [
+            {
+              "document": "screening_report",
+              "field": "findings",
+              "text": "{{layer.data_name}}: no migratory birds of concern were reported. The inventory does not confirm that none are present."
+            },
+            {
+              "document": "screening_report",
+              "field": "follow_up",
+              "text": "Check for migratory birds of concern with a biologist ({{policy.reference}})."
+            },
+            {
+              "document": "screening_report",
+              "field": "overall",
+              "text": "Not determined",
+              "combine": "set",
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "message": "No migratory birds are listed, but the inventory says a missing migratory bird means unknown.",
+      "references": [
+        "Migratory Bird Treaty Act, 16 U.S.C. 703-712"
+      ]
+    },
+    {
+      "policy_id": "at-risk-species-recorded",
+      "catalog_id": "example-inventory-screening",
+      "data_layer_id": "heritage-inventory",
+      "evaluation_state": "completed",
+      "condition_matched": true,
+      "outcomes": [
+        {
+          "outcome_code": "at_risk_species_recorded",
+          "applies_when": "condition_matched",
+          "label": "At-risk species recorded",
+          "classification": "screening_flag",
+          "basis_type": "screening_practice",
+          "basis_description": "Defined by this example catalogue for screening; it is not a determination.",
+          "narrative": "The inventory lists a tracked species ranked G1 or G2.",
+          "actions": [
+            {
+              "action_type": "human_review",
+              "label": "Review with a biologist",
+              "description": null,
+              "disposition": "recommended",
+              "organization": "Example Land Agency",
+              "role": null,
+              "parameters": null
+            }
+          ],
+          "document_text": [
+            {
+              "document": "screening_report",
+              "field": "findings",
+              "text": "{{layer.data_name}}: a species ranked G1 or G2 is recorded in or near the project area."
+            },
+            {
+              "document": "screening_report",
+              "field": "species",
+              "text": "{{item.name}} ({{item.scientific_name}}): ranked {{item.status}}, recorded {{item.distance_m}} m from the footprint.",
+              "for_each": "metrics.findings",
+              "where": {
+                "resource_type": "tracked_species",
+                "status": [
+                  "G1",
+                  "G2"
+                ]
+              }
+            },
+            {
+              "document": "screening_report",
+              "field": "follow_up",
+              "text": "Review the recorded species with a biologist."
+            },
+            {
+              "document": "screening_report",
+              "field": "overall",
+              "text": "Further review indicated",
+              "combine": "set",
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "message": "A species ranked G2 is recorded 240 m from the footprint.",
+      "references": [
+        "Example Land Agency sensitive species policy (illustrative)"
+      ]
+    }
+  ],
+  "document_fields": [
+    {
+      "document": "screening_report",
+      "field": "findings",
+      "value": "Example Species Inventory: endangered or threatened species are listed for the project area.\nExample Species Inventory: no designated critical habitat is present in the project area.\nExample Species Inventory: no migratory birds of concern were reported. The inventory does not confirm that none are present.\nExample Heritage Inventory: a species ranked G1 or G2 is recorded in or near the project area.",
+      "sources": [
+        {
+          "policy_id": "listed-species-present",
+          "outcome_code": "listed_species_present"
+        },
+        {
+          "policy_id": "critical-habitat-present",
+          "outcome_code": "no_critical_habitat"
+        },
+        {
+          "policy_id": "migratory-birds-present",
+          "outcome_code": "migratory_birds_not_determined"
+        },
+        {
+          "policy_id": "at-risk-species-recorded",
+          "outcome_code": "at_risk_species_recorded"
+        }
+      ]
+    },
+    {
+      "document": "screening_report",
+      "field": "species",
+      "value": "Juniper Wash springsnail (Pyrgulopsis exempli): endangered. Consultation planning indicated.\nJuniper Wash milkvetch (Astragalus exempli): ranked G2, recorded 240 m from the footprint.",
+      "sources": [
+        {
+          "policy_id": "listed-species-present",
+          "outcome_code": "listed_species_present"
+        },
+        {
+          "policy_id": "at-risk-species-recorded",
+          "outcome_code": "at_risk_species_recorded"
+        }
+      ]
+    },
+    {
+      "document": "screening_report",
+      "field": "follow_up",
+      "value": "Plan for consultation on the listed species (ESA section 7; 50 CFR part 402).\nCheck for migratory birds of concern with a biologist (Migratory Bird Treaty Act, 16 U.S.C. 703-712).\nReview the recorded species with a biologist.",
+      "sources": [
+        {
+          "policy_id": "listed-species-present",
+          "outcome_code": "listed_species_present"
+        },
+        {
+          "policy_id": "migratory-birds-present",
+          "outcome_code": "migratory_birds_not_determined"
+        },
+        {
+          "policy_id": "at-risk-species-recorded",
+          "outcome_code": "at_risk_species_recorded"
+        }
+      ]
+    },
+    {
+      "document": "screening_report",
+      "field": "overall",
+      "value": "Further review indicated",
+      "sources": [
+        {
+          "policy_id": "listed-species-present",
+          "outcome_code": "listed_species_present"
+        }
+      ]
+    }
+  ]
+}

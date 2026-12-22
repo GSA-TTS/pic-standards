@@ -53,6 +53,12 @@
           "$ref": "https://example.org/schemas/common-jsonlogic.schema.json"
         },
         "predicate_required": { "type": "boolean" },
+        "finding_resource_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "For a layer in findings mode: the resource types the condition tests. When the condition does not match, the evaluation is completed only if the result's completeness says an absent item of each of these types means no; otherwise it is indeterminate. Without this field, every resource type in the result must say so."
+        },
 
         "dmmn_ref": { "type": ["string", "null"] },
         "dmmn_inline": { "type": ["object", "null"], "additionalProperties": true }

@@ -1,0 +1,159 @@
+[
+  {
+    "data_layer_id": "hardbottom-habitat",
+    "resource_area_id": "benthic-habitat",
+    "data_name": "Hardbottom habitat",
+    "data_layer_name": "Hardbottom/FeatureServer/0",
+    "primary": true,
+    "source": "Example Ocean Agency",
+    "description": "Mapped hardbottom and reef habitat on the seafloor.",
+    "last_updated": "2026-09-01T00:00:00Z",
+    "layer_owner_org": "Example Ocean Agency",
+    "layer_system": "ArcGIS Online",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "vertical_extent": {
+      "zones": [
+        "seafloor"
+      ]
+    },
+    "screening_notes": "The habitat is on the seafloor. Only work that touches the seafloor overlaps it vertically.",
+    "screening_mode": "features",
+    "access_endpoints": [
+      {
+        "type": "ArcGISFeatureService",
+        "url": "https://example.gov/arcgis/rest/services/Hardbottom/FeatureServer/0",
+        "auth": "public",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "query_features",
+          "spatial_filter"
+        ],
+        "notes": null
+      }
+    ],
+    "screening_endpoints": [],
+    "keywords": [
+      "marine"
+    ],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "pelagic-species-area",
+    "resource_area_id": "marine-species",
+    "data_name": "Pelagic species area",
+    "data_layer_name": "PelagicSpecies/FeatureServer/0",
+    "primary": true,
+    "source": "Example Ocean Agency",
+    "description": "An area used by a species that lives near the surface and in the upper water column.",
+    "last_updated": "2026-09-01T00:00:00Z",
+    "layer_owner_org": "Example Ocean Agency",
+    "layer_system": "ArcGIS Online",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "vertical_extent": {
+      "zones": [
+        "surface",
+        "water_column"
+      ],
+      "min": 0,
+      "max": 200,
+      "vertical_datum": "MLLW",
+      "units": "m",
+      "positive": "down"
+    },
+    "screening_notes": "The species uses the top 200 m of the water column.",
+    "screening_mode": "features",
+    "access_endpoints": [
+      {
+        "type": "ArcGISFeatureService",
+        "url": "https://example.gov/arcgis/rest/services/PelagicSpecies/FeatureServer/0",
+        "auth": "public",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "query_features",
+          "spatial_filter"
+        ],
+        "notes": null
+      }
+    ],
+    "screening_endpoints": [],
+    "keywords": [
+      "marine"
+    ],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "deep-coral-area",
+    "resource_area_id": "benthic-habitat",
+    "data_name": "Deep-sea coral area",
+    "data_layer_name": "DeepCoral/FeatureServer/0",
+    "primary": true,
+    "source": "Example Ocean Agency",
+    "description": "Areas where deep-sea corals have been recorded.",
+    "last_updated": "2026-09-01T00:00:00Z",
+    "layer_owner_org": "Example Ocean Agency",
+    "layer_system": "ArcGIS Online",
+    "geometry_type": "polygon",
+    "spatial_reference": "EPSG:4326",
+    "screening_notes": "The publisher has not stated a vertical extent for this layer.",
+    "screening_mode": "features",
+    "access_endpoints": [
+      {
+        "type": "ArcGISFeatureService",
+        "url": "https://example.gov/arcgis/rest/services/DeepCoral/FeatureServer/0",
+        "auth": "public",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "query_features",
+          "spatial_filter"
+        ],
+        "notes": null
+      }
+    ],
+    "screening_endpoints": [],
+    "keywords": [
+      "marine"
+    ],
+    "visibility": "public"
+  },
+  {
+    "data_layer_id": "bathymetry",
+    "resource_area_id": "bathymetry",
+    "data_name": "Bathymetry",
+    "data_layer_name": "Bathymetry/ImageServer",
+    "primary": true,
+    "source": "Example Ocean Agency",
+    "description": "Water depth in meters below mean lower low water (MLLW), positive down.",
+    "last_updated": "2026-09-01T00:00:00Z",
+    "layer_owner_org": "Example Ocean Agency",
+    "layer_system": "ArcGIS Online",
+    "geometry_type": "raster",
+    "spatial_reference": "EPSG:4326",
+    "vertical_extent": null,
+    "screening_notes": "Sampled for the lowest and highest depth within the footprint.",
+    "screening_mode": "features",
+    "access_endpoints": [
+      {
+        "type": "ArcGISImageService",
+        "url": "https://example.gov/arcgis/rest/services/Bathymetry/ImageServer",
+        "auth": "public",
+        "role": "both",
+        "capabilities": [
+          "view_map",
+          "identify",
+          "statistics"
+        ],
+        "notes": null
+      }
+    ],
+    "screening_endpoints": [],
+    "keywords": [
+      "marine"
+    ],
+    "visibility": "public"
+  }
+]
