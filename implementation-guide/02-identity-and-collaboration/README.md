@@ -90,9 +90,9 @@ sequenceDiagram
     participant A as Agency Permitting System
     P->>A: GET /.well-known/nepa-exchange
     A-->>P: descriptor.json
-    P->>P: make a secret verifier; keep it; hash it into the challenge
+    P->>P: make a secret verifier, keep it, hash it into the challenge
     P->>D: redirect to the agency's authorize URL with the challenge
-    D->>A: sign in at the agency; approve "delegated" access
+    D->>A: sign in at the agency, approve "delegated" access
     A->>A: store link_request with the challenge and Dana's person_id
     A->>D: redirect to the portal with a one-time code
     D->>P: callback with code and state

@@ -49,12 +49,12 @@ sequenceDiagram
     P->>DB: GET process_model by model_key, then its decision_elements
     Note over A,P: Trip 2: receive data
     P->>DB: POST project, process_instance, one payload per section
-    P->>DB: POST gis_data, document; PATCH payloads as sections are saved
-    P->>DB: PATCH process_instance stage=submitted; POST case_event application_submitted
+    P->>DB: POST gis_data, document, then PATCH payloads as sections are saved
+    P->>DB: PATCH process_instance stage=submitted, POST case_event application_submitted
     Note over A,P: Trip 3: report back
     A->>DB: GET process_instance where stage=submitted
-    A->>DB: PATCH payload results; POST case_event section_reviewed
-    A->>DB: PATCH process_instance stage=returned or approved; POST case_event
+    A->>DB: PATCH payload results, POST case_event section_reviewed
+    A->>DB: PATCH process_instance stage=returned or approved, POST case_event
     P->>DB: GET case_event since the last one seen
 ```
 
